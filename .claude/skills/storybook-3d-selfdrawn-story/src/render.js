@@ -7,11 +7,18 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf
   const srv = http.createServer((q, r) => { const f = path.join(__dirname, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port;
   const [mode, out, ...rest] = process.argv.slice(2);
-  const args = process.env.GPU ? ['--use-gl=angle', '--use-angle=' + (process.platform === 'win32' ? 'd3d11' : process.platform === 'darwin' ? 'metal' : 'vulkan'), '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']; // v7.6 GPU=1 on a PC with a graphics card (much faster); default = CPU SwiftShader (cloud)
-  const b = await chromium.launch({ args, headless: true });
-  const p = await b.newPage({ viewport: { width: 540, height: 960 } });
+  // v8.3 (M8): GPU=1 draws on the graphics card: the FULL Chromium in the new headless mode (the headless shell has no GPU path) + Direct3D 11,
+  // with two NaN guards (pow of a negative base is NaN on a GPU and a blur spreads one bad pixel into a black block; found by
+  // RicksClips GPU_RENDER.md): #define pow(a,b) pow(abs(a),b) in every shader. The renderer name is checked: a CPU answer stops the run.
+  const gpu = !!process.env.GPU && process.env.GPU !== '0';
+  const args = gpu ? ['--use-gl=angle', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  const b = await chromium.launch(gpu ? { channel: 'chromium', args, headless: true } : { args, headless: true });
+  const cx = await b.newContext({ viewport: { width: 540, height: 960 } });
+  if (gpu) await cx.addInitScript(() => { const NL = String.fromCharCode(10), DEF = '#define pow(a,b) pow(abs(a),b)' + NL; const wrap = (P) => { const o = P.shaderSource; P.shaderSource = function (sh, src) { const k = src.indexOf('#version'); if (k < 0) src = DEF + src; else { const e = src.indexOf(NL, k); src = src.slice(0, e + 1) + DEF + src.slice(e + 1); } return o.call(this, sh, src); }; }; wrap(WebGLRenderingContext.prototype); if (window.WebGL2RenderingContext) wrap(WebGL2RenderingContext.prototype); });
+  const p = await cx.newPage();
   p.on('pageerror', e => console.error('PAGEERR', e.message)); p.on('console', m => { const s = m.text(); if (/GPU stall|GL Driver/.test(s)) return; console.log('[pg]', s.slice(0, 400)); });
   await p.goto(`http://127.0.0.1:${port}/index.html`); await Promise.race([p.waitForFunction(() => window.ready, null, { timeout: 180000 }), new Promise((_, rej) => p.on('pageerror', e => rej(e)))]);
+  if (gpu) { const gi = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; }); console.log('GPU renderer:', gi); if (/swiftshader|llvmpipe|software/i.test(gi)) { console.error('GPU requested but the browser uses a CPU renderer: stop'); process.exit(2); } }
   const nocap = !!process.env.NOCAP; if (process.env.NOFACE) await p.evaluate(() => { window.NOFACE = true; }); if (process.env.NOSMOOTH) await p.evaluate(() => { window.NOSMOOTH = true; }); if (process.env.SHUTTER) await p.evaluate(([n, a]) => { window.SHUTTER = n; if (a) window.SHUTTER_ANGLE = a; }, [+process.env.SHUTTER, +(process.env.SHUTTER_ANGLE || 0)]);
   if (mode === 'stills') { fs.mkdirSync(out, { recursive: true });
     for (const t of rest) { const t0 = Date.now(); const d = await p.evaluate(([t, n]) => frame(+t, { nocap: n }), [t, nocap]); fs.writeFileSync(`${out}/t${(+t).toFixed(2)}.jpg`, Buffer.from(d.split(',')[1], 'base64')); console.log('t', t, Date.now() - t0, 'ms'); }
