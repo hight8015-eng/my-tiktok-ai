@@ -1,0 +1,8 @@
+polyhaven:fire_alarm:1k
+source: polyhaven
+url: https://polyhaven.com/a/fire_alarm
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 058430a904523515ab2ab401ce29485bb0469d35212112e4f7aa4fc9dc748207

@@ -1,0 +1,8 @@
+ambientcg:Plaster007:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/Plaster007
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-24
+sha256: 75c7d96a8e60c4c5073767508e34e88c73677a3641e40bb8aaa0f1d6674391c0

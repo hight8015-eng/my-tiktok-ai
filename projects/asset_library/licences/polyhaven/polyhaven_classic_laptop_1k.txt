@@ -1,0 +1,8 @@
+polyhaven:classic_laptop:1k
+source: polyhaven
+url: https://polyhaven.com/a/classic_laptop
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: c49d70b59a7078421606bca40c62c3d138f927a7ac21bc1d6f24682553781a92

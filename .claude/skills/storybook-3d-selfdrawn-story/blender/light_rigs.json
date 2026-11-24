@@ -1,0 +1,23 @@
+{
+  "_note": "v8.4 (M4) light rigs: a recipe says \"rig\": \"night_rain\" and gets the world + sun of that mood; its own world/lights override. 'sprite' = the key/fill/rim colours for OUR 2D characters (setLight in the episode) so the sprites match the baked room; written next to the glb as <out>.rig.json.",
+  "night_rain": {
+    "world": {"color": "#0d1424", "strength": 0.35},
+    "lights": [{"name": "moon_bl", "type": "sun", "rot": [62, 0, 215], "color": "#7f9ad6", "power": 0.9}],
+    "sprite": {"key": "#8fa8e0", "fill": "#202a48", "rim": "#e04fb0", "key_i": 1.0, "fill_i": 0.5, "rim_i": 0.9}
+  },
+  "dusk_city": {
+    "world": {"hdri": "hdri/polyhaven/sunset_jhbcentral/2k/sunset_jhbcentral_2k.hdr", "strength": 1.1, "hdri_rot": 0},
+    "lights": [],
+    "sprite": {"key": "#ffbd7a", "fill": "#5a6aa0", "rim": "#ffd9a8", "key_i": 1.1, "fill_i": 0.6, "rim_i": 0.7}
+  },
+  "shrine_warm": {
+    "world": {"color": "#1a1410", "strength": 0.4},
+    "lights": [{"name": "dusk_bl", "type": "sun", "rot": [55, 0, 200], "color": "#ffcf90", "power": 0.7}],
+    "sprite": {"key": "#ffcf90", "fill": "#3a2c4a", "rim": "#ffb35c", "key_i": 1.0, "fill_i": 0.45, "rim_i": 0.8}
+  },
+  "cctv_room": {
+    "world": {"color": "#080b12", "strength": 0.15},
+    "lights": [],
+    "sprite": {"key": "#bfe0ff", "fill": "#101826", "rim": "#38ffb0", "key_i": 0.9, "fill_i": 0.4, "rim_i": 0.8}
+  }
+}

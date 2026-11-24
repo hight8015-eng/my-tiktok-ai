@@ -1,0 +1,172 @@
+{
+ "models/polyhaven/Barrel_01/1k/Barrel_01_1k.gltf": {
+  "tris": 2682,
+  "size": [
+   0.563,
+   0.88,
+   0.563
+  ],
+  "materials": 1,
+  "src": "Barrel_01_1k.gltf"
+ },
+ "models/polyhaven/SchoolChair_01/1k/SchoolChair_01_1k.gltf": {
+  "tris": 5072,
+  "size": [
+   0.566,
+   1.006,
+   0.675
+  ],
+  "materials": 1,
+  "src": "SchoolChair_01_1k.gltf"
+ },
+ "models/polyhaven/WetFloorSign_01/1k/WetFloorSign_01_1k.gltf": {
+  "tris": 228,
+  "size": [
+   0.3,
+   0.63,
+   0.359
+  ],
+  "materials": 1,
+  "src": "WetFloorSign_01_1k.gltf"
+ },
+ "models/polyhaven/caged_hanging_light/1k/caged_hanging_light_1k.gltf": {
+  "tris": 7999,
+  "size": [
+   1.162,
+   0.75,
+   0.315
+  ],
+  "materials": 1,
+  "src": "caged_hanging_light_1k.gltf"
+ },
+ "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   0.387,
+   0.342,
+   0.516
+  ],
+  "materials": 1,
+  "src": "cardboard_box_01_1k.gltf"
+ },
+ "models/polyhaven/classic_laptop/1k/classic_laptop_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   0.652,
+   0.543,
+   0.486
+  ],
+  "materials": 2,
+  "src": "classic_laptop_1k.gltf"
+ },
+ "models/polyhaven/clipboard/1k/clipboard_1k.gltf": {
+  "tris": 6176,
+  "size": [
+   0.229,
+   0.042,
+   0.337
+  ],
+  "materials": 1,
+  "src": "clipboard_1k.gltf"
+ },
+ "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf": {
+  "tris": 7999,
+  "size": [
+   1.141,
+   1.881,
+   0.488
+  ],
+  "materials": 1,
+  "src": "drawer_cabinet_1k.gltf"
+ },
+ "models/polyhaven/fire_alarm/1k/fire_alarm_1k.gltf": {
+  "tris": 2705,
+  "size": [
+   0.099,
+   0.144,
+   0.026
+  ],
+  "materials": 1,
+  "src": "fire_alarm_1k.gltf"
+ },
+ "models/polyhaven/industrial_storage_cart/1k/industrial_storage_cart_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   1.603,
+   1.379,
+   1.103
+  ],
+  "materials": 1,
+  "src": "industrial_storage_cart_1k.gltf"
+ },
+ "models/polyhaven/metal_office_desk/1k/metal_office_desk_1k.gltf": {
+  "tris": 6898,
+  "size": [
+   2.0,
+   0.788,
+   0.947
+  ],
+  "materials": 1,
+  "src": "metal_office_desk_1k.gltf"
+ },
+ "models/polyhaven/mounted_fluorescent_lights/1k/mounted_fluorescent_lights_1k.gltf": {
+  "tris": 7999,
+  "size": [
+   0.912,
+   0.035,
+   0.645
+  ],
+  "materials": 2,
+  "src": "mounted_fluorescent_lights_1k.gltf"
+ },
+ "models/polyhaven/power_box_01/1k/power_box_01_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   0.461,
+   0.504,
+   0.399
+  ],
+  "materials": 1,
+  "src": "power_box_01_1k.gltf"
+ },
+ "models/polyhaven/security_camera_01/1k/security_camera_01_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   0.17,
+   0.286,
+   0.554
+  ],
+  "materials": 2,
+  "src": "security_camera_01_1k.gltf"
+ },
+ "models/polyhaven/security_camera_02/1k/security_camera_02_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   0.141,
+   0.209,
+   0.394
+  ],
+  "materials": 2,
+  "src": "security_camera_02_1k.gltf"
+ },
+ "models/polyhaven/television_02/1k/television_02_1k.gltf": {
+  "tris": 2310,
+  "size": [
+   0.4,
+   0.411,
+   0.35
+  ],
+  "materials": 1,
+  "src": "television_02_1k.gltf"
+ },
+ "models/polyhaven/vintage_radio_transceiver/1k/vintage_radio_transceiver_1k.gltf": {
+  "tris": 8000,
+  "size": [
+   0.574,
+   0.434,
+   0.415
+  ],
+  "materials": 2,
+  "src": "vintage_radio_transceiver_1k.gltf"
+ }
+}

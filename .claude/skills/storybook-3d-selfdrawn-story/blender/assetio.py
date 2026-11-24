@@ -23,7 +23,7 @@ def world_bbox(ob):
     bpy.context.view_layer.update(); c = [ob.matrix_world @ Vector(v) for v in ob.bound_box]
     return Vector((min(v.x for v in c), min(v.y for v in c), min(v.z for v in c))), Vector((max(v.x for v in c), max(v.y for v in c), max(v.z for v in c)))
 
-def load_asset(f, height=None):
+def load_asset(f, height=None, max_tris=None):
     """-> (object, info). info = {'tris', 'size': [width, height, depth] in engine axes (y-up), 'materials', 'src'}"""
     before = set(bpy.data.objects); imgs0 = set(bpy.data.images); _import(f)
     allnew = [x for x in bpy.data.objects if x not in before]; meshes = [x for x in allnew if x.type == 'MESH']
@@ -41,6 +41,8 @@ def load_asset(f, height=None):
     bpy.context.view_layer.objects.active = meshes[0]
     if len(meshes) > 1: bpy.ops.object.join()
     ob = bpy.context.object
+    if max_tris and tris(ob) > max_tris:                                              # photoscan props (20-40k tris) are far more than a baked toon set needs
+        md = ob.modifiers.new('dec', 'DECIMATE'); md.ratio = max_tris / tris(ob); bpy.ops.object.modifier_apply(modifier=md.name)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     lo, hi = world_bbox(ob); ob.data.transform(__import__('mathutils').Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))))
     ob.location = (0, 0, 0); h = hi.z - lo.z

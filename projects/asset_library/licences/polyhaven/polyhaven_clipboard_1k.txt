@@ -1,0 +1,8 @@
+polyhaven:clipboard:1k
+source: polyhaven
+url: https://polyhaven.com/a/clipboard
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: ef15a92c3879af3366ca1f6654e785183782a112c0c660bc1d1c0d9eadf36107

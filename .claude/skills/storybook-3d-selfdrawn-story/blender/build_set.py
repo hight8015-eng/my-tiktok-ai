@@ -19,6 +19,10 @@ argv = sys.argv[sys.argv.index('--') + 1:]; RECIPE, OUT = argv[0], os.path.abspa
 SAMPLES = int(argv[argv.index('--samples') + 1]) if '--samples' in argv else 128
 RES = int(argv[argv.index('--res') + 1]) if '--res' in argv else 1024
 R = json.load(open(RECIPE, encoding='utf-8-sig')); BASE = os.path.dirname(os.path.abspath(RECIPE))
+RIG = None
+if R.get('rig'):                                                                # v8.4 (M4): named mood = world + sun (+ the colours for our 2D characters), see light_rigs.json
+    RIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'light_rigs.json'), encoding='utf-8'))[R['rig']]
+    R['world'] = {**RIG.get('world', {}), **R.get('world', {})}; R['lights'] = RIG.get('lights', []) + R.get('lights', [])
 LIBDIR = os.environ.get('ASSET_LIB') or R.get('asset_lib') or 'E:/Claude Animate/projects/asset_library'    # v8.4: shared CC0 library (tools/asset_lib.py)
 def P(f):                                                                     # a path as given, next to the recipe, or inside the asset library
     for c in (f, os.path.join(BASE, f), os.path.join(LIBDIR, f)):
@@ -27,7 +31,18 @@ def P(f):                                                                     # 
 yz = lambda p: Vector((p[0], -p[2], p[1]))                                  # our (x, y-up, z) -> Blender (x, -z, y)
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)) + (1,)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-sc.render.engine = 'CYCLES'; sc.view_settings.view_transform = 'Standard'; sc.cycles.samples = SAMPLES; sc.cycles.device = 'GPU' if '--gpu' in argv else 'CPU'
+sc.render.engine = 'CYCLES'; sc.view_settings.view_transform = 'Standard'; sc.cycles.samples = SAMPLES
+def enable_gpu():                                                              # v8.4 (M4): --gpu used to set only the scene flag (devices stayed off = silent CPU)
+    pr = bpy.context.preferences.addons['cycles'].preferences
+    for t in ('OPTIX', 'CUDA'):
+        try:
+            pr.compute_device_type = t; pr.refresh_devices() if hasattr(pr, 'refresh_devices') else pr.get_devices()
+            on = [d for d in pr.devices if d.type == t]
+            for d in pr.devices: d.use = d.type == t
+            if on: print('GPU', t, [d.name for d in on]); return True
+        except Exception as e: print('GPU', t, 'failed:', e)
+    print('GPU not available -> CPU'); return False
+sc.cycles.device = 'GPU' if ('--gpu' in argv and enable_gpu()) else 'CPU'
 def nodes_on(d):                                                              # use_nodes is deprecated (default True in new Blenders): only set it where needed
     if bpy.app.version < (5, 0, 0): d.use_nodes = True
 def shade(c, k): return tuple(min(1, v * k) for v in c[:3]) + (1,)
@@ -58,7 +73,7 @@ def pbr_tex(nt, b, d):                                                          
     n = img('NormalGL', True)
     if n: nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = d.get('normal', 1.0); nt.links.new(tn(n).outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
     return True
-def mat(name, color, emit=0, rough=.7, tex=None):                              # tex: None | 'concrete' | 'wood' | 'brick' | 'metal'  (procedural, baked into the lightmap)
+def mat(name, color, emit=0, rough=.7, tex=None, albedo=None):                              # tex: None | 'concrete' | 'wood' | 'brick' | 'metal'  (procedural, baked into the lightmap)
     m = bpy.data.materials.new(name); nodes_on(m); nt = m.node_tree; b = nt.nodes['Principled BSDF']; base = rgb(color)
     b.inputs['Base Color'].default_value = base; b.inputs['Roughness'].default_value = rough
     if isinstance(tex, dict): pbr_tex(nt, b, tex)                           # v8.4 (M3): image-based PBR material
@@ -76,6 +91,7 @@ def mat(name, color, emit=0, rough=.7, tex=None):                              #
             nt.links.new(tc.outputs['Object'], nz.inputs['Vector']); nt.links.new(nz.outputs[0 if tex == 'wood' else 'Fac'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], b.inputs['Base Color'])
             if tex == 'metal': b.inputs['Metallic'].default_value = .55; b.inputs['Roughness'].default_value = .38
     if emit: b.inputs['Emission Color'].default_value = base; b.inputs['Emission Strength'].default_value = emit
+    if albedo: b.inputs['Base Color'].default_value = rgb(albedo)           # v8.4: a screen glows in its colour but must not also reflect the room lights in that colour
     return m
 objs = []; groups = {}
 for o in R.get('objects', []):
@@ -89,10 +105,10 @@ for o in R.get('objects', []):
         bpy.ops.object.transform_apply(scale=True, rotation=(o['kind'] == 'cyl'))
         if any(rot): ob.rotation_euler = Euler([math.radians(v) for v in (rot[0], -rot[2], rot[1])])   # engine (rx, ry, rz) -> Blender; yaw ry = Blender z
         if R.get('style', {}).get('bevel') and o['kind'] == 'box' and not o.get('nobevel'): bv = ob.modifiers.new('bevel', 'BEVEL'); bv.width = min(R['style']['bevel'], min(o['size']) / 3); bv.segments = 2
-        ob.data.materials.append(mat(o['name'] + '_m', o.get('color', '#808080'), o.get('emit', 0), o.get('rough', .7), o.get('tex')))
+        ob.data.materials.append(mat(o['name'] + '_m', o.get('color', '#808080'), o.get('emit', 0), o.get('rough', .7), o.get('tex'), o.get('albedo')))
         if o.get('group'): groups.setdefault(o['group'], []).append(ob)
     elif o['kind'] == 'asset':                                                # v8.4: glb/gltf/fbx/obj/blend; "height": m scales to that height; origin = bottom centre; "collide": true|pad adds col_<name>
-        try: ob, info = assetio.load_asset(P(o['file']), o.get('height'))
+        try: ob, info = assetio.load_asset(P(o['file']), o.get('height'), o.get('max_tris', 8000))
         except RuntimeError as e: print(e); continue
         rot = o.get('rot', [0, 0, 0]); ob.location = yz(o['pos']); ob.rotation_euler = Euler([math.radians(v) for v in (rot[0], -rot[2], rot[1])])
         if not o.get('height'): ob.scale = [o.get('scale', 1)] * 3
@@ -102,6 +118,7 @@ for o in R.get('objects', []):
             cb = bpy.context.object; cb.scale = (hi - lo) + Vector((2 * pad, 2 * pad, 2 * pad)); cb.name = 'col_' + o['name']; cb.hide_render = True
     else: continue
     ob.name = o['name']; objs.append(ob)
+    if o.get('res'): ob['bakeres'] = int(o['res'])                         # v8.4: per-object bake size (a big PBR floor needs more than the default)
 for gname, members in groups.items():                                          # "group": props that share one baked texture (fewer bakes, one draw call each)
     bpy.ops.object.select_all(action='DESELECT')
     for x in members:
@@ -124,9 +141,15 @@ for L in R.get('lights', []):
 for cm in R.get('cams', []):
     e = bpy.data.objects.new(cm['name'], None); sc.collection.objects.link(e); e.location = yz(cm['pos'])
     d = yz(cm['look']) - e.location; e.rotation_euler = d.to_track_quat('Y', 'Z').to_euler()   # glTF export rotates empties' axes: Blender +Y -> glTF -Z, which blendset.js reads as "forward"
+HSTAT = None
+def hdri_stats(img):                                                           # mean colour of the whole HDRI / its sky half / its ground half (sRGB hex), for matching the 2D characters' light
+    import numpy as np
+    w, h = img.size; px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = np.clip(px.reshape(h, w, 4)[..., :3], 0, 1)
+    hx = lambda a: '#%02x%02x%02x' % tuple(int(round(255 * (12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055))) for v in a.reshape(-1, 3).mean(0))
+    return {'mean': hx(px), 'sky': hx(px[h // 2:]), 'ground': hx(px[:h // 2])}   # Blender image row 0 is the bottom
 W = R.get('world', {}); wd = bpy.data.worlds.new('w'); sc.world = wd; nodes_on(wd); bg = wd.node_tree.nodes['Background']
 if W.get('hdri'):
-    env = wd.node_tree.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(P(W['hdri']))   # v8.4: HDRI from the library; world.hdri_rot turns it (deg)
+    env = wd.node_tree.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(P(W['hdri'])); HSTAT = hdri_stats(env.image)   # v8.4: HDRI from the library; world.hdri_rot turns it (deg)
     tcw = wd.node_tree.nodes.new('ShaderNodeTexCoord'); mpw = wd.node_tree.nodes.new('ShaderNodeMapping'); mpw.inputs['Rotation'].default_value = (0, 0, math.radians(W.get('hdri_rot', 0)))
     wd.node_tree.links.new(tcw.outputs['Generated'], mpw.inputs['Vector']); wd.node_tree.links.new(mpw.outputs[0], env.inputs['Vector']); wd.node_tree.links.new(env.outputs[0], bg.inputs[0])
 else: bg.inputs[0].default_value = rgb(W.get('color', '#202020'))
@@ -148,6 +171,7 @@ for ob in objs:
     if ob.modifiers: bpy.ops.object.convert(target='MESH')
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(island_margin=.02); bpy.ops.object.mode_set(mode='OBJECT')
     res = RES if max(ob.dimensions) > 2 else RES // 2
+    if 'bakeres' in ob: res = ob['bakeres']
     if ob.name in groups: res = RES if ob.name in R.get('lowres', []) else min(RES * 2, 4096)   # recipe 'lowres': groups that need no detail (thin / emissive / scattered)
     img = bpy.data.images.new(ob.name + '_bake', res, res);
     for m in ob.data.materials:
@@ -158,4 +182,6 @@ for ob in objs:
     ob.data.materials.clear(); ob.data.materials.append(bm); print('baked', ob.name, res)
 bpy.ops.wm.save_as_mainfile(filepath=STEM + '.blend', compress=True); print('BLEND', STEM + '.blend')
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_extras=True, export_lights=False, export_draco_mesh_compression_enable=False,export_yup=True)
+if RIG or HSTAT:
+    json.dump({'rig': R.get('rig'), 'sprite': (RIG or {}).get('sprite'), 'hdri': HSTAT}, open(STEM + '.rig.json', 'w'), indent=1); print('RIG', STEM + '.rig.json', HSTAT)
 print('SET OK', OUT, len(objs), 'objects')

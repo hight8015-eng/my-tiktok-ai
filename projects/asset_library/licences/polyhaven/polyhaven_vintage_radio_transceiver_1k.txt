@@ -1,0 +1,8 @@
+polyhaven:vintage_radio_transceiver:1k
+source: polyhaven
+url: https://polyhaven.com/a/vintage_radio_transceiver
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: ec9a020a93b7c01052ffe20fae385a562b8a6b423c82fdc6f91d31f89c309875

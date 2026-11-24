@@ -1,0 +1,8 @@
+polyhaven:SchoolChair_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/SchoolChair_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 662f23d48901b43eb093d7003901ead9352e612856c2322d0ef6a201f977da1e
