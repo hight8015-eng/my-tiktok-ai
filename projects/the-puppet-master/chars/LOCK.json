@@ -86,5 +86,16 @@
    "C11-Q.png": "9178efe925ea3799982d51c31b519304a807e40beea289152285e761209f5b44",
    "C11-S.png": "781a96d81329a5ceefd7f55063a4176f39277c5a2d3c930a74ce0a154a357217"
   }
+ },
+ "C03": {
+  "version": 1,
+  "approved": "2026-11-24 08:55",
+  "note": "user OK in chat 2026-11-24 (ทำได้เลย): EP5 res1, fire hair",
+  "files": {
+   "C03-B.png": "78e58713691223f7dcdfc0e69eaba9ed37f309900a0371da80b952e4cd9ae8e0",
+   "C03-F.png": "1c53a31277c0eedcffa7aa97b8fbdf9f3cd2554f11db3b363a9beb28a7351c95",
+   "C03-Q.png": "1d7d76e17a19ca0d514e333780bcb6bdc656430516bd6e990c70131f0500bb62",
+   "C03-S.png": "0bb79615b216c8db92565559bc7605894e035c333081497eb08e7c52ef89697f"
+  }
  }
 }
