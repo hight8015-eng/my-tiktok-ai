@@ -437,6 +437,9 @@ export function initShots(timing) { TM.env = timing.env; TM.vis = timing.vis; TM
 export function runShot(sh, t) { reset(t); sh.fn(t - sh.t0, t); }
 export const WHITEK = { k: 0 };
 export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(30); p4reset(); STREET.visible = true; ZC.zcAt(30, camera); ZC.streetAt(30); streetLight(0); TOWER.visible = true; EYEG.visible = true;
+  if (o.k2) { /* v3.1 cover: the throwing knife in the foreground points at Aren's calm smirk; the hunter stays unseen */
+    POLE.visible = true; MIND = 2.2; put(AR(), STREET, { p: [0, .18, AZ], ry: 180, ex: 'sly', head: [0, 6, 0] }); KNIFE.visible = true; { const kp = STREET.localToWorld(V(...(o.kp || [.62, 1.56, -11.2]))); KNIFE.position.copy(kp); KNIFE.lookAt(STREET.localToWorld(V(-.02, 1.5, AZ))); KNIFE.rotateZ(o.kr ?? 1.5); KGLINT.position.copy(kp); KGLINT.material.opacity = .22; }
+    camS(o.cam, o.tgt, o.cam, o.tgt, 0, o.fov || 38); rain3d(STREET, 30, .5); return; }
   put(AR(), STREET, { p: [-.2, .18, -9.6], ry: 12, ex: 'sinister' }); gapAt(STREET, 1.15, -12.8, 1, 30); MIND = 0; const cm = o.cam || [.5, 1.5, -6.4], g = o.tgt || [.25, 1.6, -10.2]; camS(cm, g, cm, g, 0, o.fov || 40); rainAt(30, .5); } };
 export const BENCH = { id: 'BENCH', t0: 0, fn: (lt, t, o = {}) => { reset(0); if (o.roof) { ZC.ROOF.visible = true; ZC.roofAt(3); alleyLight(); setRig(RIGS.alley); put(GM(), ZC.ROOF, { p: [0, 0, -6.2], ry: 180, ex: 'evil' }); const c = o.cam, g = o.tgt; look(V(...c).add(ZC.ROOF.position), V(...g).add(ZC.ROOF.position), o.fov || 50); ZC.zcLate(3, camera); return; } STREET.visible = true; streetLight(0); if (o.rig) setRig({ ...RIGS.street, ...o.rig }); const ids = ['aren', 'guard', 'fire', 'strong', 'thug1', 'thug2', 'thug3', 'gunman'];
   if (o.act) { const L = o.act, n = L.length, sp = o.sp ?? .85; ids.forEach((id) => put(CHARS[id], STREET, { p: [0, -50, -30], visible: false }));
