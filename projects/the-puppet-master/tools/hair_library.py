@@ -105,10 +105,19 @@ def hood(d,view='F'):
 NOAH=[(CX-236,600),(CX-254,490),(CX-228,395),(CX-150,345),(CX-70,320),(CX-26,236),(CX+28,318),(CX+92,252),(CX+122,336),(CX+206,292),(CX+192,384),(CX+276,382),(CX+242,474),(CX+248,610),
       (CX+198,545),(CX+152,490),(CX+60,466),(CX-34,478),(CX-104,532),(CX-148,610),(CX-182,540),(CX-204,590)]
 def hair_noah(d,view='F'):
-    c=hexc('#cdd0da')
+    c=hexc('#cdd0da'); dk=hexc('#8f93a6')
+    def xf(pts,sx,dx): return [(CX+(x-CX)*sx+dx,y) for x,y in pts]
+    TOP=[(CX-70,320),(CX-26,236),(CX+28,318),(CX+92,252),(CX+122,336),(CX+206,292),(CX+192,384)]            # the front's spikes (same shapes in every view)
     if view=='B':
-        back_cap(d,c,720); poly(d,cr([(CX-170,350),(CX-166,250),(CX-60,320),(CX-12,232),(CX+60,312),(CX+176,262),(CX+170,350)],4),c)
-        poly(d,cr([(CX-40,690),(CX-26,740),(CX+8,785),(CX+40,740),(CX+56,690)],5),c); return
+        poly(d,cr([(CX-250,640),(CX-262,470),(CX-206,360),(CX-110,316),(CX-70,320),(CX-26,236),(CX+28,318),(CX+92,252),(CX+122,336),(CX+206,292),(CX+192,384),(CX+256,430),(CX+262,640),(CX+130,700),(CX,716),(CX-130,700)],6),c)
+        strands(d,[[(CX-110,400),(CX-100,500),(CX-90,620)],[(CX+60,340),(CX+70,470),(CX+80,620)]],dk,4); return
+    if view=='S':      # face to the screen-left: the spikes seen from the side, the fringe lock hangs at the front edge, the mass runs back over the nape
+        pts=[(CX-190,540),(CX-214,440),(CX-150,364),(CX-80,330)]+xf(TOP,.62,38)[:4]+[(CX+170,330),(CX+250,440),(CX+268,600),(CX+218,700),(CX+120,690),(CX+40,610),(CX-6,540),(CX-60,590),(CX-100,530),(CX-146,610),(CX-176,560)]
+        poly(d,cr(pts,5),c); strands(d,[[(CX+120,380),(CX+170,500),(CX+190,640)]],dk,4); return
+    if view=='Q':      # 3/4
+        pts=[(CX-216,560),(CX-232,450),(CX-170,372),(CX-100,330)]+xf(TOP,.82,28)+[(CX+250,470),(CX+264,620),(CX+210,700),(CX+120,640),(CX+60,520),(CX+20,540),(CX-30,470),(CX-92,560),(CX-130,520),(CX-168,600),(CX-196,590)]
+        poly(d,cr(pts,5),c); hl(d,[(CX+10,350),(CX+90,358),(CX+136,386),(CX+60,372)],hexc('#f4f6fb'))
+        strands(d,[[(CX-60,360),(CX-70,440),(CX-80,520)],[(CX+60,340),(CX+70,420),(CX+76,500)]],dk,4); return
     poly(d,cr(NOAH,6),c)
     hl(d,[(CX+10,340),(CX+110,352),(CX+160,390),(CX+70,376)],hexc('#f4f6fb'))
     strands(d,[[(CX-80,350),(CX-86,440),(CX-96,540)],[(CX+30,330),(CX+40,420),(CX+50,490)],[(CX+150,350),(CX+170,430),(CX+176,500)],[(CX-200,440),(CX-210,520),(CX-206,570)]],hexc('#8f93a6'),4)
@@ -150,6 +159,34 @@ def hair_topknot(d, view='F'):
     strands(d, [[(CX - 160, 466), (CX - 120, 420), (CX - 60, 392)], [(CX, 460), (CX, 420), (CX, 392)], [(CX + 160, 466), (CX + 120, 420), (CX + 60, 392)]], dk, 4)
     hl(d, [(CX - 40, 300), (CX + 10, 290), (CX + 30, 310), (CX - 20, 320)], hexc('#5e3040'))
 
+# ---- Zero (C12, ep6 the swordsman who cuts anything): long straight slate-black hair to the shoulders, sharp bangs, one silver
+#      streak on the left (silhouette 'long-straight' - nobody else in the cast has hair below the jaw). The hair flows down both sides of
+#      the face and joins the head (user rule), the face stays open between the two falls ----
+ZERO = [(CX - 252, 868), (CX - 272, 700), (CX - 266, 520), (CX - 222, 402), (CX - 142, 338), (CX - 40, 312), (CX + 60, 314), (CX + 160, 342),
+        (CX + 234, 410), (CX + 268, 530), (CX + 272, 700), (CX + 252, 868), (CX + 206, 846), (CX + 212, 650), (CX + 196, 560), (CX + 150, 520),
+        (CX + 116, 470), (CX + 74, 548), (CX + 32, 472), (CX - 16, 560), (CX - 60, 474), (CX - 108, 544), (CX - 146, 478), (CX - 196, 560),
+        (CX - 212, 650), (CX - 206, 846)]
+def hair_zero(d, view='F'):
+    c = hexc('#262b3a'); dk = shade(c, .62); sv = hexc('#d9dde8')
+    if view == 'B':
+        poly(d, cr([(CX - 262, 880), (CX - 270, 540), (CX - 200, 380), (CX, 318), (CX + 200, 380), (CX + 270, 540), (CX + 262, 880), (CX, 900)], 6), c)
+        strands(d, [[(CX - 120, 420), (CX - 130, 640), (CX - 120, 860)], [(CX, 360), (CX, 620), (CX, 880)], [(CX + 120, 420), (CX + 130, 640), (CX + 120, 860)]], dk, 4); return
+    if view == 'Q':                                   # 3/4 (face to screen-left): the back falls cover the right, a narrow fall in front of the near ear
+        poly(d, cr([(CX - 250, 864), (CX - 266, 700), (CX - 258, 520), (CX - 210, 396), (CX - 120, 330), (CX, 308), (CX + 120, 322), (CX + 216, 376), (CX + 266, 470),
+                    (CX + 280, 640), (CX + 282, 800), (CX + 262, 888), (CX + 150, 892), (CX + 70, 870), (CX + 48, 720), (CX + 56, 600), (CX + 84, 530),
+                    (CX + 48, 472), (CX + 10, 552), (CX - 30, 470), (CX - 76, 548), (CX - 116, 474), (CX - 160, 540), (CX - 198, 560), (CX - 212, 650), (CX - 208, 848)], 5), c)
+        strands(d, [[(CX + 200, 460), (CX + 220, 660), (CX + 214, 860)], [(CX + 120, 560), (CX + 120, 720), (CX + 112, 870)], [(CX - 232, 580), (CX - 238, 840)]], dk, 4)
+        poly(d, cr([(CX - 132, 352), (CX - 96, 338), (CX - 86, 420), (CX - 96, 520), (CX - 124, 470)], 4), sv, lw=0); return
+    if view == 'S':                                   # side (face to screen-left): hair from the bangs over the crown down the back to the shoulders
+        poly(d, cr([(CX - 196, 532), (CX - 222, 430), (CX - 150, 344), (CX - 30, 306), (CX + 110, 318), (CX + 220, 384), (CX + 272, 500), (CX + 286, 680), (CX + 276, 892),
+                    (CX + 120, 898), (CX + 40, 872), (CX + 8, 720), (CX + 30, 600), (CX - 30, 556), (CX - 70, 600), (CX - 104, 532), (CX - 140, 590), (CX - 166, 520)], 5), c)
+        strands(d, [[(CX + 200, 430), (CX + 230, 660), (CX + 226, 880)], [(CX + 110, 500), (CX + 120, 700), (CX + 110, 880)]], dk, 4)
+        poly(d, cr([(CX - 176, 380), (CX - 140, 356), (CX - 128, 440), (CX - 140, 520), (CX - 168, 470)], 4), sv, lw=0); return
+    poly(d, cr(ZERO, 5), c)
+    strands(d, [[(CX - 236, 560), (CX - 240, 700), (CX - 232, 840)], [(CX + 236, 560), (CX + 240, 700), (CX + 232, 840)], [(CX + 60, 340), (CX + 70, 420), (CX + 72, 500)]], dk, 4)
+    poly(d, cr([(CX - 150, 352), (CX - 112, 340), (CX - 100, 420), (CX - 108, 530), (CX - 140, 470)], 4), sv, lw=0)      # the silver streak
+    hl(d, [(CX + 20, 330), (CX + 120, 342), (CX + 170, 380), (CX + 70, 366)], shade(c, 1.6))
+
 # ---------- registry (v8 M3): what charsheet.py shows as the Hair Library. silhouette = the outline family (characters in one scene
 # must differ by SILHOUETTE, not only colour - SKILL.md "HAIR LIBRARY" rule); back = how the B view is drawn.
 HAIR = {
@@ -163,6 +200,7 @@ HAIR = {
     'hood':          dict(fn=hood,        name='ฮู้ดลึก หน้าอยู่ในเงา',         silhouette='hood',         back='back_hood'),
     'curly':         dict(fn=hair_curly,  name='ผมหยิกฟูสีน้ำตาล',              silhouette='curly-cloud',  back='own'),
     'topknot':       dict(fn=hair_topknot, name='ผมเกรียนข้าง มวยจุกบนหัว สีไวน์ดำ', silhouette='topknot', back='own'),
+    'long_straight': dict(fn=hair_zero,   name='ผมยาวตรงประบ่า หน้าม้าแหลม ปอยเงินซ้าย', silhouette='long-straight', back='own'),
     'noah_swept':    dict(fn=hair_noah,   name='ผมเงินหวีเสย ปอยหน้าซ้าย',      silhouette='swept-spikes', back='own'),
     'boater':        dict(fn=hat_boater,  name='หมวกฟางปีกแบน (LAST VILLAIN)', silhouette='flat-brim',    back='none', args='band'),
     'cone':          dict(fn=hat_cone,    name='หมวกงอบ (LAST VILLAIN)',       silhouette='cone',         back='none', args='band'),

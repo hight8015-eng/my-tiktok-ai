@@ -55,14 +55,14 @@
   }
  },
  "C09": {
-  "version": 2,
-  "approved": "2026-11-24 00:31",
-  "note": "user chose the right side (3D turned views, original front) 2026-11-24",
+  "version": 3,
+  "approved": "2026-11-24 10:31",
+  "note": "user OK 2026-11-24 (Replace C09): hand-drawn turned views from the front outline, same line style at every angle",
   "files": {
-   "C09-B.png": "87f48f3669dc4fc8d130568008bed6ea7028af4b75fa12a6e2f5b46325e83313",
+   "C09-B.png": "96647a074d2d2578a0ff3c0055c240ffe91c28794485b79ca321898ac6bc81c5",
    "C09-F.png": "9212d5cc8e4f48abc6cbc307bca2ea1fac06d33dbfd6c343ed491a2429b0cee3",
-   "C09-Q.png": "8ea662fdf0751ce8fc52b645386d899474ae4e471461f8764f9251f7d0c52f28",
-   "C09-S.png": "d79d86f84c8f4ea4debe267f64c9387c8f509e784cc3a0a2462e03576aebe569"
+   "C09-Q.png": "6dc06989bc5215614a25195941b3c4a25f307b1c868b649013cf9529a981000d",
+   "C09-S.png": "0877558d22c43bb3911e49255cc0ead8cd589fde332d6d0259d2e685a119e58f"
   }
  },
  "C10": {

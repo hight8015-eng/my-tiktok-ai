@@ -16,7 +16,8 @@ CH={'C01':(hair_aren,villager,(hexc('#1b1820'),)),'C02':(cap_guard,villager,(hex
     'C07':(hat_bandana,villager,(hexc('#38404a'),)),'C08':(hood,villager,(hexc('#3a3448'),),back_hood),
     'C09':(hair_noah,villager,(hexc('#222a38'),)),
     'C10':(hair_curly,villager,(hexc('#8a5a34'),)),
-    'C11':(hair_topknot,villager,(hexc('#2f3a2e'),))}
+    'C11':(hair_topknot,villager,(hexc('#2f3a2e'),)),
+    'C12':(hair_zero,villager,(hexc('#1e2433'),))}
 for cid,spec in CH.items():
     hat,cos,args=spec[:3]; back=spec[3] if len(spec)>3 else None
     for v in 'FQSB':
