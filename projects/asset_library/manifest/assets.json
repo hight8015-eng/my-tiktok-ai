@@ -413,6 +413,19 @@
    "sha256": "75c7d96a8e60c4c5073767508e34e88c73677a3641e40bb8aaa0f1d6674391c0",
    "size_mb": 8.071422,
    "date": "2026-11-24"
+  },
+  "quaternius:UAL1_Standard": {
+   "source": "quaternius",
+   "kind": "animation",
+   "url": "https://quaternius.itch.io/universal-animation-library",
+   "file_url": "local:UAL1_Standard.zip",
+   "path": "models/quaternius/quaternius_UAL1_Standard",
+   "licence": "CC0-1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": "itch page: Free to use in personal, educational and commercial projects (CC0 License); License.txt in the zip: CC0 1.0 Universal Public Domain Dedication",
+   "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+   "size_mb": 15.904933,
+   "date": "2026-11-24"
   }
  }
 }

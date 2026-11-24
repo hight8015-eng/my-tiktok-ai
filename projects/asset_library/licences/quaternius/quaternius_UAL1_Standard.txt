@@ -1,0 +1,8 @@
+quaternius:UAL1_Standard
+source: quaternius
+url: https://quaternius.itch.io/universal-animation-library
+licence: CC0-1.0
+licence page: https://creativecommons.org/publicdomain/zero/1.0/
+evidence: itch page: Free to use in personal, educational and commercial projects (CC0 License); License.txt in the zip: CC0 1.0 Universal Public Domain Dedication
+read: 2026-11-24
+sha256: cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724
