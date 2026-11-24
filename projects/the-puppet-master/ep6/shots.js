@@ -324,7 +324,7 @@ function swordAt(C, a = 15, len = 1, o = {}) {
   // old calls pass a = 15 (held low) or 160+ (pointing down): mapped to a relaxed low carry / a point-down carry. raw:true passes the angle through (180 = the blade continues the forearm line, 150 = tilted forward 30 deg)
   const rx = o.raw ? a : (a < 60 ? 148 : 172);
   C._hold = { R: { obj: SWORD, off: o.off || [0, -.02, 0], rot: [rx, o.ry ?? 0, o.rz ?? 0], wrist: o.wrist || 0, mass: o.mass ?? .35, noClip: o.noClip ?? false } };
-  SWORD.visible = len > .02; BLADE.scale.set(2.2, len, 1.7); BLADE.position.y = .1 + .52 * len; SGL.position.set(0, .1 + 1.04 * len, 0); SGL.material.opacity = o.glow ?? .35 * Math.min(1, len); }
+  SWORD.visible = len > .02; BLADE.scale.set(3.4, len, 2.2); BLADE.position.y = .1 + .52 * len; SGL.position.set(0, .1 + 1.04 * len, 0); SGL.material.opacity = o.glow ?? .35 * Math.min(1, len); }
 // ---- slash effects, from the references: a crescent that appears at full size in 1-2 frames, white core + cyan edge, thick in the middle and tapered, gone in ~4 frames
 const SMEARS = [];
 function mkSmear() { const N = 40, g = new THREE.BufferGeometry(), pos = new Float32Array((N + 1) * 2 * 3), uv = new Float32Array((N + 1) * 2 * 2), idx = [];
@@ -351,7 +351,7 @@ function slashPose(lt, K) {
   if (lt < K.b) { const u = eIO(u1); h = lp(rest, K.apex, u); lean = lerp(0, K.leanA, u); hip = lerp(0, K.hipA ?? 0, u); tw = lerp(0, K.twA ?? 0, u); if (u1 >= 1) h = h.map((v, i) => v + (i === 1 ? .012 : .008) * Math.sin(lt * 61 + i)); }
   else if (lt < K.c) { const u = u2 * u2 * (1.4 - .4 * u2); h = lp(K.apex, K.to, u); h[1] += (K.arc ?? 0) * Math.sin(Math.PI * u); lean = lerp(K.leanA, K.leanB, u); hip = lerp(K.hipA ?? 0, K.hipB ?? 0, u); tw = lerp(K.twA ?? 0, K.twB ?? 0, u); }
   else { const u = eOut(u3); h = lp(K.to, K.rest2 || rest, u * .75); lean = lerp(K.leanB, K.leanB * .3, u); hip = lerp(K.hipB ?? 0, 0, u); tw = lerp(K.twB ?? 0, 0, u); }
-  const P = { hR: h, lean, hipY: hip, twist: tw }; if (K.two) P.hL = [h[0] - .1, h[1] - .06, h[2] + .02]; return P; }
+  const P = { hR: h, lean, hipY: hip, twist: tw }; if (K.two) { const S = [.22, .72, 0], d = [h[0] - S[0], h[1] - S[1], h[2] - S[2]], L = Math.hypot(...d) || 1, g = K.grip ?? .13; P.hL = [h[0] - d[0] / L * g - .02, h[1] - d[1] / L * g, h[2] - d[2] / L * g]; } return P; }
 const flash = (lt, c, a = .5, d = .1) => tintAt('#eaf2ff', lt >= c && lt < c + d ? a * (1 - (lt - c) / d) : 0);
 // scabbard for the draw: a dark sheath at Zero's hip (screen-right), mouth at M, running along +x; the blade hides inside it
 const SCAB = group({ parent: scene }); SCAB.visible = false; mesh(rbox(1.12, .055, .055), toon('#14101c'), { p: [.56, 0, 0], parent: SCAB, cast: false }); mesh(rbox(.05, .075, .075), toon('#c9a24a'), { p: [.01, 0, 0], parent: SCAB, cast: false }); mesh(rbox(.06, .05, .05), toon('#b3262e'), { p: [.5, 0, 0], parent: SCAB, cast: false });
@@ -496,7 +496,7 @@ export function initShots(timing) { TM.env = timing.env; TM.vis = timing.vis; TM
 export function runShot(sh, t) { reset(t); sh.fn(t - sh.t0, t); }
 export const WHITEK = { k: 0 };
 export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(30); p6resetAll(); PLZ.visible = true; setLight('plaza'); MIND = 0;
-  if (o.hold) { PLZ.visible = true; setLight('plaza'); put(ZR(), PLZ, { p: [0, 0, ZZ], ry: 0, ex: 'stoic', ...(o.pose || {}) }); swordAt(ZR(), o.a ?? 0, 1, o.so || {}); look(V(...(o.cam || [-1.4, 1.2, ZZ + 3.2])).add(PLZ.position), V(...(o.tgt || [0, 1.0, ZZ])).add(PLZ.position), o.fov || 40); return; }
+  if (o.hold) { PLZ.visible = true; setLight('plaza'); put(ZR(), PLZ, { p: [0, 0, ZZ], ry: o.ry ?? 0, ex: 'stoic', ...(o.K ? slashPose(o.lt, o.K) : (o.pose || {})) }); swordAt(ZR(), o.a ?? 168, 1, o.so || { raw: true, mass: .5 }); scene.updateMatrixWorld(true); attachHeld(ZR()); look(V(...(o.cam || [-1.4, 1.2, ZZ + 3.2])).add(PLZ.position), V(...(o.tgt || [0, 1.0, ZZ])).add(PLZ.position), o.fov || 40); return; }
   if (o.set === 'shrine') { SHR.visible = true; setLight('shrine'); put(ZR(), SHR, { p: [0, 0, -8], ry: 0, ex: 'angry' }); swordAt(ZR(), 150, 1); scene.updateMatrixWorld(true); attachHeld(ZR()); const c2 = o.cam || [-1.0, 1.25, -4.6], g2 = o.tgt || [0, 1.85, -8]; look(V(...c2).add(SHR.position), V(...g2).add(SHR.position), o.fov || 44); rain3d(SHR, 30, .4); return; }
   if (o.set === 'scrap') { SCR.visible = true; setLight('scrap'); put(ZR(), SCR, { p: [0, 0, -1], ry: 0, ex: 'angry' }); swordAt(ZR(), 110, 1); scene.updateMatrixWorld(true); attachHeld(ZR()); split(PIPE, SCR, [1.7, 0, -.4], 1, .3, .1); cutFlash(SCR, [1.7, 1.0, -.4], .1, 1.2); for (let i = 0; i < 9; i++) sparkAt(SCR.localToWorld(V(1.7 + (hs(i) - .5) * .5, .9 + hs(i + 5) * .5, -.4)), .8, .6); const c3 = o.cam || [-1.4, 1.3, 2.4], g3 = o.tgt || [.6, 1.5, -.8]; look(V(...c3).add(SCR.position), V(...g3).add(SCR.position), o.fov || 44); rain3d(SCR, 30, .5); return; }
   put(ZR(), PLZ, { p: [0, 0, ZZ], ry: 0, ex: 'angry' }); swordAt(ZR(), 150, 1); bldSplit(1); scene.updateMatrixWorld(true); attachHeld(ZR()); put(AR(), PLZ, { p: [-1.1, 0, ZZ + 3.6], ry: 200, ex: 'calm' });
