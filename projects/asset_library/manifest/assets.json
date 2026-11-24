@@ -509,6 +509,152 @@
    "sha256": "72bf4321acbb39ddbc3b786f5996813b2a3cede12efefb47955e97ea9668985b",
    "size_mb": 5.989511,
    "date": "2026-11-24"
+  },
+  "polyhaven:modern_arm_chair_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/modern_arm_chair_01",
+   "file_url": "https://api.polyhaven.com/files/modern_arm_chair_01",
+   "path": "models/polyhaven/modern_arm_chair_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "aadf27151b5962724bdd82cb8095c916f9c9a80eba89bcf1edc7baee25336fe8",
+   "size_mb": 2.698032,
+   "authors": {
+    "Vibrant Nordic": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:coffee_table_round_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/coffee_table_round_01",
+   "file_url": "https://api.polyhaven.com/files/coffee_table_round_01",
+   "path": "models/polyhaven/coffee_table_round_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "39bfe5d580bfa22a41e4b5d9299dc9afa848ab2108689756d615457de281fe8f",
+   "size_mb": 1.563153,
+   "authors": {
+    "Ulan Cabanilla": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:potted_plant_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/potted_plant_01",
+   "file_url": "https://api.polyhaven.com/files/potted_plant_01",
+   "path": "models/polyhaven/potted_plant_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "36ff3e717362de9d0bc1ed4b006a082498b27b2119cfc24c9bb9c6cc8246f19f",
+   "size_mb": 6.325139,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:potted_plant_02:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/potted_plant_02",
+   "file_url": "https://api.polyhaven.com/files/potted_plant_02",
+   "path": "models/polyhaven/potted_plant_02",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "4c8d9834f504c445c4b762ee99f84e6df07a0a98a61a13382e818c0ccf56c3b2",
+   "size_mb": 2.634698,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:marble_bust_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/marble_bust_01",
+   "file_url": "https://api.polyhaven.com/files/marble_bust_01",
+   "path": "models/polyhaven/marble_bust_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "0a6763ea8055e1c65c9d1772f215f8ea6772a676748c2f292249d61a3d2a59ee",
+   "size_mb": 0.898283,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:modern_ceiling_lamp_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+   "file_url": "https://api.polyhaven.com/files/modern_ceiling_lamp_01",
+   "path": "models/polyhaven/modern_ceiling_lamp_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "6c5dcfeb0ed5e29d1c974c0ebc8117d018805c97f52f2e05d60a24df14d5a53b",
+   "size_mb": 0.436065,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "ambientcg:Marble012:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Marble012",
+   "file_url": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "path": "materials/ambientcg/Marble012/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "b04384c6d49ce73baeb70db7ea4abfe9948fc9b74b9fd92c3766970662bf2c43",
+   "size_mb": 4.672904,
+   "date": "2026-11-24"
+  },
+  "polyhaven:potted_plant_04:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/potted_plant_04",
+   "file_url": "https://api.polyhaven.com/files/potted_plant_04",
+   "path": "models/polyhaven/potted_plant_04",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "dca8abf8a104fa7952eca6209f1b386b199ea14b2cba8c4f64776a7a539f29ac",
+   "size_mb": 2.122625,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "date": "2026-11-24"
   }
  }
 }

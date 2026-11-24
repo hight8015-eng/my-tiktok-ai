@@ -1,0 +1,8 @@
+polyhaven:marble_bust_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/marble_bust_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 0a6763ea8055e1c65c9d1772f215f8ea6772a676748c2f292249d61a3d2a59ee

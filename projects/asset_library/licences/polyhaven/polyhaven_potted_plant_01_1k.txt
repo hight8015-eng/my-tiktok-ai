@@ -1,0 +1,8 @@
+polyhaven:potted_plant_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/potted_plant_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 36ff3e717362de9d0bc1ed4b006a082498b27b2119cfc24c9bb9c6cc8246f19f

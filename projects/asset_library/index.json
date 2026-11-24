@@ -267,5 +267,93 @@
   ],
   "materials": 1,
   "src": "office_notepads_1k.gltf"
+ },
+ "models/polyhaven/modern_arm_chair_01/1k/modern_arm_chair_01_1k.gltf": {
+  "surfaces": [
+   0.37,
+   0.4
+  ],
+  "tris": 8000,
+  "size": [
+   0.82,
+   1.023,
+   0.987
+  ],
+  "materials": 2,
+  "src": "modern_arm_chair_01_1k.gltf"
+ },
+ "models/polyhaven/coffee_table_round_01/1k/coffee_table_round_01_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 4044,
+  "size": [
+   1.301,
+   0.491,
+   1.301
+  ],
+  "materials": 1,
+  "src": "coffee_table_round_01_1k.gltf"
+ },
+ "models/polyhaven/potted_plant_01/1k/potted_plant_01_1k.gltf": {
+  "surfaces": [
+   0.38
+  ],
+  "tris": 8000,
+  "size": [
+   0.587,
+   1.357,
+   0.63
+  ],
+  "materials": 2,
+  "src": "potted_plant_01_1k.gltf"
+ },
+ "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf": {
+  "surfaces": [
+   0.38
+  ],
+  "tris": 7999,
+  "size": [
+   0.701,
+   0.842,
+   0.658
+  ],
+  "materials": 2,
+  "src": "potted_plant_02_1k.gltf"
+ },
+ "models/polyhaven/marble_bust_01/1k/marble_bust_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.272,
+   0.515,
+   0.3
+  ],
+  "materials": 1,
+  "src": "marble_bust_01_1k.gltf"
+ },
+ "models/polyhaven/modern_ceiling_lamp_01/1k/modern_ceiling_lamp_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 5602,
+  "size": [
+   0.432,
+   0.952,
+   0.432
+  ],
+  "materials": 3,
+  "src": "modern_ceiling_lamp_01_1k.gltf"
+ },
+ "models/polyhaven/potted_plant_04/1k/potted_plant_04_1k.gltf": {
+  "surfaces": [
+   0.5
+  ],
+  "tris": 7999,
+  "size": [
+   0.168,
+   0.267,
+   0.185
+  ],
+  "materials": 1,
+  "src": "potted_plant_04_1k.gltf"
  }
 }

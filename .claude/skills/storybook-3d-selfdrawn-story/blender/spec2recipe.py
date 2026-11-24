@@ -70,9 +70,10 @@ def build(S, fetch=True):
         w, h, d = S['room']['size']; z0 = S['room'].get('z0', -d / 2); zc = z0 + d / 2; t = S['room'].get('tex_tile', 2.5); r['_room'] = [-w / 2, z0, w / 2, z0 + d, h]
         O.append({'kind': 'box', 'name': 'floor', 'size': [w, .1, d], 'pos': [0, -.05, zc], 'color': '#3a3d46', 'res': 2048, **({'tex': tex(S['room'].get('floor'), t)} if S['room'].get('floor') else {})})
         O.append({'kind': 'box', 'name': 'ceiling', 'size': [w, .2, d], 'pos': [0, h + .1, zc], 'color': '#23262e', 'res': 1024, **({'tex': tex(S['room'].get('ceiling'), t)} if S['room'].get('ceiling') else {})})
-        wt = tex(S['room'].get('walls'), t)
+        wt = tex(S['room'].get('walls'), t); openw = set(S['room'].get('open', []))     # open: walls left out (a glass wall onto the city is a layer 'box' named *_glass)
         for nm, size, pos in (('wall_back', [w, h, .3], [0, h / 2, z0 - .15]), ('wall_front', [w, h, .3], [0, h / 2, z0 + d + .15]), ('wall_l', [.3, h, d], [-w / 2 - .15, h / 2, zc]), ('wall_r', [.3, h, d], [w / 2 + .15, h / 2, zc])):
-            O.append({'kind': 'box', 'name': nm, 'size': size, 'pos': pos, 'color': '#2e333e', 'res': 1024, **({'tex': wt} if wt else {})})
+            if nm.split('_')[1] in openw: continue
+            O.append({'kind': 'box', 'name': nm, 'size': size, 'pos': pos, 'color': S['room'].get('wall_color', '#2e333e'), 'res': 1024, **({'tex': wt} if wt else {})})
     else:
         gw, gd = S.get('ground', {}).get('size', [40, 40]); r['_room'] = [-gw / 2, -gd / 2, gw / 2, gd / 2, 30]
         O.append({'kind': 'box', 'name': 'ground', 'size': [gw, .1, gd], 'pos': [0, -.05, 0], 'color': '#3a3d46', 'res': 2048, **({'tex': tex(S['ground'].get('material'), S['ground'].get('tex_tile', 3))} if S.get('ground', {}).get('material') else {})})
@@ -105,7 +106,7 @@ def build(S, fetch=True):
         elif k == 'ceiling':
             for p in L['points']: dz.place(files[0], [p[0], H - (L.get('drop', 0) + dz.size(files[0], hgt)[1]), p[2]], L.get('ry', 0), hgt, collide=False, foot=False, hang=True, **meta)
         elif k == 'screens':
-            import random as _r; screen_wall(r, _r.Random(S.get('seed', 7)), L.get('x', x0 + .6), L.get('y', .6), L.get('z', z0_ + .02), L.get('cols', 10), L.get('rows', 4), L.get('w', .9), L.get('h', .52), hero=tuple(L['hero']) if L.get('hero') else None)
+            import random as _r; screen_wall(r, _r.Random(S.get('seed', 7)), L.get('x', x0 + .6), L.get('y', .6), L.get('z', z0_ + .02), L.get('cols', 10), L.get('rows', 4), L.get('w', .9), L.get('h', .52), axis=L.get('axis', 'x'), hero=tuple(L['hero']) if L.get('hero') else None)
         elif k == 'on_surfaces':                                              # things ON shelves / desk tops: surface heights come from the model (asset_prep 'surfaces')
             import math, random as _r; rr = _r.Random(S.get('seed', 7) + lay); fill = min(1, L.get('fill', .7) * (D if lay >= 4 else 1)); ix = index()
             for t in [o for o in list(O) if o['kind'] == 'asset' and L['target'] in o['name']]:

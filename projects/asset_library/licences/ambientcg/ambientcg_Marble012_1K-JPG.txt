@@ -1,0 +1,8 @@
+ambientcg:Marble012:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/Marble012
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-24
+sha256: b04384c6d49ce73baeb70db7ea4abfe9948fc9b74b9fd92c3766970662bf2c43
