@@ -1,0 +1,8 @@
+ambientcg:Bricks105:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/Bricks105
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-24
+sha256: d81326d3193b279c226d24eb0dd311fa0126ff208f9e7248adfb9f8dc94be0db

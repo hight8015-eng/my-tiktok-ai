@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "assets": {
+  "ambientcg:Asphalt033:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Asphalt033",
+   "file_url": "https://ambientcg.com/get?file=Asphalt033_1K-JPG.zip",
+   "path": "materials/ambientcg/Asphalt033/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "c71801b342dbea594dbdd0bd2ddc0a6d13f813c923fca408b9f5b9ee5e58aba2",
+   "size_mb": 9.722569,
+   "date": "2026-11-24"
+  },
+  "polyhaven:Barrel_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/Barrel_01",
+   "file_url": "https://api.polyhaven.com/files/Barrel_01",
+   "path": "models/polyhaven/Barrel_01",
+   "formats": [
+    "gltf",
+    "fbx",
+    "blend"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "e97cbd187adad5848d1aeeea320a7988ed0611dbdb45e34e1d8fbf33db2c518e",
+   "size_mb": 8.839784,
+   "authors": {
+    "Jorge Camacho": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:caged_hanging_light:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/caged_hanging_light",
+   "file_url": "https://api.polyhaven.com/files/caged_hanging_light",
+   "path": "models/polyhaven/caged_hanging_light",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "71c6265794bd98e90d9b356db7d7d6bcdbcf81c2ca3b3f280e55372969491c17",
+   "size_mb": 3.066504,
+   "authors": {
+    "Ulan Cabanilla": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:sunset_jhbcentral:2k": {
+   "source": "polyhaven",
+   "kind": "hdri",
+   "url": "https://polyhaven.com/a/sunset_jhbcentral",
+   "file_url": "https://api.polyhaven.com/files/sunset_jhbcentral",
+   "path": "hdri/polyhaven/sunset_jhbcentral",
+   "formats": [
+    "hdr"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "92616bd8bef29668d4ba00b99b6098e8110aa99d14149529b267c15b4a5c577e",
+   "size_mb": 6.099369,
+   "authors": {
+    "Greg Zaal": "Processing",
+    "Dimitrios Savva": "Photography"
+   },
+   "date": "2026-11-24"
+  },
+  "ambientcg:Concrete049:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Concrete049",
+   "file_url": "https://ambientcg.com/get?file=Concrete049_1K-JPG.zip",
+   "path": "materials/ambientcg/Concrete049/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "9059f073d3424a8eefdf87dfa9deaf227c5ca9fe47b9f54f47a761ea96ad199d",
+   "size_mb": 10.406004,
+   "date": "2026-11-24"
+  },
+  "ambientcg:Bricks105:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Bricks105",
+   "file_url": "https://ambientcg.com/get?file=Bricks105_1K-JPG.zip",
+   "path": "materials/ambientcg/Bricks105/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "d81326d3193b279c226d24eb0dd311fa0126ff208f9e7248adfb9f8dc94be0db",
+   "size_mb": 4.84098,
+   "date": "2026-11-24"
+  },
+  "ambientcg:Metal063:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Metal063",
+   "file_url": "https://ambientcg.com/get?file=Metal063_1K-JPG.zip",
+   "path": "materials/ambientcg/Metal063/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "cc0a7f83d4bfd6c5d38638d17a0c214a004ccd295b8c554c959537bc278167ed",
+   "size_mb": 5.620613,
+   "date": "2026-11-24"
+  }
+ }
+}

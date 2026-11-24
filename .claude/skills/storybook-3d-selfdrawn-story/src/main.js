@@ -322,11 +322,11 @@ let ACC = null, ACX = null;
 window.frame = (t, opts = {}) => {
   let i = SHOTS.length - 1; for (let k = 0; k < SHOTS.length; k++) if (t < SHOTS[k].t1) { i = k; break; }
   const n = opts.shutter ?? SHOTS[i].shutter ?? globalThis.SHUTTER ?? 1;
-  if (!(n > 1)) { frame1(t, opts); return out.toDataURL('image/jpeg', .92); }
+  if (!(n > 1)) { frame1(t, opts); return out.toDataURL('image/jpeg', window.JQ ?? .92); }
   if (!ACC) { ACC = document.createElement('canvas'); ACC.width = 1080; ACC.height = 1920; ACX = ACC.getContext('2d'); }
   const ang = (globalThis.SHUTTER_ANGLE ?? 180) / 360;
   for (let k = 0; k < n; k++) { frame1(t + (k / (n - 1) - .5) * ang / 30, opts); ACX.globalAlpha = 1 / (k + 1); ACX.drawImage(out, 0, 0); }
-  ACX.globalAlpha = 1; X.drawImage(ACC, 0, 0); return out.toDataURL('image/jpeg', .92);
+  ACX.globalAlpha = 1; X.drawImage(ACC, 0, 0); return out.toDataURL('image/jpeg', window.JQ ?? .92);
 };
 window.cover = (o = {}) => { reset0(); COVER.fn(0, 57.5, o); updateSprites(E.camera); Wd.updateSky(57.5); E.render(); X.drawImage(E.glc, 0, 0); bloom(); return out.toDataURL('image/jpeg', .95); };
 window.bench = (o = {}) => { reset0(); BENCH.fn(0, 20, o); updateSprites(E.camera); Wd.updateSky(20); E.render(); X.drawImage(E.glc, 0, 0); bloom(); return out.toDataURL('image/jpeg', .95); };

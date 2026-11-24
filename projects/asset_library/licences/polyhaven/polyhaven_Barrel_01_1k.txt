@@ -1,0 +1,8 @@
+polyhaven:Barrel_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/Barrel_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: e97cbd187adad5848d1aeeea320a7988ed0611dbdb45e34e1d8fbf33db2c518e

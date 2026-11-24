@@ -1,0 +1,8 @@
+polyhaven:sunset_jhbcentral:2k
+source: polyhaven
+url: https://polyhaven.com/a/sunset_jhbcentral
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 92616bd8bef29668d4ba00b99b6098e8110aa99d14149529b267c15b4a5c577e

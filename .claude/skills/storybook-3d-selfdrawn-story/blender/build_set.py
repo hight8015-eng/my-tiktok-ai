@@ -14,10 +14,16 @@
 #   "colliders": [ {"name": "col_pillar", "size": [.8, 4, .8], "pos": [0, 2, -1.9]} ] }
 import bpy, bmesh, json, sys, math, os
 from mathutils import Vector, Euler
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import assetio   # v8.4 (M2): asset import / normalise
 argv = sys.argv[sys.argv.index('--') + 1:]; RECIPE, OUT = argv[0], os.path.abspath(argv[1]); os.makedirs(os.path.dirname(OUT), exist_ok=True)   # abspath: render.filepath misresolves relative paths
 SAMPLES = int(argv[argv.index('--samples') + 1]) if '--samples' in argv else 128
 RES = int(argv[argv.index('--res') + 1]) if '--res' in argv else 1024
 R = json.load(open(RECIPE, encoding='utf-8-sig')); BASE = os.path.dirname(os.path.abspath(RECIPE))
+LIBDIR = os.environ.get('ASSET_LIB') or R.get('asset_lib') or 'E:/Claude Animate/projects/asset_library'    # v8.4: shared CC0 library (tools/asset_lib.py)
+def P(f):                                                                     # a path as given, next to the recipe, or inside the asset library
+    for c in (f, os.path.join(BASE, f), os.path.join(LIBDIR, f)):
+        if os.path.isabs(c) and os.path.exists(c): return c
+    return os.path.join(BASE, f)
 yz = lambda p: Vector((p[0], -p[2], p[1]))                                  # our (x, y-up, z) -> Blender (x, -z, y)
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)) + (1,)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -25,10 +31,38 @@ sc.render.engine = 'CYCLES'; sc.view_settings.view_transform = 'Standard'; sc.cy
 def nodes_on(d):                                                              # use_nodes is deprecated (default True in new Blenders): only set it where needed
     if bpy.app.version < (5, 0, 0): d.use_nodes = True
 def shade(c, k): return tuple(min(1, v * k) for v in c[:3]) + (1,)
+def pbr_tex(nt, b, d):                                                          # v8.4 (M3): an ambientCG PBR set, box-projected in metres (floors/walls never stretch). {"pbr": "Asphalt033", "res": "1K", "tile": 2.0, "tint": "#8090b0", "tint_amt": .5, "rough_k": .6, "normal": 1.0}
+    mid, res = d['pbr'], d.get('res', '1K'); folder = P(f'materials/ambientcg/{mid}/{res}-JPG')
+    def img(suf, nc):
+        fp = os.path.join(folder, f'{mid}_{res}-JPG_{suf}.jpg')
+        if not os.path.exists(fp): return None
+        im = bpy.data.images.load(fp, check_existing=True)
+        if nc: im.colorspace_settings.name = 'Non-Color'
+        return im
+    c = img('Color', False)
+    if c is None: print('PBR MISSING', mid, res, folder); return False
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); k = 1 / d.get('tile', 2.0); mp.inputs['Scale'].default_value = (k, k, k); nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    def tn(im):
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; t.projection = 'BOX'; t.projection_blend = .25; nt.links.new(mp.outputs[0], t.inputs['Vector']); return t
+    out = tn(c).outputs['Color']
+    if d.get('tint'):
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = d.get('tint_amt', .6); mx.inputs[7].default_value = rgb(d['tint']); nt.links.new(out, mx.inputs[6]); out = mx.outputs[2]
+    nt.links.new(out, b.inputs['Base Color'])
+    r = img('Roughness', True)
+    if r:
+        ro = tn(r).outputs['Color']
+        if d.get('rough_k') is not None: mm = nt.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = d['rough_k']; nt.links.new(ro, mm.inputs[0]); ro = mm.outputs[0]
+        nt.links.new(ro, b.inputs['Roughness'])
+    mt = img('Metalness', True)
+    if mt: nt.links.new(tn(mt).outputs['Color'], b.inputs['Metallic'])
+    n = img('NormalGL', True)
+    if n: nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = d.get('normal', 1.0); nt.links.new(tn(n).outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
+    return True
 def mat(name, color, emit=0, rough=.7, tex=None):                              # tex: None | 'concrete' | 'wood' | 'brick' | 'metal'  (procedural, baked into the lightmap)
     m = bpy.data.materials.new(name); nodes_on(m); nt = m.node_tree; b = nt.nodes['Principled BSDF']; base = rgb(color)
     b.inputs['Base Color'].default_value = base; b.inputs['Roughness'].default_value = rough
-    if tex:
+    if isinstance(tex, dict): pbr_tex(nt, b, tex)                           # v8.4 (M3): image-based PBR material
+    elif tex:
         tc = nt.nodes.new('ShaderNodeTexCoord')
         if tex == 'brick':
             br = nt.nodes.new('ShaderNodeTexBrick'); br.inputs['Color1'].default_value = shade(base, 1.15); br.inputs['Color2'].default_value = shade(base, .72)
@@ -57,18 +91,15 @@ for o in R.get('objects', []):
         if R.get('style', {}).get('bevel') and o['kind'] == 'box' and not o.get('nobevel'): bv = ob.modifiers.new('bevel', 'BEVEL'); bv.width = min(R['style']['bevel'], min(o['size']) / 3); bv.segments = 2
         ob.data.materials.append(mat(o['name'] + '_m', o.get('color', '#808080'), o.get('emit', 0), o.get('rough', .7), o.get('tex')))
         if o.get('group'): groups.setdefault(o['group'], []).append(ob)
-    elif o['kind'] == 'asset':
-        f = os.path.join(BASE, o['file']); before = set(bpy.data.objects)
-        if f.endswith(('.glb', '.gltf')): bpy.ops.import_scene.gltf(filepath=f)
-        elif f.endswith('.fbx'): bpy.ops.import_scene.fbx(filepath=f)
-        elif f.endswith('.obj'): bpy.ops.wm.obj_import(filepath=f)
-        new = [x for x in bpy.data.objects if x not in before and x.type == 'MESH']
-        if not new: print('ASSET EMPTY', f); continue
-        bpy.ops.object.select_all(action='DESELECT')
-        for x in new: x.select_set(True)
-        bpy.context.view_layer.objects.active = new[0]; bpy.ops.object.join(); ob = bpy.context.object
-        ob.location = yz(o['pos']); ob.rotation_euler = Euler([math.radians(v) for v in (o.get('rot', [0, 0, 0])[0], -o.get('rot', [0, 0, 0])[2], o.get('rot', [0, 0, 0])[1])])
-        ob.scale = [o.get('scale', 1)] * 3
+    elif o['kind'] == 'asset':                                                # v8.4: glb/gltf/fbx/obj/blend; "height": m scales to that height; origin = bottom centre; "collide": true|pad adds col_<name>
+        try: ob, info = assetio.load_asset(P(o['file']), o.get('height'))
+        except RuntimeError as e: print(e); continue
+        rot = o.get('rot', [0, 0, 0]); ob.location = yz(o['pos']); ob.rotation_euler = Euler([math.radians(v) for v in (rot[0], -rot[2], rot[1])])
+        if not o.get('height'): ob.scale = [o.get('scale', 1)] * 3
+        print('ASSET', o['name'], info)
+        if o.get('collide'):
+            lo, hi = assetio.world_bbox(ob); pad = 0 if o['collide'] is True else float(o['collide']); bpy.ops.mesh.primitive_cube_add(size=1, location=(lo + hi) / 2)
+            cb = bpy.context.object; cb.scale = (hi - lo) + Vector((2 * pad, 2 * pad, 2 * pad)); cb.name = 'col_' + o['name']; cb.hide_render = True
     else: continue
     ob.name = o['name']; objs.append(ob)
 for gname, members in groups.items():                                          # "group": props that share one baked texture (fewer bakes, one draw call each)
@@ -95,7 +126,9 @@ for cm in R.get('cams', []):
     d = yz(cm['look']) - e.location; e.rotation_euler = d.to_track_quat('Y', 'Z').to_euler()   # glTF export rotates empties' axes: Blender +Y -> glTF -Z, which blendset.js reads as "forward"
 W = R.get('world', {}); wd = bpy.data.worlds.new('w'); sc.world = wd; nodes_on(wd); bg = wd.node_tree.nodes['Background']
 if W.get('hdri'):
-    env = wd.node_tree.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(BASE, W['hdri'])); wd.node_tree.links.new(env.outputs[0], bg.inputs[0])
+    env = wd.node_tree.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(P(W['hdri']))   # v8.4: HDRI from the library; world.hdri_rot turns it (deg)
+    tcw = wd.node_tree.nodes.new('ShaderNodeTexCoord'); mpw = wd.node_tree.nodes.new('ShaderNodeMapping'); mpw.inputs['Rotation'].default_value = (0, 0, math.radians(W.get('hdri_rot', 0)))
+    wd.node_tree.links.new(tcw.outputs['Generated'], mpw.inputs['Vector']); wd.node_tree.links.new(mpw.outputs[0], env.inputs['Vector']); wd.node_tree.links.new(env.outputs[0], bg.inputs[0])
 else: bg.inputs[0].default_value = rgb(W.get('color', '#202020'))
 bg.inputs[1].default_value = W.get('strength', .5)
 # ---- preview: lit Cycles render from the first cam mark (cam_door) through a real camera -> <out>.png ; use --no-preview to skip
