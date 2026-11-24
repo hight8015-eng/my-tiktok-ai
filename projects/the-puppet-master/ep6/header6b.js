@@ -24,7 +24,9 @@ const ZPC = (lt, extra = {}) => live(lt, 31, { p: [0, 0, -1], ry: 0, ex: 'stoic'
 //      rot = orientation relative to the hand (deg); the blade runs along the sword's local +y.
 const SWORD_BASE = [0, 0, 0];
 function swordAt(C, a = 15, len = 1, o = {}) {
-  C._hold = { R: { obj: SWORD, off: o.off || [0, .02, 0], rot: [(o.rx ?? SWORD_BASE[0]) + a, (o.ry ?? SWORD_BASE[1]), (o.rz ?? SWORD_BASE[2])], wrist: o.wrist || 0, mass: o.mass ?? .35, noClip: o.noClip ?? false } };
+  // old calls pass a = 15 (held low) or 160+ (pointing down): mapped to a relaxed low carry / a point-down carry. raw:true passes the angle through (180 = the blade continues the forearm line, 150 = tilted forward 30 deg)
+  const rx = o.raw ? a : (a < 60 ? 148 : 172);
+  C._hold = { R: { obj: SWORD, off: o.off || [0, -.02, 0], rot: [rx, o.ry ?? 0, o.rz ?? 0], wrist: o.wrist || 0, mass: o.mass ?? .35, noClip: o.noClip ?? false } };
   SWORD.visible = len > .02; BLADE.scale.set(2.2, len, 1.7); BLADE.position.y = .1 + .52 * len; SGL.position.set(0, .1 + 1.04 * len, 0); SGL.material.opacity = o.glow ?? .35 * Math.min(1, len); }
 // ---- slash effects, from the references: a crescent that appears at full size in 1-2 frames, white core + cyan edge, thick in the middle and tapered, gone in ~4 frames
 const SMEARS = [];

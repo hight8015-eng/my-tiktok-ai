@@ -55,7 +55,9 @@ const ZPC = (lt, extra = {}) => live(lt, 31, { p: [0, 0, -1], ry: 0, ex: 'stoic'
 //      rot = orientation relative to the hand (deg); the blade runs along the sword's local +y.
 const SWORD_BASE = [0, 0, 0];
 function swordAt(C, a = 15, len = 1, o = {}) {
-  C._hold = { R: { obj: SWORD, off: o.off || [0, .02, 0], rot: [(o.rx ?? SWORD_BASE[0]) + a, (o.ry ?? SWORD_BASE[1]), (o.rz ?? SWORD_BASE[2])], wrist: o.wrist || 0, mass: o.mass ?? .35, noClip: o.noClip ?? false } };
+  // old calls pass a = 15 (held low) or 160+ (pointing down): mapped to a relaxed low carry / a point-down carry. raw:true passes the angle through (180 = the blade continues the forearm line, 150 = tilted forward 30 deg)
+  const rx = o.raw ? a : (a < 60 ? 148 : 172);
+  C._hold = { R: { obj: SWORD, off: o.off || [0, -.02, 0], rot: [rx, o.ry ?? 0, o.rz ?? 0], wrist: o.wrist || 0, mass: o.mass ?? .35, noClip: o.noClip ?? false } };
   SWORD.visible = len > .02; BLADE.scale.set(2.2, len, 1.7); BLADE.position.y = .1 + .52 * len; SGL.position.set(0, .1 + 1.04 * len, 0); SGL.material.opacity = o.glow ?? .35 * Math.min(1, len); }
 // ---- slash effects, from the references: a crescent that appears at full size in 1-2 frames, white core + cyan edge, thick in the middle and tapered, gone in ~4 frames
 const SMEARS = [];
@@ -87,6 +89,14 @@ function slashPose(lt, K) {
 const flash = (lt, c, a = .5, d = .1) => tintAt('#eaf2ff', lt >= c && lt < c + d ? a * (1 - (lt - c) / d) : 0);
 // scabbard for the draw: a dark sheath at Zero's hip (screen-right), mouth at M, running along +x; the blade hides inside it
 const SCAB = group({ parent: scene }); SCAB.visible = false; mesh(rbox(1.12, .055, .055), toon('#14101c'), { p: [.56, 0, 0], parent: SCAB, cast: false }); mesh(rbox(.05, .075, .075), toon('#c9a24a'), { p: [.01, 0, 0], parent: SCAB, cast: false }); mesh(rbox(.06, .05, .05), toon('#b3262e'), { p: [.5, 0, 0], parent: SCAB, cast: false });
+
+// ---- blade smear: the band between the blade's middle and its tip, swept along the SAME hand path slashPose drives (so the arc always matches the stroke and its direction)
+function bladeSmear(i, C, K, lt, o = {}) {
+  const m = SMEARS[i], life = o.life ?? .24, draw = o.draw ?? .06, age = lt - K.b; if (age < 0 || age > life + .02) { m.visible = false; return; } m.visible = true; m.quaternion.identity(); m.position.set(0, 0, 0);
+  scene.updateMatrixWorld(true); const N = 40, p = m.geometry.attributes.position, sh = C.aR.up.getWorldPosition(V()), reach = o.reach ?? 1.05, inner = o.inner ?? .42, th = o.th ?? 1;
+  for (let k = 0; k <= N; k++) { const u = k / N, tau = K.b + (K.c - K.b) * u, hh = slashPose(tau, K).hR, hw_ = C.torso.localToWorld(V(hh[0], hh[1], hh[2])), d = hw_.clone().sub(sh).normalize(), tip = hw_.clone().addScaledVector(d, reach), base = hw_.clone().addScaledVector(d, reach * inner), w = th * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), .55) + .02;
+    const b2 = tip.clone().lerp(base, w); p.setXYZ(k * 2, b2.x, b2.y, b2.z); p.setXYZ(k * 2 + 1, tip.x, tip.y, tip.z); }
+  p.needsUpdate = true; const U_ = m.material.uniforms; U_.uCol.value.set(o.col ?? '#4fd8ff'); U_.uHead.value = Math.min(1.02, age / draw); U_.uTail.value = Math.max(0, (age - draw * .6) / (life - draw * .6)); U_.uA.value = 1 - Math.max(0, (age - life * .6) / (life * .4)) * .6; }
 
 // ---- soft light shafts (additive cones) from the floodlights / the shrine hall door: depth like the references (light shafts + haze)
 function shaft(root, a, b, r, col, op) {
@@ -176,19 +186,19 @@ PS('X31', 85.9, 'cut', 'sky', (lt, t) => { MIND = 0;
 // ======================================================================== the sword shots (v3): sword in the hand, real slash
 // X03 "นักดาบที่ตัดผ่านได้ทุกสิ่ง ถึงระดับอะตอม": scrapyard, a steel pipe; Zero's horizontal slash across the body; crescent smear; pipe parts at the cut
 PS('X03', 6.08, 'cut', 'scrap', (lt, t) => { MIND = 1.4; const K = { a: .2, b: .85, c: .97, e: 2.2, hs: .1, rest: [.3, .2, .07], apex: [-.4, .6, -.08], to: [.5, .55, .5], arc: .06, leanA: -8, leanB: 18, twA: -22, twB: 24, hipB: -.05, two: true }, L = HST(lt, K.c, K.hs), cut = lt - K.c;
-  put(ZR(), SCR, ZPC(L, { ex: L < K.b ? 'focused' : 'angry', ...slashPose(L, K) })); swordAt(ZR(), 0, 1, { mass: .5 }); const k = U(cut - .02, .6); split(PIPE, SCR, [1.15, 0, -.3], k, .22, .1); if (cut > 0) { cutFlash(SCR, [1.15, 1.0, -.3], cut, 1.1); for (let i = 0; i < 8; i++) sparkAt(SCR.localToWorld(V(1.15 + (hs(i) - .5) * .3, .9 + hs(i + 5) * .4, -.3)), 1 - clamp(cut / 1.4), .5); }
+  put(ZR(), SCR, ZPC(L, { ex: L < K.b ? 'focused' : 'angry', ...slashPose(L, K) })); swordAt(ZR(), 168, 1, { raw: true, mass: .5 }); const k = U(cut - .02, .6); split(PIPE, SCR, [1.15, 0, -.3], k, .22, .1); if (cut > 0) { cutFlash(SCR, [1.15, 1.0, -.3], cut, 1.1); for (let i = 0; i < 8; i++) sparkAt(SCR.localToWorld(V(1.15 + (hs(i) - .5) * .3, .9 + hs(i + 5) * .4, -.3)), 1 - clamp(cut / 1.4), .5); }
   camK(SCR, [{ at: 0, pos: [-.9, 1.4, 3.6], look: [.6, 1.1, -.4], fov: 44 }, { at: .1, glide: 90, pos: [-.6, 1.3, 3.0], look: [.6, 1.1, -.4], fov: 40 }], lt, t, { kick: [[K.c + K.hs, .8]] });
-  smear(0, SCR, [.45, 1.15, -.35], 1.0, 160, 20, -10, lt - (K.b + .01), .3, '#4fd8ff'); smear(1, SCR, [.6, .95, -.3], .8, 175, 40, 14, lt - (K.b + .035), .16, '#ffffff'); flash(lt, K.c + K.hs, .45); });
+  bladeSmear(0, ZR(), K, lt, { col: '#4fd8ff', th: 1 }); bladeSmear(1, ZR(), K, lt - .02, { col: '#ffffff', th: .55, reach: 1.02 }); flash(lt, K.c + K.hs, .45); });
 // X04 "ไม่มีเกราะไหนกันได้": a plate on the rack; a rising diagonal slash
-PS('X04', 10.3, 'cut', 'scrap', (lt, t) => { MIND = 1.2; const K = { a: .05, b: .5, c: .6, e: 1.6, hs: .1, rest: [.3, .2, .07], apex: [-.3, .15, .1], to: [.45, .8, .45], arc: .08, leanA: -6, leanB: 14, twA: -18, twB: 20, two: true }, L = HST(lt, K.c, K.hs), cut = lt - K.c;
-  put(ZR(), SCR, ZPC(L, { ex: 'angry', ...slashPose(L, K) })); swordAt(ZR(), 0, 1, { mass: .5 }); split(PLATE, SCR, [1.15, 1.0, -.3], U(cut - .02, .45), .3, .05); if (cut > 0) cutFlash(SCR, [1.15, 1.28, -.3], cut, .7);
-  camK(SCR, [{ at: 0, pos: [.6, 1.5, 3.0], look: [.9, 1.2, -.3], fov: 40 }, { at: .1, glide: 60, pos: [.7, 1.4, 2.5], look: [.9, 1.2, -.3], fov: 36 }], lt, t, { kick: [[K.c + K.hs, .6]] });
-  smear(0, SCR, [.6, 1.0, -.3], .9, -150, 10, 0, lt - (K.b + .01), .26, '#4fd8ff'); flash(lt, K.c + K.hs, .35); });
+PS('X04', 10.3, 'cut', 'scrap', (lt, t) => { MIND = 1.2; const K = { a: .05, b: .5, c: .6, e: 1.6, hs: .1, rest: [.3, .2, .07], apex: [-.35, -.1, .15], to: [.5, 1.0, .35], arc: -.05, leanA: 10, leanB: -6, twA: -24, twB: 26, hipA: -.08, hipB: .02, two: true }, L = HST(lt, K.c, K.hs), cut = lt - K.c;
+  put(ZR(), SCR, ZPC(L, { ex: 'angry', ...slashPose(L, K) })); swordAt(ZR(), 168, 1, { raw: true, mass: .5 }); split(PLATE, SCR, [1.15, 1.0, -.3], U(cut - .02, .45), .3, .05); if (cut > 0) cutFlash(SCR, [1.15, 1.28, -.3], cut, .7);
+  camK(SCR, [{ at: 0, pos: [.2, .55, 2.9], look: [.9, 1.25, -.3], fov: 44 }, { at: .1, glide: 60, pos: [.5, .75, 2.4], look: [.9, 1.25, -.3], fov: 38 }], lt, t, { kick: [[K.c + K.hs, .6]] });
+  bladeSmear(0, ZR(), K, lt, { col: '#4fd8ff', th: 1 }); bladeSmear(1, ZR(), K, lt - .025, { col: '#ffffff', th: .5 }); flash(lt, K.c + K.hs, .35); });
 // X05 "ไม่มีอาวุธไหนรับคมดาบเขาได้": a bundle of steel bars; a wide horizontal slash, the whole yard in frame
-PS('X05', 11.92, 'cut', 'scrap', (lt, t) => { MIND = 1.4; const K = { a: .3, b: 1.1, c: 1.22, e: 2.6, hs: .12, rest: [.3, .2, .07], apex: [-.45, .62, -.05], to: [.55, .5, .5], arc: .05, leanA: -8, leanB: 20, twA: -26, twB: 28, hipB: -.06, two: true }, L = HST(lt, K.c, K.hs), cut = lt - K.c;
-  put(ZR(), SCR, ZPC(L, { ex: L < K.b ? 'focused' : 'angry', ...slashPose(L, K) })); swordAt(ZR(), 0, 1, { mass: .5 }); split(BAR, SCR, [1.15, 0, -.3], U(cut - .02, .5), .2, .08); if (cut > 0) cutFlash(SCR, [1.15, .8, -.3], cut, .8);
+PS('X05', 11.92, 'cut', 'scrap', (lt, t) => { MIND = 1.4; const K = { a: .3, b: 1.1, c: 1.22, e: 2.6, hs: .12, rest: [.3, .2, .07], apex: [.6, .55, .25], to: [-.5, .45, .5], arc: .04, leanA: -4, leanB: 22, twA: 28, twB: -30, hipB: -.06, two: true }, L = HST(lt, K.c, K.hs), cut = lt - K.c;
+  put(ZR(), SCR, ZPC(L, { ex: L < K.b ? 'focused' : 'angry', ...slashPose(L, K) })); swordAt(ZR(), 168, 1, { raw: true, mass: .5 }); split(BAR, SCR, [1.15, 0, -.3], U(cut - .02, .5), .2, .08); if (cut > 0) cutFlash(SCR, [1.15, .8, -.3], cut, .8);
   camK(SCR, [{ at: 0, pos: [-3.6, 2.2, 5.2], look: [.6, 1.0, -1.0], fov: 50 }, { at: .1, glide: 100, pos: [-2.8, 1.8, 4.0], look: [.7, 1.0, -.8], fov: 42 }], lt, t, { kick: [[K.c + K.hs, .8]] });
-  smear(0, SCR, [.6, 1.1, -.3], 1.2, 165, 15, -6, lt - (K.b + .01), .34, '#4fd8ff'); smear(1, SCR, [.6, .9, -.3], 1.0, 170, 25, 10, lt - (K.b + .04), .18, '#ffffff'); flash(lt, K.c + K.hs, .4); });
+  bladeSmear(0, ZR(), K, lt, { col: '#4fd8ff', th: 1, reach: 1.1 }); bladeSmear(1, ZR(), K, lt - .03, { col: '#ffffff', th: .5 }); flash(lt, K.c + K.hs, .4); });
 // X09 "เขาชักดาบออกมาแค่นิดเดียว": a real draw: the scabbard at his hip, his hand on the hilt pulls the blade out a hand's width, a flash
 PS('X09', 20.34, 'cut', 'plaza', (lt, t) => { MIND = 1.0; const d = U(lt - .5, .25, eOut), C = ZR(), e = .02 + .16 * d; put(C, PLZ, ZP(lt, { ex: 'stoic', hR: [.1, .3, .28], lean: 3 * d })); scene.updateMatrixWorld(true);
   const M = C.torso.localToWorld(V(.2, .32, .3)), H = V(M.x - (e + .1), M.y, M.z); SCAB.visible = true; SCAB.position.copy(M);
@@ -205,10 +215,10 @@ PS('X10', 23.0, 'cut', 'plaza', (lt, t) => { MIND = 1.0; const c0 = .5, r = eOut
   camK(PLZ, [{ at: 0, pos: [2.6, 2.8, AZd + 6.2], look: [-.8, .4, AZd - .8], fov: 54 }, { at: .1, glide: 60, pos: [2.2, 2.5, AZd + 5.6], look: [-.8, .4, AZd - .8], fov: 52 }], lt, t, { kick: [[c0, .9], [jt + .42, .6]] }); });
 // X23 "เซโร่ฟันดาบลงบนพื้น": the chop, seen from the side: coil back, hold at the top, a 3-frame strike, hit-stop, the floor splits, follow-through
 PS('X23', 62.08, 'cut', 'plaza', (lt, t) => { MIND = 1.0; const K = { a: .3, b: 1.1, c: 1.22, e: 2.1, hs: .12, rest: [.3, .2, .07], apex: [.1, 1.08, -.28], to: [.06, .02, .62], arc: .12, leanA: -16, leanB: 30, hipA: .03, hipB: -.11, two: true }, L = HST(lt, K.c, K.hs), ct = lt - K.c;
-  put(ZR(), PLZ, ZP(L, { ex: L < K.b ? 'focused' : 'angry', ...slashPose(L, K) })); swordAt(ZR(), 0, 1, { mass: .6 });
+  put(ZR(), PLZ, ZP(L, { ex: L < K.b ? 'focused' : 'angry', ...slashPose(L, K) })); swordAt(ZR(), 168, 1, { raw: true, mass: .6 });
   if (ct > 0) { FLOORCRACK.visible = true; FLOORCRACK.material.opacity = Math.max(0, .95 - ct * .6); FLOORCRACK.scale.set(.5 + 2.4 * clamp(ct / .5), 7 * clamp(ct / .25), 1); FLOORCRACK.position.copy(PLZ.localToWorld(V(0, .04, ZZ + .6 + 3.5 * clamp(ct / .25)))); impactAt(PLZ.localToWorld(V(0, .3, ZZ + .8)), ct / .5, 1.4); dustAt(PLZ.localToWorld(V(0, .3, ZZ + 1)), ct / 1.4, 1.8); for (let i = 0; i < 8; i++) sparkAt(PLZ.localToWorld(V((hs(i) - .5) * .6, .2 + hs(i + 3) * .5, ZZ + .8 + hs(i + 7) * .6)), 1 - clamp(ct / 1.0), .6); }
-  camK(PLZ, [{ at: 0, pos: [-6.4, 1.7, ZZ + .7], look: [0, 1.35, ZZ + .7], fov: 50 }, { at: .3, glide: 70, pos: [-5.6, 1.6, ZZ + .7], look: [0, 1.3, ZZ + .7], fov: 46 }], lt, t, { kick: [[K.c + K.hs, 1.3]] });
-  smear(0, PLZ, [0, 1.35, ZZ + .15], 1.25, 150, -28, 0, lt - (K.b + .005), .34, '#4fd8ff'); smear(1, PLZ, [0, 1.3, ZZ + .15], 1.0, 160, -20, 0, lt - (K.b + .03), .16, '#ffffff'); flash(lt, K.c + K.hs, .55); });
+  camK(PLZ, [{ at: 0, pos: [-2.4, 1.5, ZZ + 4.6], look: [0, 1.3, ZZ + .5], fov: 46 }, { at: .3, glide: 70, pos: [-5.6, 1.6, ZZ + 1.0], look: [0, 1.3, ZZ + .6], fov: 48 }], lt, t, { kick: [[K.c + K.hs, 1.3]] });
+  bladeSmear(0, ZR(), K, lt, { col: '#4fd8ff', th: 1.1, reach: 1.15 }); bladeSmear(1, ZR(), K, lt - .025, { col: '#ffffff', th: .5 }); flash(lt, K.c + K.hs, .55); });
 // X24 "แรงดาบผ่าอาคารด้านหลัง ออกเป็นสองท่อน": the shock runs on: a huge vertical crescent over the tower, which parts down the middle; dust; Zero small in front, sword down
 PS('X24', 64.26, 'cut', 'plaza', (lt, t) => { MIND = 2.4; const k = eOut(clamp((lt - .45) / 2.2)); bldSplit(k); put(ZR(), PLZ, ZP(lt, { ex: 'angry', lean: 8 })); swordAt(ZR(), 150, 1, { mass: .5 });
   dustAt(PLZ.localToWorld(V(0, 1.5, ZZ - 6.6)), (lt - .45) / 2.6, 3.2); if (lt > .4 && lt < 1.4) cutFlash(PLZ, [0, 7, ZZ - 6.4], lt - .4, 2.6);
