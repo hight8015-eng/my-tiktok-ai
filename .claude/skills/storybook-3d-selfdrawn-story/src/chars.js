@@ -773,6 +773,7 @@ export function updateSprites(cam) {
     s_f.set(0, 0, 1).transformDirection(C.torso.matrixWorld); s_f.y = 0; s_f.normalize();
     s_v.copy(s_cp).sub(anc); s_v.y = 0; s_v.normalize();
     const th = Math.atan2(s_f.z * s_v.x - s_f.x * s_v.z, s_f.dot(s_v)) * 180 / Math.PI, a = Math.abs(th);
+    if (C._sh !== ANIM.shot) { C._sh = ANIM.shot; C._vw = C._hvw = C._vf = C._hvf = undefined; C._vft = C._hvft = -99; }   // v8.4 a cut starts the view stepper fresh (no carried-over back view for 2 frames)
     let view = a < 24 ? 'F' : a < 60 ? 'Q' : a < 128 ? 'S' : 'B'; { const O = 'FQSB', i1 = O.indexOf(view), i0 = C._vw ? O.indexOf(C._vw) : i1, ft = Math.round((ANIM.t || 0) * 30);   // v7.4 a turn steps through every view (B->S->Q->F), >= 2 frames each: no back->front pop
       if (C._vf !== ft) { const rec = ft - (C._vft ?? -99); if (i1 !== i0 && rec >= 0 && rec < 2) view = C._vw; else if (Math.abs(i1 - i0) > 1) view = O[i0 + Math.sign(i1 - i0)]; if (view !== C._vw) C._vft = ft; C._vw = view; C._vf = ft; } else view = C._vw || view; }
     const mir = (view === 'Q' || view === 'S') && th < 0;

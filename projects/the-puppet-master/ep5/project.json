@@ -64,25 +64,79 @@
    }
   },
   {
-   "id": "strong",
-   "sprite": "C04",
-   "s": 1.12,
+   "id": "noah",
+   "sprite": "C09",
+   "s": 0.84,
+   "long": 1.0,
    "uniform": {
-    "shape": "dress",
-    "base": "#5a1e26",
-    "robe": true,
-    "robeOpen": 0.22,
-    "inner": "#2a2228",
-    "trim": "#d8b060",
-    "flare": 0.08,
-    "waistAt": 0.55,
-    "buttons": 4,
-    "buttonC": "#e0c070"
-   },
-   "long": 1.15
+    "shape": "torso",
+    "base": "#22303f",
+    "collar": "round",
+    "scarf": "#b3262e",
+    "belt": "#14181f",
+    "pants": "#161a22",
+    "pantsAt": 0.55
+   }
   },
   {
-   "id": "thug1",
+   "id": "tall",
+   "sprite": "C11",
+   "s": 1.16,
+   "long": 1.3,
+   "uniform": {
+    "shape": "dress",
+    "base": "#2f3a2e",
+    "robe": true,
+    "robeOpen": 0.2,
+    "inner": "#1c201c",
+    "trim": "#b89a5a",
+    "lapels": "#232a22",
+    "flare": 0.1,
+    "waistAt": 0.55,
+    "belt": "#141414",
+    "buttons": 0
+   }
+  },
+  {
+   "id": "res1",
+   "sprite": "C03",
+   "s": 0.84,
+   "uniform": {
+    "shape": "torso",
+    "base": "#3a3a48",
+    "collar": "vee",
+    "zip": true,
+    "inner": "#d06a2a",
+    "pants": "#2a2a34",
+    "belt": "#141414"
+   }
+  },
+  {
+   "id": "res2",
+   "sprite": "C07",
+   "s": 0.84,
+   "uniform": {
+    "shape": "torso",
+    "base": "#3a2e2e",
+    "collar": "round",
+    "pants": "#2c2a30",
+    "belt": "#1c1a20"
+   }
+  },
+  {
+   "id": "info",
+   "sprite": "C10",
+   "s": 0.78,
+   "uniform": {
+    "shape": "torso",
+    "base": "#8a5a34",
+    "collar": "round",
+    "pants": "#34303a",
+    "belt": "#1c1a20"
+   }
+  },
+  {
+   "id": "fight",
    "sprite": "C05",
    "s": 0.84,
    "uniform": {
@@ -97,7 +151,7 @@
    }
   },
   {
-   "id": "thug2",
+   "id": "runner",
    "sprite": "C06",
    "s": 0.8,
    "uniform": {
@@ -106,43 +160,6 @@
     "collar": "hood",
     "pocket": "kangaroo",
     "pants": "#2e3238"
-   }
-  },
-  {
-   "id": "p1",
-   "sprite": "C10",
-   "s": 0.78,
-   "uniform": {
-    "shape": "torso",
-    "base": "#8a5a34",
-    "collar": "round",
-    "pants": "#34303a",
-    "belt": "#1c1a20"
-   }
-  },
-  {
-   "id": "p2",
-   "sprite": "C07",
-   "s": 0.8
-  },
-  {
-   "id": "p3",
-   "sprite": "C04",
-   "s": 0.84
-  },
-  {
-   "id": "noah",
-   "sprite": "C09",
-   "s": 0.84,
-   "long": 1.0,
-   "uniform": {
-    "shape": "torso",
-    "base": "#22303f",
-    "collar": "round",
-    "scarf": "#b3262e",
-    "belt": "#14181f",
-    "pants": "#161a22",
-    "pantsAt": 0.55
    }
   }
  ],

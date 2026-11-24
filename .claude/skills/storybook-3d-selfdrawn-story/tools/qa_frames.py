@@ -4,7 +4,7 @@
 #        wrong size / fps, loudness off -14 LUFS by > 1.2, true peak > -1.0 dBTP.
 #  WARN: a freeze (change < .25 grey levels for >= 12 frames: needs a creeping push-in), a low-detail run (frame detail < 35 % of its
 #        shot's median for >= 5 frames: camera inside a wall/pillar or a prop in front of the lens).
-# Shot cuts come from S('id', t0, ...) in shots.js (+ camera jumps inside a shot from --camdump), so changes at cuts are not counted as pops.
+# Shot cuts come from S('id', t0, ...) (or any XS('id', t0 ...) wrapper such as HS) in shots.js (+ camera jumps inside a shot from --camdump), so changes at cuts are not counted as pops.
 import argparse, json, re, subprocess, sys, numpy as np
 
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--shots', default='src/shots.js'); ap.add_argument('--sheet')
@@ -22,7 +22,7 @@ F = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32); n = len(F
 mean, sd = F.mean((1, 2)), F.std((1, 2)); d = np.r_[0, np.abs(np.diff(F, axis=0)).mean((1, 2))]
 cuts = set()
 try:
-    for t in re.findall(r"^S\('[^']+',\s*([\d.]+)", open(a.shots, encoding='utf-8').read(), re.M):
+    for t in re.findall(r"^[A-Za-z_]*S\('[^']+',\s*([\d.]+)", open(a.shots, encoding='utf-8').read(), re.M):
         f = int(round(float(t) * FPS)); cuts.update(range(f - 2, f + 3))
 except OSError: pass
 if a.camdump:

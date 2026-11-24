@@ -135,6 +135,21 @@ def hair_curly(d, view='F'):
     for x, y in [(CX - 150, 390), (CX - 60, 360), (CX + 40, 372), (CX + 130, 396), (CX - 100, 430), (CX + 90, 436)]:
         line(d, arc(x, y, 26, 20, 200, 340, 8), lw=4 * K, col=shade(c, .62))
 
+# ---- Tall man (C11, ep5 the one Aren's power cannot touch): burgundy-black undercut, the top slicked straight back into a TOP-KNOT bun
+#      (silhouette 'topknot' - no one else in the cast has a bump on the crown); the cap hugs the skull and runs down into sideburns ----
+def hair_topknot(d, view='F'):
+    c = hexc('#3a1f28'); dk = shade(c, .7)
+    bun = [(CX - 70, 400), (CX - 86, 340), (CX - 54, 292), (CX, 278), (CX + 54, 292), (CX + 86, 340), (CX + 70, 400)]
+    if view == 'B':
+        back_cap(d, c, 690); poly(d, cr(bun, 5), c); line(d, [(CX - 66, 384), (CX + 66, 384)], lw=10 * K, col=hexc('#b89a5a')); return
+    poly(d, cr(bun, 5), c)                                            # the bun first, its base hides under the slicked top
+    skull_cap(d, c, 468)
+    poly(d, cr([(CX - 236, 600), (CX - 214, 540), (CX - 200, 640), (CX - 226, 660)], 3), c)   # sideburns join the cap to the jaw line
+    poly(d, cr([(CX + 236, 600), (CX + 214, 540), (CX + 200, 640), (CX + 226, 660)], 3), c)
+    line(d, [(CX - 70, 378), (CX + 70, 378)], lw=10 * K, col=hexc('#b89a5a'))                  # gold hair tie where the bun meets the slicked top
+    strands(d, [[(CX - 160, 466), (CX - 120, 420), (CX - 60, 392)], [(CX, 460), (CX, 420), (CX, 392)], [(CX + 160, 466), (CX + 120, 420), (CX + 60, 392)]], dk, 4)
+    hl(d, [(CX - 40, 300), (CX + 10, 290), (CX + 30, 310), (CX - 20, 320)], hexc('#5e3040'))
+
 # ---------- registry (v8 M3): what charsheet.py shows as the Hair Library. silhouette = the outline family (characters in one scene
 # must differ by SILHOUETTE, not only colour - SKILL.md "HAIR LIBRARY" rule); back = how the B view is drawn.
 HAIR = {
@@ -147,6 +162,7 @@ HAIR = {
     'bandana':       dict(fn=hat_bandana, name='หัวโล้น ผ้าโพกแดง ปมข้าง',      silhouette='bald-wrap',    back='own'),
     'hood':          dict(fn=hood,        name='ฮู้ดลึก หน้าอยู่ในเงา',         silhouette='hood',         back='back_hood'),
     'curly':         dict(fn=hair_curly,  name='ผมหยิกฟูสีน้ำตาล',              silhouette='curly-cloud',  back='own'),
+    'topknot':       dict(fn=hair_topknot, name='ผมเกรียนข้าง มวยจุกบนหัว สีไวน์ดำ', silhouette='topknot', back='own'),
     'noah_swept':    dict(fn=hair_noah,   name='ผมเงินหวีเสย ปอยหน้าซ้าย',      silhouette='swept-spikes', back='own'),
     'boater':        dict(fn=hat_boater,  name='หมวกฟางปีกแบน (LAST VILLAIN)', silhouette='flat-brim',    back='none', args='band'),
     'cone':          dict(fn=hat_cone,    name='หมวกงอบ (LAST VILLAIN)',       silhouette='cone',         back='none', args='band'),

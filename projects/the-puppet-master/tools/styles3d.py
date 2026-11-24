@@ -23,4 +23,6 @@ def mohawk():
         for side, k in ((0, 1.0), (14, .8), (-14, .8)):
             fin.spike(az, el, L * k, w * 1.7, 0, side * (1 if az == 0 else -1)) if side == 0 else fin.spike(az + (side if az == 0 else -side), el, L * k, w * 1.5, 0, 0)
     return [g, fin]
-STYLES = {'C01': aren, 'C04': buzz, 'C05': mohawk, 'C09': noah, 'C10': curly}
+def topknot():                                     # C11: tight cap + a bun on the crown (same as the front drawing's top knot)
+    h = Hair(hexc('#3a1f28'), t=8, hl=(468, 560, 640)); h.puff(180, 82, 66, lift=20); return [h]
+STYLES = {'C01': aren, 'C04': buzz, 'C05': mohawk, 'C09': noah, 'C10': curly, 'C11': topknot}
