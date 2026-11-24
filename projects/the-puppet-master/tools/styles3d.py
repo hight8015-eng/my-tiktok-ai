@@ -50,4 +50,5 @@ def _clean(fn):                                    # the small improvement: no d
         for h in out: h.parts = [(pt[0], pt[1], pt[2], False) + tuple(pt[4:]) if pt[0] == 'tube' else pt for pt in h.parts]
         return out
     return g
-STYLES = {'C04': buzz, 'C10': curly}   # C01 Aren, C05 mohawk, C09 Noah, C11 top-knot, C12 Zero: hand-drawn turned views in hair_library, same line style as the front (user 2026-11-24)
+def director(): return [Hair(hexc('#a8aeb8'), t=7, hl=(436, 540, 630))]   # C13: thin slick cap, high hairline
+STYLES = {'C04': buzz, 'C10': curly, 'C13': director}   # C01 Aren, C05 mohawk, C09 Noah, C11 top-knot, C12 Zero: hand-drawn turned views in hair_library, same line style as the front (user 2026-11-24)

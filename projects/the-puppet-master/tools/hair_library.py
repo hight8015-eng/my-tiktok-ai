@@ -82,6 +82,14 @@ def skull_cap(d,col,hair_y=474,lw=None):
     """hair that hugs the head: outer edge follows the skull (centre CX,600), hairline across the forehead - one connected piece (fixes the flat floating band / temple gaps)"""
     outer=arc(CX,600,236,232,193,347,36); inner=[(CX+198,548),(CX+140,505),(CX+62,hair_y+6),(CX,hair_y),(CX-62,hair_y+6),(CX-140,505),(CX-198,548)]
     poly(d,outer+inner,col)
+# ---- The Director (C13, EP7): silver hair combed straight back, high forehead, a few comb lines; smooth like the head (no spikes) ----
+def hair_director(d,view='F'):
+    c=hexc('#a8aeb8')
+    if view=='B':
+        back_cap(d,c,790); strands(d,[[(CX-150,380),(CX-160,520),(CX-150,660)],[(CX-50,345),(CX-55,520),(CX-50,690)],[(CX+50,345),(CX+55,520),(CX+50,690)],[(CX+150,380),(CX+160,520),(CX+150,660)]],c,4); return
+    skull_cap(d,c,436)
+    strands(d,[[(CX-170,470),(CX-140,410),(CX-90,372)],[(CX-60,432),(CX-40,385),(CX,354)],[(CX+60,432),(CX+50,385),(CX+30,352)],[(CX+170,470),(CX+150,410),(CX+100,370)]],c,4)   # comb lines stay above the hairline
+    hl(d,[(CX-110,400),(CX-40,372),(CX+20,368),(CX-30,390)],c)
 # ---- Strong man (C04): very short dark buzz cut ----
 def hair_buzz(d,view='F'):
     c=hexc('#3a3236')

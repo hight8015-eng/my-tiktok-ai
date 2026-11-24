@@ -17,8 +17,11 @@ CH={'C01':(hair_aren,villager,(hexc('#1b1820'),)),'C02':(cap_guard,villager,(hex
     'C09':(hair_noah,villager,(hexc('#222a38'),)),
     'C10':(hair_curly,villager,(hexc('#8a5a34'),)),
     'C11':(hair_topknot,villager,(hexc('#2f3a2e'),)),
-    'C12':(hair_zero,villager,(hexc('#1e2433'),))}
+    'C12':(hair_zero,villager,(hexc('#1e2433'),)),
+    'C13':(hair_director,villager,(hexc('#23252c'),))}
+ONLY=os.environ.get('ONLY')
 for cid,spec in CH.items():
+    if ONLY and cid not in ONLY.split(','): continue
     hat,cos,args=spec[:3]; back=spec[3] if len(spec)>3 else None
     for v in 'FQSB':
         im=Image.new('RGB',(W,H),GREEN); d=ImageDraw.Draw(im)
