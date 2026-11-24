@@ -1,6 +1,6 @@
 # anim2pose.py (v8.5, M6): turn humanoid animation clips (CC0 Quaternius UAL, UE-style bone names) into RIG-INDEPENDENT numbers that src/mocap.js
 # maps onto our 2D sprite rig (2-bone IK arms/legs). Runs in Blender:  blender -b -P blender/anim2pose.py -- <clips.glb> <out.json> [clip names...]
-# Per frame (30 fps): hand / elbow / foot positions as fractions of the source limb length, in the CHEST frame (hands) or the PELVIS-YAW frame (feet);
+# Per frame (30 fps): hand / elbow / foot positions, the hand's grip axis (b = blade direction for a hammer grip, e = edge direction; v8.6) as fractions of the source limb length, in the CHEST frame (hands) or the PELVIS-YAW frame (feet);
 # lean / twist / side of the chest against the pelvis (degrees, same meaning as our put(): +lean = forward, +twist = forward turns to +x, +side = tilt to -x);
 # hip height change and root motion as fractions of the leg; yaw change. Frame axes: x = the source's right side (our hR side), y = up, z = forward.
 import bpy, sys, json, math
@@ -27,7 +27,7 @@ for act in bpy.data.actions:
     ad.action = act
     if hasattr(ad, 'action_slot') and getattr(act, 'slots', None) and len(act.slots): ad.action_slot = act.slots[0]     # Blender 4.4+ slotted actions
     f0, f1 = act.frame_range; dur = (f1 - f0) / SRC_FPS; n = max(2, int(round(dur * 30)) + 1)
-    C = {k: [] for k in ('hR', 'hL', 'pR', 'pL', 'fR', 'fL', 'lean', 'twist', 'side', 'hipY', 'root', 'yaw')}
+    C = {k: [] for k in ('hR', 'hL', 'pR', 'pL', 'bR', 'bL', 'eR', 'eL', 'fR', 'fL', 'lean', 'twist', 'side', 'hipY', 'root', 'yaw')}
     base = None
     for i in range(n):
         f = f0 + (i / 30) * SRC_FPS; sc.frame_set(int(f), subframe=f - int(f))
@@ -42,6 +42,9 @@ for act in bpy.data.actions:
             hd = P('hand_' + s.lower()); el = P('lowerarm_' + s.lower())
             C['h' + s].append(loc((hd - sh) / ARM_L, CF))
             pole = el - (sh + hd) / 2; C['p' + s].append(loc(pole.normalized() if pole.length > 1e-5 else Vector((0, 0, -1)), CF))
+            x_ = s.lower(); kn_i, kn_p, kn_m = P('index_01_' + x_), P('pinky_01_' + x_), P('middle_01_' + x_)   # v8.6: hammer grip = the blade leaves the fist across the knuckles (pinky -> index), edge leads along wrist -> knuckles
+            bd = (kn_i - kn_p) if s == 'R' else (kn_i - kn_p); bd = bd.normalized(); ed = (kn_m - hd); ed = (ed - bd * ed.dot(bd)).normalized()
+            C['b' + s].append(loc(bd, CF)); C['e' + s].append(loc(ed, CF))
             C['f' + s].append(loc((P('foot_' + s.lower()) - (thR if s == 'R' else thL)) / LEG_L, PF))
         u = CF[1]; fz = CF[2]; ul = [u.dot(PF[0]), u.dot(PF[1]), u.dot(PF[2])]; fl = [fz.dot(PF[0]), fz.dot(PF[1]), fz.dot(PF[2])]
         C['lean'].append(deg(math.atan2(ul[2], ul[1]))); C['side'].append(deg(math.atan2(-ul[0], ul[1]))); C['twist'].append(deg(math.atan2(fl[0], fl[2])))

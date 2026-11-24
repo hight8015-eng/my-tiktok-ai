@@ -460,6 +460,10 @@ export function attachHeld(C) { const H = C._hold; if (!H || !C.g.visible) retur
     const off = new THREE.Vector3(...(h.off || [0, 0, 0])).multiplyScalar(sc).applyQuaternion(hq);
     let pos = hp.clone().add(off); _e1.set(...(h.rot || [0, 0, 0]).map(v => v * D2R)); let q = h.hang ? new THREE.Quaternion() : hq.clone().multiply(_q1.setFromEuler(_e1));
     if (h.hang) { q.setFromEuler(_e1); pos = hp.clone().add(new THREE.Vector3(...(h.off || [0, -.02, 0])).multiplyScalar(sc)); } // hanging item: gravity keeps it upright under the grip
+    if (h.dirT && !h.hang) { // v8.6 (M6): the prop's long axis (+y) along a direction given in TORSO space (mocap: the real hand's grip axis), its +z along the edge
+      const tq = C.torso.getWorldQuaternion(new THREE.Quaternion()), d = new THREE.Vector3(...h.dirT).applyQuaternion(tq).normalize(); q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      if (h.edgeT) { const e = new THREE.Vector3(...h.edgeT).applyQuaternion(tq), z = new THREE.Vector3(0, 0, 1).applyQuaternion(q); e.addScaledVector(d, -e.dot(d)).normalize(); z.addScaledVector(d, -z.dot(d)).normalize();
+        q.premultiply(new THREE.Quaternion().setFromAxisAngle(d, Math.atan2(z.clone().cross(e).dot(d), z.dot(e)))); } }
     // inertia: the object's long axis lags behind hand velocity and acceleration (heavier = more lag), measured from this frame's motion samples
     const n = T.length, m = h.mass ?? .5;
     if (n >= 3 && m > 0) { const a0 = T[n - 3][ti], a1 = T[n - 2][ti], a2 = T[n - 1][ti]; if (a0 && a1 && a2) {
