@@ -95,6 +95,7 @@ const crt = new THREE.WebGLRenderTarget(W, H, { samples: 0 }); crt.texture.color
 const nrt = new THREE.WebGLRenderTarget(W, H, { depthTexture: new THREE.DepthTexture(W, H) });
 const irt = new THREE.WebGLRenderTarget(W, H); irt.texture.colorSpace = THREE.SRGBColorSpace;
 const nmat = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
+export const postScene = new THREE.Scene(); export const sceneDepth = nrt.depthTexture;
 const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quadScene = new THREE.Scene();
 const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; quadScene.add(quad);
 const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
@@ -158,4 +159,6 @@ export function render() {
   // 4) DOF + grade to canvas
   const u = finMat.uniforms; u.focus.value = P.focus; u.dof.value = P.dof; u.sat.value = P.sat; u.con.value = P.con; u.lift.value = P.lift; u.vig.value = P.vig; u.leak.value = P.leak; u.leakPh.value = P.leakPh; u.mblur.value.set(P.mblur[0], P.mblur[1]); u.sharp.value = P.sharp; u.grain.value = P.grain; u.gseed.value = P.gseed || 0;
   quad.material = finMat; renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
+  // v8.4: rain (and anything else in postScene) is drawn last, in perspective and depth-tested against the scene, so it gets no ink / sharpen halos
+  if (postScene.children.length) { const ac = renderer.autoClear; renderer.autoClear = false; renderer.render(postScene, camera); renderer.autoClear = ac; }
 }
