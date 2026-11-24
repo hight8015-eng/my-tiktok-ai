@@ -1,0 +1,270 @@
+{
+ "name": "ep7_underground",
+ "project": "the-puppet-master",
+ "type": "interior",
+ "brief": "the old room under ZERO CITY: the experiment's archive. Endless metal racks of files, sealed documents, one old terminal where SUBJECT 047 appears. Dusty, forgotten, a little lab.",
+ "genre": "mystery thriller",
+ "style": "toon_ink",
+ "era": "modern, abandoned",
+ "time": "night",
+ "weather": "none",
+ "mood": "secretive, dusty, cold with warm lamp pools",
+ "density": "high",
+ "room": {
+  "size": [
+   12,
+   3.6,
+   18
+  ],
+  "floor": "concrete floor",
+  "walls": "concrete wall",
+  "ceiling": "concrete",
+  "tint": "#8a92a8",
+  "tex_tile": 2.5
+ },
+ "world": {
+  "color": "#0c0f16",
+  "strength": 0.12
+ },
+ "lanes": [
+  [
+   -1.1,
+   -6.0,
+   1.1,
+   9.0
+  ]
+ ],
+ "layers": [
+  {
+   "layer": 2,
+   "kind": "rows",
+   "need": "worn_metal_rack",
+   "height": 2.2,
+   "from": [
+    0,
+    0,
+    -7.0
+   ],
+   "to": [
+    0,
+    0,
+    4.0
+   ],
+   "count": 5,
+   "ry": 90,
+   "repeat_x": [
+    -4.4,
+    -2.4,
+    2.4,
+    4.4
+   ]
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "cardboard_box_01"
+   ],
+   "target": "worn_metal_rack",
+   "height": 0.3,
+   "fill": 0.75
+  },
+  {
+   "layer": 5,
+   "kind": "on_surfaces",
+   "need": [
+    "office notepads",
+    "clipboard"
+   ],
+   "target": "worn_metal_rack",
+   "fill": 0.35
+  },
+  {
+   "layer": 2,
+   "kind": "along_wall",
+   "need": "drawer_cabinet",
+   "wall": "left",
+   "count": 5,
+   "height": 1.8
+  },
+  {
+   "layer": 2,
+   "kind": "along_wall",
+   "need": "drawer_cabinet",
+   "wall": "right",
+   "count": 5,
+   "height": 1.8
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "metal_office_desk",
+   "at": [
+    [
+     0,
+     0,
+     -7.6
+    ]
+   ],
+   "ry": 0
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "television_02",
+   "at": [
+    [
+     0.2,
+     0.79,
+     -7.75
+    ]
+   ],
+   "ry": 0
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "SchoolChair_01",
+   "at": [
+    [
+     0,
+     0,
+     -6.7
+    ]
+   ],
+   "ry": 170
+  },
+  {
+   "layer": 3,
+   "kind": "ceiling",
+   "need": "hanging industrial lamp",
+   "points": [
+    [
+     0,
+     0,
+     -7.0
+    ],
+    [
+     0,
+     0,
+     -2.0
+    ],
+    [
+     0,
+     0,
+     3.0
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "kind": "scatter",
+   "need": [
+    "cardboard_box_01"
+   ],
+   "rect": [
+    -5.8,
+    5.0,
+    5.8,
+    8.6
+   ],
+   "count": 10
+  },
+  {
+   "layer": 4,
+   "kind": "scatter",
+   "need": [
+    "industrial_storage_cart"
+   ],
+   "rect": [
+    1.5,
+    5.5,
+    5.8,
+    8.6
+   ],
+   "count": 1
+  },
+  {
+   "layer": 5,
+   "kind": "scatter",
+   "need": [
+    "clipboard",
+    "office notepads"
+   ],
+   "rect": [
+    -1.0,
+    -5.5,
+    1.0,
+    8.5
+   ],
+   "count": 8
+  }
+ ],
+ "practicals": [
+  {
+   "pos": [
+    0,
+    3.0,
+    -7.0
+   ],
+   "color": "#ffcf90",
+   "power": 110
+  },
+  {
+   "pos": [
+    0,
+    3.0,
+    -2.0
+   ],
+   "color": "#ffcf90",
+   "power": 90
+  },
+  {
+   "pos": [
+    0,
+    3.0,
+    3.0
+   ],
+   "color": "#ffcf90",
+   "power": 90
+  },
+  {
+   "pos": [
+    0.2,
+    1.3,
+    -7.2
+   ],
+   "color": "#7fd8ff",
+   "power": 40,
+   "engine_power": 1.6
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.5,
+    8.3
+   ],
+   "look": [
+    0,
+    1.3,
+    -7
+   ]
+  },
+  {
+   "name": "cam_aisle",
+   "pos": [
+    -0.6,
+    1.1,
+    0.5
+   ],
+   "look": [
+    0,
+    1.3,
+    -7.5
+   ]
+  }
+ ]
+}

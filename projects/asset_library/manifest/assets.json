@@ -426,6 +426,89 @@
    "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
    "size_mb": 15.904933,
    "date": "2026-11-24"
+  },
+  "polyhaven:worn_metal_rack:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/worn_metal_rack",
+   "file_url": "https://api.polyhaven.com/files/worn_metal_rack",
+   "path": "models/polyhaven/worn_metal_rack",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "3dfb7ea7e9f794b239e936cfaab767373b5444455e4c256f1f878d86698c61b6",
+   "size_mb": 2.009106,
+   "authors": {
+    "Luca B": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:hanging_industrial_lamp:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+   "file_url": "https://api.polyhaven.com/files/hanging_industrial_lamp",
+   "path": "models/polyhaven/hanging_industrial_lamp",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "4f27025a6eb1411995c9c225ff345c2bb34fadbff933df9f09b67428a55e1dbf",
+   "size_mb": 3.243654,
+   "authors": {
+    "Kuutti Siitonen": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "polyhaven:office_notepads:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/office_notepads",
+   "file_url": "https://api.polyhaven.com/files/office_notepads",
+   "path": "models/polyhaven/office_notepads",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "fb52fd0c2f138dfba37fb5eb8ef42375bfd1334aa84f14fc8448f7eecde3d4b9",
+   "size_mb": 1.332895,
+   "authors": {
+    "Ulan Cabanilla": "All"
+   },
+   "date": "2026-11-24"
+  },
+  "ambientcg:Concrete048:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Concrete048",
+   "file_url": "https://ambientcg.com/get?file=Concrete048_1K-JPG.zip",
+   "path": "materials/ambientcg/Concrete048/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "af13b985a7a72c89f2a8e0c8ef5651a8f13126bf792b5ca5f6a0861712156df6",
+   "size_mb": 7.536748,
+   "date": "2026-11-24"
+  },
+  "ambientcg:Concrete046:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Concrete046",
+   "file_url": "https://ambientcg.com/get?file=Concrete046_1K-JPG.zip",
+   "path": "materials/ambientcg/Concrete046/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "72bf4321acbb39ddbc3b786f5996813b2a3cede12efefb47955e97ea9668985b",
+   "size_mb": 5.989511,
+   "date": "2026-11-24"
   }
  }
 }

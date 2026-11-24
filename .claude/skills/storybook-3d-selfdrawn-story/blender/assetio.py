@@ -23,6 +23,15 @@ def world_bbox(ob):
     bpy.context.view_layer.update(); c = [ob.matrix_world @ Vector(v) for v in ob.bound_box]
     return Vector((min(v.x for v in c), min(v.y for v in c), min(v.z for v in c))), Vector((max(v.x for v in c), max(v.y for v in c), max(v.z for v in c)))
 
+def surfaces(ob, min_frac=.25):
+    """heights (fractions of the object's height) of flat, upward faces big enough to put things on: shelves, desk tops, table tops"""
+    lo, hi = world_bbox(ob); H = max(1e-6, hi.z - lo.z); foot = max(1e-6, (hi.x - lo.x) * (hi.y - lo.y)); acc = {}
+    M = ob.matrix_world; R = M.to_3x3()
+    for p in ob.data.polygons:
+        n = (R @ p.normal).normalized()
+        if n.z > .9: z = round(((M @ p.center).z - lo.z) / H, 2); acc[z] = acc.get(z, 0) + p.area
+    return sorted(z for z, a in acc.items() if a > min_frac * foot and z > .03)
+
 def load_asset(f, height=None, max_tris=None):
     """-> (object, info). info = {'tris', 'size': [width, height, depth] in engine axes (y-up), 'materials', 'src'}"""
     before = set(bpy.data.objects); imgs0 = set(bpy.data.images); _import(f)
@@ -50,4 +59,4 @@ def load_asset(f, height=None, max_tris=None):
     lo, hi = world_bbox(ob); d = hi - lo
     miss = [im.name for im in bpy.data.images if im not in imgs0 and im.source == 'FILE' and im.size[0] == 0]
     if miss: print('MISSING TEXTURE', os.path.basename(f), miss)      # a missing image bakes as magenta: say so instead of failing silently
-    return ob, {'tris': tris(ob), 'size': [round(d.x, 3), round(d.z, 3), round(d.y, 3)], 'materials': len(ob.data.materials), 'src': os.path.basename(f)}
+    return ob, {'surfaces': surfaces(ob), 'tris': tris(ob), 'size': [round(d.x, 3), round(d.z, 3), round(d.y, 3)], 'materials': len(ob.data.materials), 'src': os.path.basename(f)}

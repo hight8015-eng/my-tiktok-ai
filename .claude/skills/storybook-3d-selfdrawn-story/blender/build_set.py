@@ -116,6 +116,7 @@ for o in R.get('objects', []):
         if o.get('collide'):
             lo, hi = assetio.world_bbox(ob); pad = 0 if o['collide'] is True else float(o['collide']); bpy.ops.mesh.primitive_cube_add(size=1, location=(lo + hi) / 2)
             cb = bpy.context.object; cb.scale = (hi - lo) + Vector((2 * pad, 2 * pad, 2 * pad)); cb.name = 'col_' + o['name']; cb.hide_render = True
+        if o.get('group'): groups.setdefault(o['group'], []).append(ob)          # v8.7: small props share one baked texture (bake time + glb size)
     else: continue
     ob.name = o['name']; objs.append(ob)
     if o.get('res'): ob['bakeres'] = int(o['res'])                         # v8.4: per-object bake size (a big PBR floor needs more than the default)

@@ -1,0 +1,8 @@
+ambientcg:Concrete046:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/Concrete046
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-24
+sha256: 72bf4321acbb39ddbc3b786f5996813b2a3cede12efefb47955e97ea9668985b

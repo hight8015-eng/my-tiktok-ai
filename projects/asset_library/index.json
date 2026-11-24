@@ -1,5 +1,8 @@
 {
  "models/polyhaven/Barrel_01/1k/Barrel_01_1k.gltf": {
+  "surfaces": [
+   0.99
+  ],
   "tris": 2682,
   "size": [
    0.563,
@@ -10,6 +13,9 @@
   "src": "Barrel_01_1k.gltf"
  },
  "models/polyhaven/SchoolChair_01/1k/SchoolChair_01_1k.gltf": {
+  "surfaces": [
+   0.5
+  ],
   "tris": 5072,
   "size": [
    0.566,
@@ -20,6 +26,7 @@
   "src": "SchoolChair_01_1k.gltf"
  },
  "models/polyhaven/WetFloorSign_01/1k/WetFloorSign_01_1k.gltf": {
+  "surfaces": [],
   "tris": 228,
   "size": [
    0.3,
@@ -30,6 +37,9 @@
   "src": "WetFloorSign_01_1k.gltf"
  },
  "models/polyhaven/caged_hanging_light/1k/caged_hanging_light_1k.gltf": {
+  "surfaces": [
+   0.17
+  ],
   "tris": 7999,
   "size": [
    1.162,
@@ -40,6 +50,7 @@
   "src": "caged_hanging_light_1k.gltf"
  },
  "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf": {
+  "surfaces": [],
   "tris": 8000,
   "size": [
    0.387,
@@ -50,6 +61,10 @@
   "src": "cardboard_box_01_1k.gltf"
  },
  "models/polyhaven/classic_laptop/1k/classic_laptop_1k.gltf": {
+  "surfaces": [
+   0.11,
+   0.14
+  ],
   "tris": 8000,
   "size": [
    0.652,
@@ -60,6 +75,9 @@
   "src": "classic_laptop_1k.gltf"
  },
  "models/polyhaven/clipboard/1k/clipboard_1k.gltf": {
+  "surfaces": [
+   0.12
+  ],
   "tris": 6176,
   "size": [
    0.229,
@@ -70,6 +88,16 @@
   "src": "clipboard_1k.gltf"
  },
  "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf": {
+  "surfaces": [
+   0.22,
+   0.26,
+   0.35,
+   0.45,
+   0.54,
+   0.6,
+   0.77,
+   0.93
+  ],
   "tris": 7999,
   "size": [
    1.141,
@@ -80,6 +108,10 @@
   "src": "drawer_cabinet_1k.gltf"
  },
  "models/polyhaven/fire_alarm/1k/fire_alarm_1k.gltf": {
+  "surfaces": [
+   0.5,
+   1.0
+  ],
   "tris": 2705,
   "size": [
    0.099,
@@ -90,6 +122,14 @@
   "src": "fire_alarm_1k.gltf"
  },
  "models/polyhaven/industrial_storage_cart/1k/industrial_storage_cart_1k.gltf": {
+  "surfaces": [
+   0.13,
+   0.15,
+   0.52,
+   0.53,
+   0.56,
+   0.94
+  ],
   "tris": 8000,
   "size": [
    1.603,
@@ -100,6 +140,11 @@
   "src": "industrial_storage_cart_1k.gltf"
  },
  "models/polyhaven/metal_office_desk/1k/metal_office_desk_1k.gltf": {
+  "surfaces": [
+   0.3,
+   0.51,
+   1.0
+  ],
   "tris": 6898,
   "size": [
    2.0,
@@ -110,6 +155,9 @@
   "src": "metal_office_desk_1k.gltf"
  },
  "models/polyhaven/mounted_fluorescent_lights/1k/mounted_fluorescent_lights_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
   "tris": 7999,
   "size": [
    0.912,
@@ -120,6 +168,7 @@
   "src": "mounted_fluorescent_lights_1k.gltf"
  },
  "models/polyhaven/power_box_01/1k/power_box_01_1k.gltf": {
+  "surfaces": [],
   "tris": 8000,
   "size": [
    0.461,
@@ -130,6 +179,10 @@
   "src": "power_box_01_1k.gltf"
  },
  "models/polyhaven/security_camera_01/1k/security_camera_01_1k.gltf": {
+  "surfaces": [
+   0.97,
+   0.99
+  ],
   "tris": 8000,
   "size": [
    0.17,
@@ -140,6 +193,10 @@
   "src": "security_camera_01_1k.gltf"
  },
  "models/polyhaven/security_camera_02/1k/security_camera_02_1k.gltf": {
+  "surfaces": [
+   0.91,
+   0.95
+  ],
   "tris": 8000,
   "size": [
    0.141,
@@ -150,6 +207,9 @@
   "src": "security_camera_02_1k.gltf"
  },
  "models/polyhaven/television_02/1k/television_02_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
   "tris": 2310,
   "size": [
    0.4,
@@ -160,6 +220,7 @@
   "src": "television_02_1k.gltf"
  },
  "models/polyhaven/vintage_radio_transceiver/1k/vintage_radio_transceiver_1k.gltf": {
+  "surfaces": [],
   "tris": 8000,
   "size": [
    0.574,
@@ -168,5 +229,43 @@
   ],
   "materials": 2,
   "src": "vintage_radio_transceiver_1k.gltf"
+ },
+ "models/polyhaven/worn_metal_rack/1k/worn_metal_rack_1k.gltf": {
+  "surfaces": [
+   0.23,
+   0.48,
+   0.74,
+   1.0
+  ],
+  "tris": 6372,
+  "size": [
+   0.915,
+   1.9,
+   0.6
+  ],
+  "materials": 1,
+  "src": "worn_metal_rack_1k.gltf"
+ },
+ "models/polyhaven/hanging_industrial_lamp/1k/hanging_industrial_lamp_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   0.55,
+   1.355,
+   0.55
+  ],
+  "materials": 2,
+  "src": "hanging_industrial_lamp_1k.gltf"
+ },
+ "models/polyhaven/office_notepads/1k/office_notepads_1k.gltf": {
+  "surfaces": [],
+  "tris": 666,
+  "size": [
+   1.103,
+   0.022,
+   0.66
+  ],
+  "materials": 1,
+  "src": "office_notepads_1k.gltf"
  }
 }

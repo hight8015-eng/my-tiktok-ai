@@ -4,6 +4,7 @@
 #   python tools/asset_lib.py polyhaven <id> [--res 1k] [--formats gltf,fbx,blend]   -> model / hdri / texture from Poly Haven (CC0) via api.polyhaven.com
 #   python tools/asset_lib.py url <url> --id X --source S --licence CC0-1.0 --licence-url U [--kind model] [--note ..]   -> a direct link on an allowed host
 #   python tools/asset_lib.py register <local file/zip> --id X --source S --url U --licence CC0-1.0 --licence-url U --evidence "quote"   -> a pack the user downloaded by hand (Kenney: no scripted free link, the site refuses scripts with 403)
+#   python tools/asset_lib.py catalog | search "old metal filing cabinet" [--type model|material|hdri] -> v8.7 metadata catalogue of ~4,900 CC0 assets (no files) + ranked search
 #   python tools/asset_lib.py verify                                  -> sha256 of every stored file vs the manifest + the licence gate (exit 1 on any problem)
 # Rules (user brief 2026-11-24): free/open licences only; the licence is read BEFORE the download and stored next to it; nothing is imported from
 # _quarantine/; zip members are checked (no path escape, no executables); a size cap per download; one User-Agent that names no person.
@@ -137,10 +138,47 @@ def cmd_verify(a):
         if not (LIB / v['path']).exists(): print('MISSING', k, v['path']); bad += 1
     print('PASS' if not bad else f'FAIL ({bad})', len(m['assets']), 'assets'); sys.exit(1 if bad else 0)
 
+CAT = LIB / 'catalog.json'; TAX = Path(__file__).with_name('taxonomy.json')
+def cmd_catalog(a):   # v8.7 (U1): metadata of every Poly Haven + ambientCG asset (names, categories, tags) -> catalog.json; no files are downloaded
+    items = []
+    for t, typ in (('models', 'model'), ('hdris', 'hdri'), ('textures', 'material')):
+        for k, v in get_json(f'https://api.polyhaven.com/assets?t={t}').items():
+            items.append({'id': k, 'source': 'polyhaven', 'type': typ, 'name': v.get('name', k), 'categories': v.get('categories', []), 'tags': v.get('tags', []), 'url': f'https://polyhaven.com/a/{k}'})
+    for typ in ('material', 'hdri'):
+        off = 0
+        while True:
+            d = get_json(f'https://ambientcg.com/api/v3/assets?type={typ}&limit=500&offset={off}&include=tags,title'); A = d['assets']
+            items += [{'id': x['id'], 'source': 'ambientcg', 'type': typ, 'name': x.get('title', x['id']), 'categories': [], 'tags': x.get('tags', []), 'url': f'https://ambientcg.com/a/{x["id"]}'} for x in A]
+            off += len(A)
+            if len(A) < 500 or not d.get('nextPageHttp'): break
+    CAT.write_text(json.dumps({'built': time.strftime('%Y-%m-%d'), 'items': items}, ensure_ascii=False), encoding='utf-8'); print('catalog', len(items), 'items')
+
+def groups(it, tax=None):   # the 26 production categories an item belongs to
+    tax = tax or {k: v for k, v in json.loads(TAX.read_text(encoding='utf-8')).items() if not k.startswith('_')}
+    words = ' ' + ' '.join(re.findall(r'[a-z0-9]+', ' '.join([it['name'], *it.get('tags', []), *it.get('categories', [])]).lower().replace('_', ' '))) + ' '
+    return [g for g, kws in tax.items() if any(f' {k} ' in words or f' {k}s ' in words for k in kws)]
+
+def search(q, typ=None, n=10, source=None):
+    """rank catalogue items for a free-text need ('old metal office desk'); downloaded ones get a small bonus"""
+    items = json.loads(CAT.read_text(encoding='utf-8'))['items']; have = {k.split(':')[1].lower() for k in load()['assets']}; toks = [t for t in q.lower().replace(',', ' ').split() if len(t) > 1]
+    out = []
+    for it in items:
+        if typ and it['type'] != typ or source and it['source'] != source: continue
+        nm, tg, ct = (set(re.findall(r'[a-z0-9]+', x.lower().replace('_', ' '))) for x in (it['name'], ' '.join(it.get('tags', [])), ' '.join(it.get('categories', []))))
+        hit = lambda t, W: t in W or t + 's' in W or (t.endswith('s') and t[:-1] in W)      # whole words (+ plural): 'car' must not match 'cart'
+        sc = sum(3 * hit(t, nm) + 2 * hit(t, tg) + 2 * hit(t, ct) for t in toks)
+        if sc: out.append((sc + (1 if it['id'].lower() in have else 0), it))
+    out.sort(key=lambda x: -x[0]); return [dict(it, score=s) for s, it in out[:n]]
+
+def cmd_search(a):
+    for r in search(a.query, a.type, a.n, a.source): print(f"{r['score']:3} {r['source']:9} {r['type']:8} {r['id']:34} {r['name'][:30]:30} {','.join(groups(r))[:60]}")
+
 ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
 s = sp.add_parser('ambientcg'); s.add_argument('id'); s.add_argument('--res', default='1K'); s.add_argument('--fmt', default='JPG'); s.set_defaults(f=cmd_ambientcg)
 s = sp.add_parser('polyhaven'); s.add_argument('id'); s.add_argument('--res', default='1k'); s.add_argument('--formats', default='gltf'); s.set_defaults(f=cmd_polyhaven)
 s = sp.add_parser('register'); s.add_argument('path'); s.add_argument('--id', required=True); s.add_argument('--source', required=True); s.add_argument('--url', required=True); s.add_argument('--licence', required=True); s.add_argument('--licence-url', required=True, dest='licence_url'); s.add_argument('--evidence', required=True); s.add_argument('--kind', default='model'); s.set_defaults(f=cmd_register)
 s = sp.add_parser('url'); s.add_argument('url'); s.add_argument('--id', required=True); s.add_argument('--source', required=True); s.add_argument('--licence', required=True); s.add_argument('--licence-url', required=True, dest='licence_url'); s.add_argument('--kind', default='model'); s.add_argument('--evidence', default=''); s.add_argument('--note', default=''); s.set_defaults(f=cmd_url)
+s = sp.add_parser('search'); s.add_argument('query'); s.add_argument('--type'); s.add_argument('--source'); s.add_argument('-n', type=int, default=10); s.set_defaults(f=cmd_search)
+sp.add_parser('catalog').set_defaults(f=cmd_catalog)
 sp.add_parser('list').set_defaults(f=cmd_list); sp.add_parser('verify').set_defaults(f=cmd_verify)
-a = ap.parse_args(); a.f(a)
+if __name__ == '__main__': a = ap.parse_args(); a.f(a)

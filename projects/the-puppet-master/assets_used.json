@@ -1,0 +1,17 @@
+{
+ "ep7_underground": [
+  "Concrete046",
+  "Concrete048",
+  "Concrete049",
+  "models/polyhaven/SchoolChair_01/1k/SchoolChair_01_1k.gltf",
+  "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+  "models/polyhaven/clipboard/1k/clipboard_1k.gltf",
+  "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf",
+  "models/polyhaven/hanging_industrial_lamp/1k/hanging_industrial_lamp_1k.gltf",
+  "models/polyhaven/industrial_storage_cart/1k/industrial_storage_cart_1k.gltf",
+  "models/polyhaven/metal_office_desk/1k/metal_office_desk_1k.gltf",
+  "models/polyhaven/office_notepads/1k/office_notepads_1k.gltf",
+  "models/polyhaven/television_02/1k/television_02_1k.gltf",
+  "models/polyhaven/worn_metal_rack/1k/worn_metal_rack_1k.gltf"
+ ]
+}
