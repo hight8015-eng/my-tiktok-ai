@@ -67,7 +67,8 @@ function p7resetAll() { p4reset(); Object.values(SETS).forEach(s => { s.root.vis
 const PS = (id, t0, tr, key, fn, o = {}) => S(id, t0, tr, SETS[key].root, (lt, t) => { p7resetAll(); SETS[key].root.visible = true; fn(lt, t); setLight(key); }, { push: 0, rain: key === 'sky' ? .35 : 0, ...o });
 const AWALK = (t, t0, z0, z1, dur) => walkAlong(t, (u) => [0, lerp(z0, z1, clamp((u - t0) / dur))], { stride: .21, LK, s: AR().spec.s, t0, id: 'aren' });
 const ARU = (lt, extra = {}) => live(lt, 1, { p: [0, 0, -6.7], ry: 180, ex: 'stoic', ...extra }, .8);         // Aren at the archive desk, facing the terminal
-const DIRP = (lt, extra = {}) => ({ p: [0, 0, -3.02], ry: 180, sit: true, seat: .46, ex: 'sinister', ...UPPER(DR(), 'Sitting_Talking_Loop', lt, { loop: true }), ...extra });   // the Director in the centre chair
+const DIRP = (lt, extra = {}) => ({ p: [0, 0, -3.45], ry: 180, sitK: 1, seat: .5,   // chair sit: hips on the seat (rig pushes them .47 m back from p, onto the cushion)
+  ex: 'sinister', ...UPPER(DR(), 'Sitting_Talking_Loop', lt, { loop: true }), ...extra });   // the Director in the centre chair
 
 // ======================================================================== shots
 // 0-1 the city: not a prison, a laboratory
