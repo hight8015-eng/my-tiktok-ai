@@ -75,5 +75,16 @@
    "C10-Q.png": "29397efd4e51eae0547ba85f09267e2c9c5441c74fa06b0157ea3f7e97a21fd1",
    "C10-S.png": "de74c7fadca6be3bd4e010445bbb8439409112e88ddf59b2ce191ca0289e1565"
   }
+ },
+ "C11": {
+  "version": 1,
+  "approved": "2026-11-24 08:49",
+  "note": "user OK in chat 2026-11-24 (ได้): EP5 tall man, top-knot",
+  "files": {
+   "C11-B.png": "5ac7e53e1657650815bea8dcd15e2e96542893927c695dec27b3d91cf796b0c9",
+   "C11-F.png": "01b0a8a64fc71159caea5acacf126aea806bf1732258528490c6c2fe87efe6eb",
+   "C11-Q.png": "9178efe925ea3799982d51c31b519304a807e40beea289152285e761209f5b44",
+   "C11-S.png": "781a96d81329a5ceefd7f55063a4176f39277c5a2d3c930a74ce0a154a357217"
+  }
  }
 }
