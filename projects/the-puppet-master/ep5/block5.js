@@ -125,8 +125,8 @@ HS('E01', 0, 'cut', (lt, t) => { MIND = 1.6; mono(U(lt, .5));
   camK(HIDE, [{ at: 0, pos: [-1.4, 1.6, -1.3], look: [.35, 1.8, -4.8], fov: 44 }, { at: .2, glide: 60, pos: [-1.2, 1.6, -1.5], look: [.35, 1.82, -4.8], fov: 42 }], lt, t, { kick: [[2.2, .5]] }); });
 // E02 "หลังจากคืนนั้น โนอาห์ไม่ได้กลับไปหาวิกเตอร์": the rainy street, Noah turns his back on the way to Victor's warehouse and walks the other way
 S('E02', 3.44, 'blur', STREET, (lt, t) => { p5reset(); streetLight(lt); MIND = 2.6;
-  put(NO(), STREET, lt < 1.3 ? live(lt, 9, { p: [0, .18, -11], ry: 180, ex: 'stoic', ...turn(lt, .5, .7, 180, 120) }, .7) : walkP(NO(), 'noah', lt, t, 3.44 + 1.3, [[0, -11], [1.2, -11.6], [3.2, -12.6]], .8, 'stoic', 9));
-  camK(STREET, [{ at: 0, pos: [-1.2, 2.4, -5.6], look: [0, 1.3, -11.4], fov: 40 }, { at: .3, glide: 96, pos: [.4, 2.1, -6.6], look: [1.2, 1.25, -11.8], fov: 38 }], lt, t); });
+  put(NO(), STREET, lt < 1.3 ? live(lt, 9, { p: [0, .18, -11], ry: 180, ex: 'stoic', ...turn(lt, .5, .7, 180, 235) }, .7) : walkP(NO(), 'noah', lt, t, 3.44 + 1.3, [[0, -11], [-1.2, -11.7], [-3.0, -12.8]], .55, 'stoic', 9));
+  camK(STREET, [{ at: 0, pos: [1.2, 2.4, -5.6], look: [0, 1.3, -11.4], fov: 40 }, { at: .3, glide: 96, pos: [-.3, 2.1, -6.6], look: [-1.3, 1.25, -11.9], fov: 38 }], lt, t); });
 // E03 "และไม่ได้มาเข้าร่วมกับผม": Aren on the rooftop, his back to us, watching the street below
 S('E03', 7.5, 'cut', ROOF, (lt, t) => { p5reset(); alleyLight(); setRig(RIGS.alley); MIND = 2.4;
   put(AR(), ROOF, live(lt, 1, { p: [0, 0, -6.2], ry: 180, ex: 'calm', head: [10, 0, 0] }, .7));
@@ -136,7 +136,7 @@ S('E04', 9.6, 'cut', ROOF, (lt, t) => { p5reset(); alleyLight(); setRig(RIGS.all
   put(AR(), ROOF, live(lt, 1, { p: [0, 0, -6.2], ry: 165, ex: lt > .45 ? 'sleepy' : 'calm', head: [6, -4, 0] }, .8));
   camK(ROOF, [{ at: 0, pos: [-.7, 1.62, -8.7], look: [0, 1.58, -6.2], fov: 36 }, { at: .1, glide: 40, pos: [-.55, 1.62, -8.55], look: [0, 1.6, -6.2], fov: 35 }], lt, t); });
 // E05 "เพราะคนที่ถูกบังคับให้ภักดี ทรยศได้ทุกเมื่อ": a puppet on three red strings in the dark; on "ทรยศ" the strings snap and the puppet turns
-S('E05', 10.58, 'cut', VOID, (lt, t) => { p5reset(); VOID.visible = true; setRig(RIGS.silhouette); nightCity({ hemiI: .9, sunI: .3, fog: '#08060c', fogN: 4, fogF: 16, stars: 0, moon: 0, glowAmt: 0 }); MIND = 2.2;
+S('E05', 10.58, 'cut', VOID, (lt, t) => { p5reset(); VOID.visible = true; setRig({ ...RIGS.alley, base: .95, key: ['#ff6a78', .45], keySide: 1, fill: ['#6a5aff', .18], rim: ['#ff2a3a', .85], rim2: ['#ff2a3a', .5] }); nightCity({ hemiI: 1.2, sunI: .3, fog: '#08060c', fogN: 4, fogF: 16, stars: 0, moon: 0, glowAmt: 0 }); MIND = 2.2;
   const snap = 1.95, C = NO(); put(C, VOID, live(lt, 9, { p: [0, .02 + .1 * clamp(1 - (lt - snap) * 3), 0], ry: lt < snap + .2 ? 0 : 0, ex: lt < snap ? 'dazed' : 'sinister', hR: [.34, .5, .05], hL: [-.34, .5, .05], ...(lt > snap + .3 ? { head: [0, -18, 0] } : {}) }, .6));
   lightAt(VOID.localToWorld(V(0, 4, -1)), '#ff2a3a', 3, .5); neonPt(0, VOID.localToWorld(V(0, 4.5, 1)), '#ff3040', 5, 8);
   const tips = [hw(C, 1), hw(C, -1), headW(C, .25)];
@@ -173,7 +173,7 @@ HS('E12', 28.48, 'cut', (lt, t) => { MIND = 1.7; const fl = Math.max(0, Math.exp
   camK(HIDE, [{ at: 0, pos: [1.5, 1.62, -4.1], look: [-.6, 1.62, -6.8], fov: 38 }], lt, t, { push: .25 }); });
 // E13 "โนอาห์กลับมาอีกครั้ง": the door slides open on the rain; Noah stands in it, backlit
 HS('E13', 30.76, 'cut', (lt, t) => { MIND = 2.4; const op = U(lt, .6); DOOR.position.z = -1.5 + 1.9 * op; HDL.material.opacity = .85 * op;
-  put(NO(), HIDE, live(lt, 9, { p: [4.95, FL, -1.5], ry: -90, ex: 'stoic' }, .7)); setRig(RIGS.silhouette);
+  put(NO(), HIDE, live(lt, 9, { p: [4.95, FL, -1.5], ry: -90, ex: 'stoic' }, .7)); setRig({ ...RIG5.hide, rim: ['#9fc0ff', 1.0], rim2: ['#9fc0ff', .6], rimDir: [-1, .3] });
   camK(HIDE, [{ at: 0, pos: [.6, 1.45, -2.4], look: [4.8, 1.5, -1.5], fov: 40 }, { at: .3, glide: 60, pos: [1.0, 1.45, -2.3], look: [4.8, 1.55, -1.5], fov: 38 }], lt, t); }, { light: { door: 6 } });
 // E14 "คราวนี้พร้อมคนอีกสามคน": wide: Noah walks in, three more step through the door behind him, the tall one last and biggest
 HS('E14', 32.38, 'cut', (lt, t) => { MIND = 2.6; DOOR.position.z = .4; HDL.material.opacity = .85; put(AR(), HIDE, AREN(lt, 'suspicious', { ry: 40 })); guests(lt, t); crew(lt, t, { look: true });
@@ -194,7 +194,7 @@ HS('E18', 43.7, 'cut', (lt, t) => { MIND = 1.6; put(AR(), HIDE, AREN(lt, lt < 1.
   camK(HIDE, [{ at: 0, pos: [-.6, 1.6, -2.45], look: [-.2, 1.62, -4.85], fov: 36 }, { at: .2, glide: 30, pos: [-.45, 1.62, -2.6], look: [-.2, 1.64, -4.85], fov: 34 }], lt, t); });
 // E19 "ชายร่างสูงคนหนึ่งเดินเข้ามาประชิด": the tall man walks round the table end to Aren; low angle, his size against Aren
 HS('E19', 46.98, 'cut', (lt, t) => { MIND = 2.4; DOOR.position.z = .4; put(AR(), HIDE, AREN(lt, 'calm', { ry: lt > 1.4 ? 70 * U(lt - 1.4, .5) : 0 }));
-  guests(lt, t, { tall: walkP(TL(), 'tall', lt, t, 47.1, [P5.tall, [1.55, -2.7], [1.45, -4.35], P5.tallC], .95, 'smug', 31, { ry: -100 }) });
+  guests(lt, t, { tall: walkP(TL(), 'tall', lt, t, 47.1, [P5.tall, [1.8, -2.7], [1.75, -4.4], P5.tallC], .95, 'smug', 31, { ry: -100 }) });
   camK(HIDE, [{ at: 0, pos: [-2.7, 1.15, -2.9], look: [.7, 1.85, -3.8], fov: 46 }, { at: .1, glide: 80, pos: [-2.6, 1.1, -3.2], look: [.5, 1.9, -4.6], fov: 44 }], lt, t); }, { light: { door: 6 } });
 // E20 "ผมส่งความคิดเข้าไป": the power: the world drains to grey, Aren's red rim, the thread leaves his head
 HS('E20', 49.56, 'cut', (lt, t) => { MIND = 1.6; mono(U(lt, .4)); put(AR(), HIDE, AREN(lt, 'focused', { ry: 70 })); put(TL(), HIDE, live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: 'smug' }, .6));
