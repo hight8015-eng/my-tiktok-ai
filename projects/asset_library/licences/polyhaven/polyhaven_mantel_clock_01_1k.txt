@@ -1,0 +1,8 @@
+polyhaven:mantel_clock_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/mantel_clock_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 188e579c20756665dd41b5ce192c4ded33d4d7ca311d2b2b2a58b80cee1acfd7

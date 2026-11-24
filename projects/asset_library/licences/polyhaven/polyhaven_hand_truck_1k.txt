@@ -1,0 +1,8 @@
+polyhaven:hand_truck:1k
+source: polyhaven
+url: https://polyhaven.com/a/hand_truck
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 7676f9fc8ebc232d0f5690f1e2086444bef6c20d84cb510d21ab07d17f49fed5

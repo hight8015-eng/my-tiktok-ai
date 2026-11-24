@@ -1,0 +1,535 @@
+{
+ "name": "ef_lab",
+ "project": "the-empty-frame",
+ "type": "interior",
+ "brief": "an art expert's restoration lab: the suspect painting on a stand under a UV lamp, a workbench with a vintage microscope, desk lamp, magnifying glass, shelves of bottles",
+ "genre": "detective mystery",
+ "style": "toon_ink storybook",
+ "era": "classic",
+ "time": "night",
+ "weather": "none",
+ "mood": "dark room, purple UV glow",
+ "density": "high",
+ "room": {
+  "size": [
+   8,
+   3.6,
+   7
+  ],
+  "z0": -3.5,
+  "floor": "WoodFloor051",
+  "walls": "Plaster007",
+  "ceiling": "Plaster007",
+  "tint": "#a8a2c0",
+  "tex_tile": 2.5
+ },
+ "world": {
+  "color": "#0d0b14",
+  "strength": 0.12
+ },
+ "lanes": [
+  [
+   -0.9,
+   -1.5,
+   0.9,
+   3.2
+  ]
+ ],
+ "layers": [
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "stand",
+   "size": [
+    1.6,
+    1.0,
+    0.25
+   ],
+   "pos": [
+    0,
+    0.5,
+    -2.6
+   ],
+   "color": "#3a2a20"
+  },
+  {
+   "layer": 2,
+   "kind": "place",
+   "need": "fancy_picture_frame_01",
+   "at": [
+    [
+     0,
+     1.0,
+     -2.6
+    ]
+   ],
+   "height": 1.1,
+   "mount": true
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "workbench",
+   "size": [
+    2.4,
+    0.9,
+    0.9
+   ],
+   "pos": [
+    -2.4,
+    0.45,
+    -1.2
+   ],
+   "color": "#5a3c28"
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "vintage_microscope",
+   "at": [
+    [
+     -2.8,
+     0.9,
+     -1.25
+    ]
+   ],
+   "height": 0.45
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "desk_lamp_arm_01",
+   "at": [
+    [
+     -1.6,
+     0.9,
+     -1.4
+    ]
+   ],
+   "height": 0.5
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "magnifying_glass_01",
+   "at": [
+    [
+     -2.1,
+     0.9,
+     -0.95
+    ]
+   ],
+   "height": 0.06
+  },
+  {
+   "layer": 3,
+   "kind": "along_wall",
+   "need": [
+    "Shelf_01",
+    "vintage_cabinet_01"
+   ],
+   "wall": "right",
+   "count": 3,
+   "height": 2.0
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "wine_bottles_01"
+   ],
+   "target": "Shelf_01",
+   "height": 0.3,
+   "fill": 0.7
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "hanging_picture_frame_01",
+   "at": [
+    [
+     -2.6,
+     1.9,
+     -3.45
+    ],
+    [
+     2.6,
+     1.9,
+     -3.45
+    ]
+   ],
+   "height": 0.8,
+   "mount": true
+  },
+  {
+   "layer": 3,
+   "kind": "along_wall",
+   "need": [
+    "Shelf_01"
+   ],
+   "wall": "left",
+   "count": 2,
+   "height": 2.0,
+   "margin": 2.5
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "vintage_oil_lamp",
+   "at": [
+    [
+     -3.4,
+     0.9,
+     -1.0
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.35,
+   "on": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "metal_stool_01",
+   "at": [
+    [
+     -2.3,
+     0,
+     -0.35
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.7
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "small_wooden_table_01",
+   "at": [
+    [
+     2.0,
+     0,
+     -1.6
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.75
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "Camera_01",
+   "at": [
+    [
+     2.0,
+     0.75,
+     -1.6
+    ]
+   ],
+   "tag": "d2",
+   "ry": -30,
+   "height": 0.25,
+   "on": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "tool_cart",
+   "at": [
+    [
+     2.6,
+     0,
+     0.9
+    ]
+   ],
+   "tag": "d2",
+   "ry": -90,
+   "height": 0.9
+  },
+  {
+   "layer": 3,
+   "kind": "ceiling",
+   "need": "hanging_industrial_lamp",
+   "points": [
+    [
+     0,
+     0,
+     -2.2
+    ]
+   ],
+   "drop": 0.4,
+   "height": 0.5,
+   "tag": "d2"
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "book_encyclopedia_set_01"
+   ],
+   "target": "Shelf_01",
+   "height": 0.28,
+   "fill": 0.6,
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "chart",
+   "size": [
+    0.9,
+    1.2,
+    0.02
+   ],
+   "pos": [
+    -1.6,
+    1.9,
+    -3.47
+   ],
+   "color": "#efe6cc",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "chart_l1",
+   "size": [
+    0.7,
+    0.03,
+    0.01
+   ],
+   "pos": [
+    -1.6,
+    2.2,
+    -3.455
+   ],
+   "color": "#5a3a7a",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "chart_l2",
+   "size": [
+    0.6,
+    0.03,
+    0.01
+   ],
+   "pos": [
+    -1.6,
+    2.0,
+    -3.455
+   ],
+   "color": "#5a3a7a",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "chart_l3",
+   "size": [
+    0.65,
+    0.03,
+    0.01
+   ],
+   "pos": [
+    -1.6,
+    1.8,
+    -3.455
+   ],
+   "color": "#5a3a7a",
+   "tag": "d2"
+  },
+  {
+   "layer": 4,
+   "kind": "box",
+   "name": "jar1",
+   "size": [
+    0.12,
+    0.2,
+    0.12
+   ],
+   "pos": [
+    -3.0,
+    1.0,
+    -0.95
+   ],
+   "color": "#8ab0c8",
+   "tag": "d2"
+  },
+  {
+   "layer": 4,
+   "kind": "box",
+   "name": "jar2",
+   "size": [
+    0.1,
+    0.26,
+    0.1
+   ],
+   "pos": [
+    -1.9,
+    1.03,
+    -1.5
+   ],
+   "color": "#c88a4a",
+   "tag": "d2"
+  },
+  {
+   "layer": 4,
+   "kind": "box",
+   "name": "rag",
+   "size": [
+    0.3,
+    0.02,
+    0.22
+   ],
+   "pos": [
+    -2.5,
+    0.91,
+    -0.9
+   ],
+   "color": "#d8d0c0",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "labeaslegl",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    1.15,
+    0.85,
+    -2.9
+   ],
+   "color": "#6a4428",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "labeaslegr",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    1.85,
+    0.85,
+    -2.9
+   ],
+   "color": "#6a4428",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "labeaslegb",
+   "size": [
+    0.05,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    1.5,
+    0.8,
+    -3.25
+   ],
+   "color": "#6a4428",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "labeasledge",
+   "size": [
+    0.85,
+    0.05,
+    0.12
+   ],
+   "pos": [
+    1.5,
+    0.95,
+    -2.88
+   ],
+   "color": "#6a4428",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "labeasframe",
+   "size": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "pos": [
+    1.5,
+    1.37,
+    -2.87
+   ],
+   "color": "#c8a050",
+   "tag": "d2",
+   "rough": 0.35
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "labeasart",
+   "size": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "pos": [
+    1.5,
+    1.37,
+    -2.835
+   ],
+   "color": "#3a4a6a",
+   "tag": "d2",
+   "rough": 0.8
+  }
+ ],
+ "practicals": [
+  {
+   "pos": [
+    0,
+    2.2,
+    -1.4
+   ],
+   "color": "#a25bff",
+   "power": 90,
+   "engine_power": 1.8
+  },
+  {
+   "pos": [
+    -1.6,
+    1.5,
+    -1.3
+   ],
+   "color": "#ffd9a8",
+   "power": 50
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.5,
+    3.2
+   ],
+   "look": [
+    0,
+    1.2,
+    -3
+   ]
+  }
+ ]
+}

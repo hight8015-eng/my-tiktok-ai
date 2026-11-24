@@ -1,0 +1,8 @@
+polyhaven:ornate_mirror_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/ornate_mirror_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: d8317b3b7da152c1a320b73b234017ca69c04e055ff5b9b95bcd463afce49d4a

@@ -1,0 +1,8 @@
+polyhaven:book_encyclopedia_set_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/book_encyclopedia_set_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 7ceea72fdaa98214413d273b7a72a57e3208af0a3fca7ae894346ee052a8e4ab

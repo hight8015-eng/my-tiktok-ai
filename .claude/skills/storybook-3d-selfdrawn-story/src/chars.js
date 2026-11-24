@@ -141,7 +141,7 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   if (spec.fringe) { x.fillStyle = spec.fringe; x.strokeStyle = ink; x.lineWidth = 12; const top = ey - 190, L = S * .16, Rr = S * .84, n = 6; x.beginPath(); x.moveTo(L, top); x.lineTo(L, ey - 60);
     for (let i = 1; i <= n; i++) { const bx = L + (Rr - L) * i / n, yb = ey - 60 - Math.sin(Math.PI * i / n) * 34 - (i === n ? 0 : 0); x.quadraticCurveTo(bx - (Rr - L) / n / 2, yb + 44, bx, i === n ? ey - 60 : yb); }
     x.lineTo(Rr, top); x.closePath(); x.fill(); x.stroke(); }
-  if (spec.glasses2D) { x.strokeStyle = ink; x.lineWidth = 13; for (const s of [-1, 1]) { x.beginPath(); x.arc(S / 2 + s * ex, ey, 36, 0, 7); x.stroke(); } x.beginPath(); x.moveTo(S / 2 - ex + 36, ey - 4); x.quadraticCurveTo(S / 2, ey - 14, S / 2 + ex - 36, ey - 4); x.stroke(); }
+  if (spec.glasses2D) { x.strokeStyle = spec.glassesC || ink; x.lineWidth = 13; for (const s of [-1, 1]) { x.beginPath(); x.arc(S / 2 + s * ex, ey, 36, 0, 7); x.stroke(); } x.beginPath(); x.moveTo(S / 2 - ex + 36, ey - 4); x.quadraticCurveTo(S / 2, ey - 14, S / 2 + ex - 36, ey - 4); x.stroke(); }
   const my = S * (spec.mouthY ?? .7) + (BIG ? 62 : 0);
   if (spec.beard) { x.fillStyle = spec.beard; x.strokeStyle = ink; x.lineWidth = 12; const top = ey + 34, L = S * .25, Rr = S * .75; x.beginPath(); x.moveTo(L, top);
     const n = 7; for (let i = 0; i <= n; i++) { const u = i / n, bx = L + (Rr - L) * u, by = top + Math.sin(Math.PI * u) * 120 + 18; if (i) x.quadraticCurveTo(bx - (Rr - L) / n / 2, by + 26, bx, by); else x.lineTo(bx, by); }
@@ -186,6 +186,12 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   else if (m === 'wavy') { x.beginPath(); x.moveTo(cx - 26, my + 6); for (let i = 1; i <= 6; i++) x.lineTo(cx - 26 + i * 8.7, my + 6 + (i % 2 ? -6 : 6)); x.stroke(); }
   x.restore();
   if (spec.stache) { x.fillStyle = spec.stacheC || '#f2f0ea'; x.strokeStyle = ink; x.lineWidth = 12; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx, my - 24); x.bezierCurveTo(cx + s * 26, my - 46, cx + s * 62, my - 28, cx + s * 78, my - 44); x.bezierCurveTo(cx + s * 72, my - 4, cx + s * 26, my - 6, cx, my - 12); x.closePath(); x.fill(); x.stroke(); } }
+  // v8.8 face accessories: monocle (right eye, gold rim + chain), pipe (mouth corner), earrings (pearls at the cheek edge)
+  if (spec.monocle) { const mx = S / 2 + ex, mc = spec.monocleC || '#d9a93a'; x.fillStyle = 'rgba(200,230,255,.18)'; x.beginPath(); x.arc(mx, ey, 44, 0, 7); x.fill(); x.strokeStyle = ink; x.lineWidth = 16; x.stroke(); x.strokeStyle = mc; x.lineWidth = 8; x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 6; x.beginPath(); x.arc(mx, ey, 30, 3.6, 4.4); x.stroke(); x.strokeStyle = mc; x.lineWidth = 5; x.beginPath(); x.moveTo(mx + 40, ey + 18); x.bezierCurveTo(mx + 70, ey + 90, mx + 40, ey + 150, mx + 66, S); x.stroke(); }
+  if (spec.pipe) { const px = cx + 34, py = my + 6, pc = spec.pipeC || '#5a3420'; x.strokeStyle = ink; x.lineWidth = 16; x.beginPath(); x.moveTo(px - 6, py); x.lineTo(px + 62, py + 26); x.stroke(); x.strokeStyle = pc; x.lineWidth = 8; x.stroke();
+    x.fillStyle = pc; x.strokeStyle = ink; x.lineWidth = 10; x.beginPath(); x.moveTo(px + 56, py + 4); x.lineTo(px + 96, py + 4); x.quadraticCurveTo(px + 96, py + 56, px + 76, py + 56); x.quadraticCurveTo(px + 56, py + 56, px + 56, py + 4); x.closePath(); x.fill(); x.stroke(); }
+  if (spec.earrings) for (const s of [-1, 1]) { x.fillStyle = spec.earrings; x.strokeStyle = ink; x.lineWidth = 6; x.beginPath(); x.arc(S / 2 + s * S * .43, ey + 70, 15, 0, 7); x.fill(); x.stroke(); }
 }
 function faceTexFor(spec, exName, blink, talk, look) {
   const e = exOf(exName); const tq = typeof talk === 'string' ? talk : talk > .66 ? 2 : talk > .33 ? 1 : 0;
@@ -636,6 +642,14 @@ function drawUniform(x, G, U, view) { const { cx, cy, cw, ch, lw, INK } = G, mid
   if (U.scarf) { x.fillStyle = U.scarf; x.beginPath(); x.ellipse(X0, ny + ch * .02, cw * .3, ch * .07, 0, 0, Math.PI); x.fill(); x.stroke(); poly([[X0 - cw * .06, ny + ch * .06], [X0 + cw * .02, ny + ch * .06], [X0 + cw * .04, ny + ch * .26], [X0 - cw * .07, ny + ch * .24]], U.scarf); }
   if (U.tie) poly([[X0 - cw * .05, ny + ch * .1], [X0 + cw * .05, ny + ch * .1], [X0 + cw * .07, ny + ch * .44], [X0, ny + ch * .52], [X0 - cw * .07, ny + ch * .44]], U.tie);
   if (U.bowtie) { poly([[X0, ny + ch * .08], [X0 - cw * .13, ny + ch * .03], [X0 - cw * .13, ny + ch * .14]], U.bowtie); poly([[X0, ny + ch * .08], [X0 + cw * .13, ny + ch * .03], [X0 + cw * .13, ny + ch * .14]], U.bowtie); }
+  // v8.8 costume accessories (costume refs: props that tell the role): pearls, watch chain, pocket square, boutonniere, ID badge, shoulder radio
+  const dot = (px, py, r, fill) => { x.beginPath(); x.arc(px, py, r, 0, 7); x.fillStyle = fill; x.fill(); x.lineWidth = Math.max(2, r * .35); x.strokeStyle = 'rgba(30,24,40,.85)'; x.stroke(); };
+  if (U.pearls && front) for (let i = -6; i <= 6; i++) { const u = i / 6; dot(X0 + u * cw * .2, ny + ch * (.05 + .07 * (1 - u * u)), cw * .022, U.pearls); }
+  if (U.watch && front) { x.strokeStyle = U.watch; x.lineWidth = Math.max(3, cw * .014); x.beginPath(); x.moveTo(X0 - cw * .12, ny + ch * .34); x.quadraticCurveTo(X0 - cw * .02, ny + ch * .42, X0 + cw * .14, ny + ch * .36); x.stroke(); dot(X0 + cw * .15, ny + ch * .37, cw * .03, U.watch); }
+  if (U.pocketSquare && front) poly([[X0 + cw * .14, ny + ch * .2], [X0 + cw * .26, ny + ch * .2], [X0 + cw * .2, ny + ch * .13]], U.pocketSquare);
+  if (U.flower && front) { for (let k = 0; k < 5; k++) { const a_ = k * 1.2566; dot(X0 - cw * .2 + Math.cos(a_) * cw * .028, ny + ch * .13 + Math.sin(a_) * cw * .028, cw * .022, U.flower); } dot(X0 - cw * .2, ny + ch * .13, cw * .015, '#f2d04a'); }
+  if (U.idBadge && front) { x.strokeStyle = U.idBadge; x.lineWidth = Math.max(2, cw * .01); x.beginPath(); x.moveTo(X0 - cw * .1, ny + ch * .02); x.lineTo(X0 + cw * .12, ny + ch * .24); x.stroke(); poly([[X0 + cw * .06, ny + ch * .24], [X0 + cw * .2, ny + ch * .24], [X0 + cw * .2, ny + ch * .34], [X0 + cw * .06, ny + ch * .34]], '#f4f1e8'); poly([[X0 + cw * .08, ny + ch * .26], [X0 + cw * .18, ny + ch * .26], [X0 + cw * .18, ny + ch * .28], [X0 + cw * .08, ny + ch * .28]], U.idBadge, false); }
+  if (U.radio) { const rx = X0 + (front ? cw * .24 : 0); poly([[rx - cw * .04, ny + ch * .02], [rx + cw * .04, ny + ch * .02], [rx + cw * .04, ny + ch * .12], [rx - cw * .04, ny + ch * .12]], '#18181e'); x.strokeStyle = '#18181e'; x.lineWidth = Math.max(2, cw * .012); x.beginPath(); x.moveTo(rx + cw * .02, ny + ch * .02); x.lineTo(rx + cw * .03, ny - ch * .05); x.stroke(); }
   if (U.zip) line([[X0, ny + ch * .06], [X0, pantsTop]], thin * .9);
   if (U.buttons) for (let k = 0; k < U.buttons; k++) { const by = ny + ch * (.2 + k * .15); if (by > pantsTop - ch * .04) break; x.fillStyle = U.buttonC || '#e7c45a'; x.beginPath(); x.arc(X0 + (U.vest ? cw * .17 : 0), by, cw * .028, 0, 7); x.fill(); x.lineWidth = thin * .7; x.strokeStyle = INK; x.stroke(); }
   if (U.pocket === 'kangaroo') poly([[X0 - cw * .26, cy + ch * .66], [X0 + cw * .26, cy + ch * .66], [X0 + cw * .32, cy + ch * .82], [X0 - cw * .32, cy + ch * .82]], 'rgba(0,0,0,.06)');
@@ -823,7 +837,7 @@ export function updateSprites(cam) {
 }
 
 // ---- cast (original designs) ----
-// cast = project.json "cast": [{ id, sprite: 'C01', s: scale (~.55-.7), face options: beard, stache, browC, mouthY, faceY, faceV, glasses2D, sink }]
+// cast = project.json "cast": [{ id, sprite: 'C01', s: scale (~.55-.7), face options: beard, stache, stacheC, browC, mouthY, faceY, faceV, glasses2D, glassesC, monocle, pipe, earrings, sink }]
 export function makeCast(cast) {
   if (SPR.meta && cast && cast.length) { cast.forEach(c => makeChar2D(c)); return CHARS; } // 2D Flow sprites (the skill's normal path)
   if (SPR.meta) { // fallback: the ship-bell example cast

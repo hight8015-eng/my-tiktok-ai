@@ -1,0 +1,8 @@
+polyhaven:pull_chain_light_socket:1k
+source: polyhaven
+url: https://polyhaven.com/a/pull_chain_light_socket
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 964e259256af0c7955afef50db1f0962b96d52e4fec49f8efd6dd6fdbc3fef84

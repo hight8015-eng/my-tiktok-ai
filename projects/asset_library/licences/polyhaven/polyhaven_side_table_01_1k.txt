@@ -1,0 +1,8 @@
+polyhaven:side_table_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/side_table_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: c89842a33844d042b10fdafaba9f00a1b65eb007d8a097fdc71f6bafd7528900

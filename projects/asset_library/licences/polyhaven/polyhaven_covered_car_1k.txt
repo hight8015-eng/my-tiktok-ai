@@ -1,0 +1,8 @@
+polyhaven:covered_car:1k
+source: polyhaven
+url: https://polyhaven.com/a/covered_car
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: e7efe3da005289b9f3111bc619a63c67e0046c7bbbf1783c874cebe5ee131ccd

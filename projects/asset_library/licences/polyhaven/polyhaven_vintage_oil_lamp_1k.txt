@@ -1,0 +1,8 @@
+polyhaven:vintage_oil_lamp:1k
+source: polyhaven
+url: https://polyhaven.com/a/vintage_oil_lamp
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 9f1d403c1d647a127c51c26434f6774521b2e913600b6e0246a90b9d5ca6e9f5

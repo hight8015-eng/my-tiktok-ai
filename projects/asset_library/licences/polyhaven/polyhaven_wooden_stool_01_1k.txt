@@ -1,0 +1,8 @@
+polyhaven:wooden_stool_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/wooden_stool_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: f1d85b5e29ca472b77272e5a000236746b7fa114250a3f738135640f050a2d45

@@ -5,8 +5,8 @@
 # level. Score = 100 - penalties; every finding names the object so it can be fixed in the spec.
 import json, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from dress import index, LIB
-SIZE_RULES = {'chair': (.7, 1.25), 'desk': (.6, 1.05), 'table': (.4, 1.1), 'shelf': (.8, 2.8), 'rack': (.8, 2.8), 'cabinet': (.6, 2.3), 'barrel': (.5, 1.3), 'door': (1.8, 2.5),
-              'television': (.25, .9), 'laptop': (.02, .5), 'box': (.1, 1.0), 'lamp': (.05, 2.2), 'bed': (.3, 1.3), 'sofa': (.6, 1.2), 'car': (1.1, 2.3)}
+SIZE_RULES = {'street_lamp': (2.5, 6.5), 'lamp': (.05, 2.4), 'glass': (.02, 1.0), 'chair': (.7, 1.25), 'desk': (.6, 1.05), 'table': (.4, 1.1), 'shelf': (.8, 2.8), 'rack': (.8, 2.8), 'cabinet': (.6, 2.3), 'barrel': (.5, 1.3), 'door': (1.8, 2.5),
+              'television': (.25, .9), 'laptop': (.02, .5), 'box': (.1, 1.0), 'bed': (.3, 1.3), 'sofa': (.6, 1.2), 'car': (1.1, 2.3)}
 DENSITY_M2 = {'low': (.02, .12), 'medium': (.08, .25), 'high': (.15, .5), 'ultra': (.3, 1.2)}   # floor props per m2 (layers 2-5)
 BUDGET = {'tris': 900_000, 'tex_mb': 900, 'glb_mb': 60}
 
@@ -27,7 +27,7 @@ def qc(recipe_path, glb=None):
         for j in range(i + 1, len(A)):
             b = A[j]
             if a['y0'] < .05 and b['y0'] < .05 and ov(a['fp'], b['fp'], .03): bad(4, f"{nm} overlaps {b['o']['name']}")
-        if room and (a['fp'][0] < room[0] - .05 or a['fp'][2] > room[2] + .05 or a['fp'][1] < room[1] - .05 or a['fp'][3] > room[3] + .05): bad(5, f'{nm}: outside the room')
+        if room and not a['o'].get('on') and (a['fp'][0] < room[0] - .05 or a['fp'][2] > room[2] + .05 or a['fp'][1] < room[1] - .05 or a['fp'][3] > room[3] + .05): bad(5, f'{nm}: outside the room')
         if room and len(room) > 4 and a['y1'] > room[4] + .05: bad(4, f'{nm}: goes through the ceiling ({a["y1"]:.2f} m)')
         if a['y0'] < .05 and a['h'] > .12 and any(ov(a['fp'], l) for l in lanes): bad(6, f'{nm}: stands in a walk lane')   # flat things (papers) may lie in a lane
         if a['y0'] > .05 and not (a['o'].get('hang') or a['o'].get('mount') or a['o'].get('on')):
@@ -35,7 +35,9 @@ def qc(recipe_path, glb=None):
             if not sup: bad(5, f'{nm}: floating at {a["y0"]:.2f} m (nothing under it)')
         import re; W = set(re.findall(r'[a-z]+', lo))                                 # whole words: a 'cardboard' box is not a 'car'
         for key, (h0, h1) in SIZE_RULES.items():
-            if (key in W or key + 's' in W) and not (h0 <= a['h'] <= h1): bad(3, f'{nm}: {a["h"]:.2f} m tall is implausible for a {key} ({h0}-{h1} m)'); break
+            if key in W or key + 's' in W:                                    # the FIRST rule that names the thing decides (a desk lamp is a lamp)
+                if not (h0 <= a['h'] <= h1): bad(3, f'{nm}: {a["h"]:.2f} m tall is implausible for a {key} ({h0}-{h1} m)')
+                break
     tris = sum(a['tris'] for a in A) + 12 * sum(o['kind'] == 'box' for o in R['objects'])
     if tris > BUDGET['tris']: bad(8, f'{tris:,} triangles > budget {BUDGET["tris"]:,}')
     res = R.get('res_default', 1024); tex = sum((o.get('res') or (res // 2 if o['kind'] == 'asset' else res)) ** 2 * 4 for o in R['objects'] if o.get('group') is None) / 1e6

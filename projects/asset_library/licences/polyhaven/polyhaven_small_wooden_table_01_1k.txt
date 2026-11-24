@@ -1,0 +1,8 @@
+polyhaven:small_wooden_table_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/small_wooden_table_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 234dc1dc6675828006ec9628df6026d74fc40a3068aa3d9d4b3f2550027fa5a6

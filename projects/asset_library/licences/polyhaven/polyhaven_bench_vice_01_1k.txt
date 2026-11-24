@@ -1,0 +1,8 @@
+polyhaven:bench_vice_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/bench_vice_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 7ed1bc35ef44751dd9c960e6da89cb6b6e8ae59f512ea1fda037375422bae135

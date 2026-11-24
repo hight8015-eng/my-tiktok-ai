@@ -82,6 +82,7 @@ def build(S, fetch=True):
     for L in sorted(S['layers'], key=lambda L: (L.get('layer', 3), big(L))):   # per layer: the biggest things first, small ones fill the gaps
         k = L['kind']; lay = L.get('layer', 3); needs = [L['need']] if isinstance(L.get('need'), str) else L.get('need', []); hgt = L.get('height')
         files = [R.model(n, L.get('pick', 0)) for n in needs]; meta = {'layer': lay}
+        if L.get('mount'): meta['mount'] = True                                      # hung on a wall: not 'floating' for set_qc
         if L.get('max_tris') or lay >= 4: meta['max_tris'] = L.get('max_tris', 2000)          # small props: a few thousand triangles are plenty
         if lay >= 4 and L.get('group', True): meta['group'] = f"small_L{lay}"   # layers 4-5 bake into one shared texture per layer
         if k == 'place':
@@ -110,7 +111,7 @@ def build(S, fetch=True):
         elif k == 'on_surfaces':                                              # things ON shelves / desk tops: surface heights come from the model (asset_prep 'surfaces')
             import math, random as _r; rr = _r.Random(S.get('seed', 7) + lay); fill = min(1, L.get('fill', .7) * (D if lay >= 4 else 1)); ix = index()
             for t in [o for o in list(O) if o['kind'] == 'asset' and L['target'] in o['name']]:
-                tw, th, td = dz.size(t['file'], t.get('height')); lv = ix[t['file']].get('surfaces', [1.0]); lv = [v for v in lv if not (L.get('skip_top') and v > .95)]
+                tw, th, td = dz.size(t['file'], t.get('height')); lv = ix[t['file']].get('surfaces', [1.0]); lv = [v for v in lv if not (L.get('skip_top') and v > .95) and v >= L.get('min_level', 0)]   # min_level .9 = only on the top (stacking)
                 a_ = math.radians(t['rot'][1]); cs, sn = math.cos(a_), math.sin(a_)
                 for v in lv:
                     x = -tw / 2 + .06

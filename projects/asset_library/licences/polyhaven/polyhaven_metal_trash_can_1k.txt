@@ -1,0 +1,8 @@
+polyhaven:metal_trash_can:1k
+source: polyhaven
+url: https://polyhaven.com/a/metal_trash_can
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: e8994a2a7ae9e9aa0b9d7ee594e13de7652d394d4aae272e54218205f0b5937f

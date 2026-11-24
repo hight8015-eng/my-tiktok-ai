@@ -1,0 +1,8 @@
+polyhaven:standing_chalkboard_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/standing_chalkboard_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: f418e05c8e197a68f1232b2f31680b0f4dd829802b17580c73d0c0c0f10de2d8

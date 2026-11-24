@@ -1,0 +1,8 @@
+polyhaven:desk_lamp_arm_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/desk_lamp_arm_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 5ef9d0266f992006c3dc322705fb470f490c80611ad000b6f17df1af488ac5de

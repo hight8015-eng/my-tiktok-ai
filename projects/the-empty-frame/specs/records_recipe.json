@@ -1,0 +1,722 @@
+{
+ "name": "ef_records",
+ "objects": [
+  {
+   "kind": "box",
+   "name": "floor",
+   "size": [
+    8,
+    0.1,
+    7
+   ],
+   "pos": [
+    0,
+    -0.05,
+    0.0
+   ],
+   "color": "#3a3d46",
+   "res": 2048,
+   "tex": {
+    "pbr": "WoodFloor064",
+    "tile": 2.5,
+    "tint": "#b89a7e",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "ceiling",
+   "size": [
+    8,
+    0.2,
+    7
+   ],
+   "pos": [
+    0,
+    3.7,
+    0.0
+   ],
+   "color": "#23262e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#b89a7e",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_back",
+   "size": [
+    8,
+    3.6,
+    0.3
+   ],
+   "pos": [
+    0,
+    1.8,
+    -3.65
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#b89a7e",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_front",
+   "size": [
+    8,
+    3.6,
+    0.3
+   ],
+   "pos": [
+    0,
+    1.8,
+    3.65
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#b89a7e",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_l",
+   "size": [
+    0.3,
+    3.6,
+    7
+   ],
+   "pos": [
+    -4.15,
+    1.8,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#b89a7e",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_r",
+   "size": [
+    0.3,
+    3.6,
+    7
+   ],
+   "pos": [
+    4.15,
+    1.8,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#b89a7e",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "win_emit",
+   "size": [
+    1.6,
+    1.8,
+    0.06
+   ],
+   "pos": [
+    2.4,
+    1.9,
+    -3.45
+   ],
+   "color": "#1d2a55",
+   "emit": 0.6,
+   "albedo": "#0a0f20"
+  },
+  {
+   "kind": "asset",
+   "name": "drawer_cabinet_1",
+   "file": "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf",
+   "pos": [
+    -3.716507177033493,
+    0,
+    -1.9333333333333333
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.8,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "asset",
+   "name": "drawer_cabinet_2",
+   "file": "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf",
+   "pos": [
+    -3.716507177033493,
+    0,
+    1.9333333333333331
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.8,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "box",
+   "name": "desk",
+   "size": [
+    2.2,
+    0.8,
+    1.0
+   ],
+   "pos": [
+    0,
+    0.4,
+    -2.3
+   ],
+   "color": "#4a2c1c"
+  },
+  {
+   "kind": "box",
+   "name": "rug",
+   "size": [
+    3.2,
+    0.015,
+    2.4
+   ],
+   "pos": [
+    0,
+    0.008,
+    -1.2
+   ],
+   "color": "#6a2a2a",
+   "tag": "d2",
+   "rough": 0.95
+  },
+  {
+   "kind": "box",
+   "name": "rug_b",
+   "size": [
+    3.35,
+    0.012,
+    2.55
+   ],
+   "pos": [
+    0,
+    0.004,
+    -1.2
+   ],
+   "color": "#c8a050",
+   "tag": "d2"
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_3",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0,
+    -1.45
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_4",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0,
+    1.4499999999999997
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_02_5",
+   "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
+   "pos": [
+    -1.6,
+    1.7,
+    -3.45
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.9,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_02_6",
+   "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
+   "pos": [
+    3.9,
+    1.7,
+    0.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 0.9,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_02_7",
+   "file": "models/polyhaven/painted_wooden_chair_02/1k/painted_wooden_chair_02_1k.gltf",
+   "pos": [
+    0,
+    0,
+    -1.45
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_01_8",
+   "file": "models/polyhaven/potted_plant_01/1k/potted_plant_01_1k.gltf",
+   "pos": [
+    3.5,
+    0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.2,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "office_notepads_9",
+   "file": "models/polyhaven/office_notepads/1k/office_notepads_1k.gltf",
+   "pos": [
+    -0.2,
+    0.8,
+    -2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "ArmChair_01_10",
+   "file": "models/polyhaven/ArmChair_01/1k/ArmChair_01_1k.gltf",
+   "pos": [
+    2.5,
+    0,
+    1.6
+   ],
+   "rot": [
+    0,
+    -120,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "lantern_chandelier_01_11",
+   "file": "models/polyhaven/lantern_chandelier_01/1k/lantern_chandelier_01_1k.gltf",
+   "pos": [
+    0,
+    2.8,
+    -0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.8,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "side_table_01_12",
+   "file": "models/polyhaven/side_table_01/1k/side_table_01_1k.gltf",
+   "pos": [
+    3.3,
+    0,
+    0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.6,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "desk_lamp_arm_01_13",
+   "file": "models/polyhaven/desk_lamp_arm_01/1k/desk_lamp_arm_01_1k.gltf",
+   "pos": [
+    0.8,
+    0.8,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.5,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "clipboard_14",
+   "file": "models/polyhaven/clipboard/1k/clipboard_1k.gltf",
+   "pos": [
+    0.3,
+    0.8,
+    -2.0
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_15",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.9,
+    -1.5467263063940278
+   ],
+   "rot": [
+    0,
+    -87.92187647653117,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_16",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    1.72,
+    -1.5467263063940278
+   ],
+   "rot": [
+    0,
+    -86.90498427934017,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_17",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.14,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -96.98936127906428,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_18",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.36,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -88.54464890451108,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_19",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    1.18,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -93.54939360537783,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_20",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    2.0,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -88.9897238294735,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "binder_notebook_21",
+   "file": "models/polyhaven/binder_notebook/1k/binder_notebook_1k.gltf",
+   "pos": [
+    -0.6,
+    0.8,
+    -2.0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "height": 0.07,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "mantel_clock_01_22",
+   "file": "models/polyhaven/mantel_clock_01/1k/mantel_clock_01_1k.gltf",
+   "pos": [
+    -0.8,
+    0.8,
+    -2.65
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.3,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_oil_lamp_23",
+   "file": "models/polyhaven/vintage_oil_lamp/1k/vintage_oil_lamp_1k.gltf",
+   "pos": [
+    3.3,
+    0.6,
+    0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.35,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "box",
+   "name": "stamp_pad",
+   "size": [
+    0.18,
+    0.03,
+    0.12
+   ],
+   "pos": [
+    0.55,
+    0.815,
+    -2.45
+   ],
+   "color": "#8a1424",
+   "tag": "d2"
+  }
+ ],
+ "style": {
+  "bevel": 0.02
+ },
+ "lowres": [
+  "screens_emit",
+  "bezels"
+ ],
+ "_spec": {
+  "brief": "the gallery office / records room: a heavy wooden desk with transfer documents, drawer cabinets of files, a lamp, paintings on the wall, a night window",
+  "genre": "detective mystery",
+  "style": "toon_ink storybook",
+  "era": "classic",
+  "time": "night",
+  "mood": "warm lamp, paperwork, suspicion",
+  "density": "high"
+ },
+ "world": {
+  "color": "#120e0c",
+  "strength": 0.15
+ },
+ "_room": [
+  -4.0,
+  -3.5,
+  4.0,
+  3.5,
+  3.6
+ ],
+ "_lanes": [
+  [
+   -0.9,
+   -1.0,
+   0.9,
+   3.2
+  ]
+ ],
+ "lights": [
+  {
+   "name": "light_p0",
+   "type": "point",
+   "pos": [
+    0.8,
+    1.4,
+    -2.4
+   ],
+   "color": "#ffcf90",
+   "power": 70,
+   "engine_power": 1.4
+  },
+  {
+   "name": "light_p1",
+   "type": "point",
+   "pos": [
+    0,
+    3.2,
+    0
+   ],
+   "color": "#ffe0b0",
+   "power": 70,
+   "engine_power": 1.2
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.5,
+    3.2
+   ],
+   "look": [
+    0,
+    1.2,
+    -3
+   ]
+  }
+ ]
+}

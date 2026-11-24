@@ -1,0 +1,8 @@
+polyhaven:lantern_chandelier_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/lantern_chandelier_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: f9b056d4c7a12b71d74ee451a79e870b285be3da756b7fc6f4e8891bef793e35

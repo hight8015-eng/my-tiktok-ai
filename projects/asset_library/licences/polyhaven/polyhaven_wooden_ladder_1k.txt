@@ -1,0 +1,8 @@
+polyhaven:wooden_ladder:1k
+source: polyhaven
+url: https://polyhaven.com/a/wooden_ladder
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 379f9bbdf78ff92d67a0a5e3207671447f7e845ef59bf2a099fd156a122aa0b0

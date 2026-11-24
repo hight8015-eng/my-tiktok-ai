@@ -1,0 +1,8 @@
+polyhaven:wooden_crate_02:1k
+source: polyhaven
+url: https://polyhaven.com/a/wooden_crate_02
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 67c22cab1d447b07d8f4a3a3208de020b3bb91f89e1ddf7de4ff46a4303bfe64
