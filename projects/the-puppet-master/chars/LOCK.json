@@ -99,14 +99,14 @@
   }
  },
  "C12": {
-  "version": 1,
-  "approved": "2026-11-24 10:44",
-  "note": "user OK 2026-11-24: Zero (EP6 swordsman), hand-drawn views",
+  "version": 2,
+  "approved": "2026-11-24 12:37",
+  "note": "user OK 2026-11-24 (ล็อคได้เลย): Zero, hair ends shortened 20px so sprites generate",
   "files": {
-   "C12-B.png": "cfa1e47a73c61f8e30a3c94401191fde6ce4a960be22eeb31cf6ad4329fd9a40",
-   "C12-F.png": "b6435f1365953511f954c6e3e4f10fd3aab356bd897c7456be6ba69a8f61cc15",
-   "C12-Q.png": "2f3434117ee62800991a2e41480d12aee02ff127245f758d1aec68c6c316375a",
-   "C12-S.png": "0b59d6b8c631b755987e7c8956f225f9709de1fb945feaec082eb3d50c44fdb8"
+   "C12-B.png": "f271eefcaae71e626e63563269bc6163b94e44782dc43bc790ee8b3cbc15cd09",
+   "C12-F.png": "12e30efdf489a68c5a8f017f2f1f224f91a3386fdc21c70b1a2d4c9d2cec3bd8",
+   "C12-Q.png": "f0a01271268ccbaf68dd0ab78b4963026cf4be3e0ad33fdff13649603b476eff",
+   "C12-S.png": "25451e092226c3cc0cd4d83afa497ad6f10c3d302cad96cf9333f91bba1890a7"
   }
  }
 }
