@@ -44,4 +44,10 @@ def zero():                                        # C12: cap + bangs + long fal
     st = Hair(hexc('#d9dde8'), t=24, hl=(-9999, -9999, -9999))      # the streak: same lock as the front drawing (left of the parting)
     st.strand([sph(-30, 62, 262), sph(-32, 40, 266), sph(-33, 20, 262)], [16, 14, 5], False)
     return [h, st]
-STYLES = {'C01': aren, 'C04': buzz, 'C05': mohawk, 'C10': curly, 'C11': topknot}   # C12 Zero: all four views hand-drawn in hair_library.hair_zero (same line style as the front; user 2026-11-24)
+def _clean(fn):                                    # the small improvement: no dense strand-hatching lines in the turned views (outline only, like the front)
+    def g():
+        out = fn()
+        for h in out: h.parts = [(pt[0], pt[1], pt[2], False) + tuple(pt[4:]) if pt[0] == 'tube' else pt for pt in h.parts]
+        return out
+    return g
+STYLES = {'C04': buzz, 'C10': curly}   # C01 Aren, C05 mohawk, C09 Noah, C11 top-knot, C12 Zero: hand-drawn turned views in hair_library, same line style as the front (user 2026-11-24)

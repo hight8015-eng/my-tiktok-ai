@@ -36,11 +36,32 @@ KAEL=[(CX-236,610),(CX-246,500),(CX-300,430),(CX-210,410),(CX-250,330),(CX-150,3
 # ---- Aren (C01): black messy hair, long layered bangs falling over the right eye (his "hidden" look) ----
 AREN=[(CX-238,620),(CX-252,500),(CX-310,440),(CX-222,415),(CX-262,330),(CX-160,350),(CX-170,245),(CX-60,318),(CX-10,205),(CX+60,300),(CX+175,240),(CX+168,335),(CX+285,320),(CX+222,405),(CX+272,470),(CX+240,530),
       (CX+246,640),(CX+196,560),(CX+170,620),(CX+120,500),(CX+70,600),(CX+30,480),(CX-40,560),(CX-80,470),(CX-150,580),(CX-175,500),(CX-200,600)]
+def turned_outline(F, nface, sx, dx, nape):
+    """turned view of a front hair outline: the OUTER outline (first nface points) stays on the skull (a head is as wide from every angle) and only
+    slides by dx; the hairline/bang edge (the rest) is squeezed toward the face side; the hair runs down over the back of the skull to the nape."""
+    out = list(F[:nface]) + list(nape)
+    fr = F[nface:]; x0 = min(x for x, _ in fr); x1 = max(x for x, _ in fr)
+    out += [(CX + dx[0] + (x - x0) / (x1 - x0) * (dx[1] - dx[0]), y) for x, y in fr]
+    return out
 def hair_aren(d,view='F'):
-    c=hexc('#16131d')
-    if view=='B': back_cap(d,c,720); poly(d,cr([(CX-170,350),(CX-170,245),(CX-60,318),(CX-10,205),(CX+60,300),(CX+175,240),(CX+168,335)]),c); return
-    poly(d,cr(AREN,6),c); hl(d,[(CX-150,365),(CX-40,330),(CX+70,342),(CX-20,370)],hexc('#3b4a78'))   # cold blue sheen (the ep1-3 look, restored 2026-11-24)
-    strands(d,[[(CX-120,330),(CX-80,430),(CX-90,540)],[(CX+20,250),(CX+40,380),(CX+60,560)],[(CX+150,300),(CX+170,420),(CX+170,560)],[(CX-210,420),(CX-205,520),(CX-205,590)]],hexc('#2a2a3c'),4)
+    c=hexc('#16131d'); sh=hexc('#3b4a78'); dk=hexc('#2a2a3c')
+    if view=='B':
+        poly(d,cr([(2*CX-x,y) for x,y in AREN[:17]]+[(CX-214,690),(CX-120,712),(CX,720),(CX+120,712),(CX+214,690)],6),c)
+        strands(d,[[(CX-120,330),(CX-90,520),(CX-100,680)],[(CX+20,260),(CX+30,500),(CX+40,690)]],dk,4); return
+    if view in 'QS':      # as in the sheet the user chose: the outline squeezed about the head axis, the back-right growing down to the nape; blue sheen on the 3/4
+        sx,dx=(.96,12) if view=='Q' else (.9,34)
+        pts=[]
+        for i,(x,y) in enumerate(AREN):
+            X=CX+(x-CX)*sx+dx
+            if i<17 and x>CX+150 and y>520:                      # back-right: a smooth rounded end at the ear/nape, no hanging strip
+                if view=='S': X=CX+(x-CX)*sx*1.1+dx; y=max(y,640) if y>600 else y+30
+                else: X=CX+(x-CX)*sx*.97+dx; y=min(y,600)
+            pts.append((X,y))
+        poly(d,cr(pts,6),c)
+        if view=='Q': hl(d,[(CX-130,365),(CX-30,332),(CX+60,344),(CX-10,372)],sh)
+        return
+    poly(d,cr(AREN,6),c); hl(d,[(CX-150,365),(CX-40,330),(CX+70,342),(CX-20,370)],sh)   # cold blue sheen (the ep1-3 look, restored 2026-11-24)
+    strands(d,[[(CX-120,330),(CX-80,430),(CX-90,540)],[(CX+20,250),(CX+40,380),(CX+60,560)],[(CX+150,300),(CX+170,420),(CX+170,560)],[(CX-210,420),(CX-205,520),(CX-205,590)]],dk,4)
 # ---- Guard (C02): navy peaked cap, black visor, gold badge ----
 def cap_guard(d,view='F'):
     navy=hexc('#1f2c4a'); gold=hexc('#e2b23c'); blk=hexc('#121018'); band=hexc('#111827')
@@ -72,12 +93,19 @@ def hair_buzz(d,view='F'):
         if (x-CX)**2/225**2+(y-600)**2/200**2<1 and y<530-abs(x-CX)*.12: ell(d,x,y,4,4,shade(c,1.5),lw=0)
 # ---- Thug leader (C05): magenta mohawk fin, shaved sides ----
 def hair_mohawk(d,view='F'):
+    import math
     c=hexc('#c2348a'); g=hexc('#4a3a40')
-    if view=='B': back_cap(d,g,700)
-    skull_cap(d,g,476)
     fin=[(CX-66,520),(CX-84,380),(CX-124,258),(CX-44,282),(CX-32,168),(CX+20,262),(CX+62,156),(CX+72,268),(CX+142,236),(CX+86,370),(CX+68,520),(CX+10,500),(CX-30,510)]
-    if view=='S': fin=[(x-40,y) for x,y in fin]
-    poly(d,cr(fin,5),c); hl(d,[(CX-30,300),(CX+10,262),(CX+20,282),(CX-20,322)],c)
+    if view=='F': skull_cap(d,g,476); poly(d,cr(fin,5),c); hl(d,[(CX-30,300),(CX+10,262),(CX+20,282),(CX-20,322)],c); return
+    if view=='B':
+        back_cap(d,g,560); poly(d,cr([(CX+(x-CX)*.62,y) for x,y in fin],5),c); return
+    A=lambda r,t:(CX+r*math.sin(math.radians(t)),600-r*math.cos(math.radians(t)))
+    span,sh0=((50,12) if view=='Q' else (72,0))                # the crest is a row of peaks along the skull arc; on the 3/4 view it shifts toward the face side
+    th=[(-span+sh0)+(2*span)*k/10 for k in range(11)]
+    pk=[A(246 if k in (0,10) else (236+(96 if k%2 else 34)),t) for k,t in enumerate(th)]; inner=[A(232,t) for t in reversed(th)]
+    scalp=[A(242,t) for t in range(-72,151,12)]+[(CX+170,690),(CX+160,620),(CX+104,540),(CX,492),(CX-116,524),(CX-204,572)]   # shaved grey scalp under the crest, with a hairline like the front's
+    poly(d,cr(scalp,3),g); poly(d,cr(pk+inner,3),c)
+
 # ---- Thug 2 (C06): knit beanie with a folded band ----
 def hat_beanie(d,view='F'):
     c=hexc('#5c6b4e')
@@ -147,15 +175,24 @@ def hair_curly(d, view='F'):
 # ---- Tall man (C11, ep5 the one Aren's power cannot touch): burgundy-black undercut, the top slicked straight back into a TOP-KNOT bun
 #      (silhouette 'topknot' - no one else in the cast has a bump on the crown); the cap hugs the skull and runs down into sideburns ----
 def hair_topknot(d, view='F'):
-    c = hexc('#3a1f28'); dk = shade(c, .7)
-    bun = [(CX - 70, 400), (CX - 86, 340), (CX - 54, 292), (CX, 278), (CX + 54, 292), (CX + 86, 340), (CX + 70, 400)]
-    if view == 'B':
-        back_cap(d, c, 690); poly(d, cr(bun, 5), c); line(d, [(CX - 66, 384), (CX + 66, 384)], lw=10 * K, col=hexc('#b89a5a')); return
-    poly(d, cr(bun, 5), c)                                            # the bun first, its base hides under the slicked top
-    skull_cap(d, c, 468)
-    poly(d, cr([(CX - 236, 600), (CX - 214, 540), (CX - 200, 640), (CX - 226, 660)], 3), c)   # sideburns join the cap to the jaw line
+    import math
+    c = hexc('#3a1f28'); dk = shade(c, .7); gold = hexc('#b89a5a')
+    A = lambda r, t: (CX + r * math.sin(math.radians(t)), 600 - r * math.cos(math.radians(t)))
+    def bun(dx, sx=1.0):
+        poly(d, cr([(CX + dx + (x - CX) * sx, y) for x, y in [(CX - 70, 400), (CX - 86, 340), (CX - 54, 292), (CX, 278), (CX + 54, 292), (CX + 86, 340), (CX + 70, 400)]], 5), c)
+    if view == 'B':    # close-cropped undercut: a cap hugging the skull to a rounded lower edge at the nape, the bun on top
+        bun(0); poly(d, cr([A(238, t) for t in range(-96, 97, 24)] + [(CX + 196, 556), (CX + 100, 590), (CX, 598), (CX - 100, 590), (CX - 196, 556)], 4), c)
+        line(d, [(CX - 66, 384), (CX + 66, 384)], lw=10 * K, col=gold); return
+    if view in 'QS':
+        dx, sx = (24, .92) if view == 'Q' else (50, .8)
+        bun(dx, sx); skull_cap(d, c, 468)
+        poly(d, cr([(CX + 236, 600), (CX + 214, 540), (CX + 200, 640), (CX + 226, 660)], 3), c)
+        line(d, [(CX + dx - 66 * sx, 378), (CX + dx + 66 * sx, 378)], lw=10 * K, col=gold)
+        strands(d, [[(CX - 120 + dx, 466), (CX - 70 + dx, 420), (CX - 20 + dx, 392)], [(CX + 40 + dx, 460), (CX + 40 + dx, 420), (CX + 40 + dx, 392)]], dk, 4); return
+    bun(0); skull_cap(d, c, 468)
+    poly(d, cr([(CX - 236, 600), (CX - 214, 540), (CX - 200, 640), (CX - 226, 660)], 3), c)
     poly(d, cr([(CX + 236, 600), (CX + 214, 540), (CX + 200, 640), (CX + 226, 660)], 3), c)
-    line(d, [(CX - 70, 378), (CX + 70, 378)], lw=10 * K, col=hexc('#b89a5a'))                  # gold hair tie where the bun meets the slicked top
+    line(d, [(CX - 70, 378), (CX + 70, 378)], lw=10 * K, col=gold)
     strands(d, [[(CX - 160, 466), (CX - 120, 420), (CX - 60, 392)], [(CX, 460), (CX, 420), (CX, 392)], [(CX + 160, 466), (CX + 120, 420), (CX + 60, 392)]], dk, 4)
     hl(d, [(CX - 40, 300), (CX + 10, 290), (CX + 30, 310), (CX - 20, 320)], hexc('#5e3040'))
 

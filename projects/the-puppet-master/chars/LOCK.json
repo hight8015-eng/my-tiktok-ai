@@ -1,13 +1,13 @@
 {
  "C01": {
-  "version": 2,
-  "approved": "2026-11-24 00:31",
-  "note": "user chose the right side (3D turned views, original front) 2026-11-24",
+  "version": 3,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: turned views hand-drawn from the front outline, same line style at every angle",
   "files": {
-   "C01-B.png": "0b16c415bb58b4cd2f08fb472a9de0bb4ae2db3f5b1bd6024bf074eab41f10ed",
+   "C01-B.png": "a90872f614313683b06b8b4216b71b48f24039caecd95d42e77a7e624027d542",
    "C01-F.png": "064b1ecd1ba590c3c6380c392727df7764b731cdec282736a094c9172b3d4724",
-   "C01-Q.png": "7d0f50f19fc07c6c291d0543f230f4b732614a5d8fa6d9eb7e4a9532e3847fc9",
-   "C01-S.png": "6959e154af7f6d6ad02eba8c4c22720ea0773b7b22bab99263f37412d66a6f8e"
+   "C01-Q.png": "989208ed127ca740f6a14e3eda8e622d95b492f460c927d383cc5c361fd0baf3",
+   "C01-S.png": "a0ac73515f8ef6a1cb955fc6b7090207691a88a50c6bf16a8a85cb677b86ccf4"
   }
  },
  "C04": {
@@ -22,14 +22,14 @@
   }
  },
  "C05": {
-  "version": 2,
-  "approved": "2026-11-24 00:31",
-  "note": "user chose the right side (3D turned views, original front) 2026-11-24",
+  "version": 3,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: turned views hand-drawn from the front outline, same line style at every angle",
   "files": {
-   "C05-B.png": "f626c4e91714735f7fd588ff09f249522f2b3f268835cdeb5cf21a48059f1ea5",
+   "C05-B.png": "27faf94829ddc8e9f1f767888492e8a18de9830761d4b59bb460b5ec6eb8fc48",
    "C05-F.png": "8915228dfa8349e3297283d9e034628a041632a7fb31f079f737255d0ec6e757",
-   "C05-Q.png": "7caf38faab1f264854f02d6e1f95a4ae90286eb01beb6913166dc857c1f27ed0",
-   "C05-S.png": "7bb01bea8ff32ab76b4918d477111cbeec483acc48cd680453176a5ae77407cb"
+   "C05-Q.png": "5a0b421737d118ab30cce5532316c0126216866d0c16c6898976001ef3c7fdff",
+   "C05-S.png": "efcfec18307bd6b8a359fdaaf0787fc57439ce3ee5069735da260a99243e57a6"
   }
  },
  "C06": {
@@ -77,14 +77,14 @@
   }
  },
  "C11": {
-  "version": 1,
-  "approved": "2026-11-24 08:49",
-  "note": "user OK in chat 2026-11-24 (ได้): EP5 tall man, top-knot",
+  "version": 2,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: turned views hand-drawn from the front outline, same line style at every angle",
   "files": {
-   "C11-B.png": "5ac7e53e1657650815bea8dcd15e2e96542893927c695dec27b3d91cf796b0c9",
+   "C11-B.png": "83c72b8a2f628f8a0be3c8a211bea7b1dc2b74f4f1a06d4261294d7afb822ca2",
    "C11-F.png": "01b0a8a64fc71159caea5acacf126aea806bf1732258528490c6c2fe87efe6eb",
-   "C11-Q.png": "9178efe925ea3799982d51c31b519304a807e40beea289152285e761209f5b44",
-   "C11-S.png": "781a96d81329a5ceefd7f55063a4176f39277c5a2d3c930a74ce0a154a357217"
+   "C11-Q.png": "95cd9d9fb777911a7db2c142baae44ed6d7b36ec194bcfe6be0af28f68b62af0",
+   "C11-S.png": "4e4c3e57bf5127f0f812e9b899dbf433778107827e9a8ebe17030f9d950f5d2a"
   }
  },
  "C03": {
@@ -96,6 +96,17 @@
    "C03-F.png": "1c53a31277c0eedcffa7aa97b8fbdf9f3cd2554f11db3b363a9beb28a7351c95",
    "C03-Q.png": "1d7d76e17a19ca0d514e333780bcb6bdc656430516bd6e990c70131f0500bb62",
    "C03-S.png": "0bb79615b216c8db92565559bc7605894e035c333081497eb08e7c52ef89697f"
+  }
+ },
+ "C12": {
+  "version": 1,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: Zero (EP6 swordsman), hand-drawn views",
+  "files": {
+   "C12-B.png": "cfa1e47a73c61f8e30a3c94401191fde6ce4a960be22eeb31cf6ad4329fd9a40",
+   "C12-F.png": "b6435f1365953511f954c6e3e4f10fd3aab356bd897c7456be6ba69a8f61cc15",
+   "C12-Q.png": "2f3434117ee62800991a2e41480d12aee02ff127245f758d1aec68c6c316375a",
+   "C12-S.png": "0b59d6b8c631b755987e7c8956f225f9709de1fb945feaec082eb3d50c44fdb8"
   }
  }
 }
