@@ -516,10 +516,22 @@ HS('E31', 83.44, 'cut', (lt, t) => { MIND = 1.7; SKYL.material.opacity = 1; put(
 export function initShots(timing) { TM.env = timing.env; TM.vis = timing.vis; TM.caps = timing.caps; for (let i = 0; i < SHOTS.length; i++) SHOTS[i].t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : timing.end; }
 export function runShot(sh, t) { reset(t); sh.fn(t - sh.t0, t); }
 export const WHITEK = { k: 0 };
-export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(55); p5reset(); HIDE.visible = true; NOW = 55; hideLight({ door: 6 }); MIND = 0; mono(o.mono ?? .45);
+export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(55); p5reset(); HIDE.visible = true; NOW = 55; hideLight({ door: 6 }); MIND = 0;
+  const m = o.mode || 'clash', at = (c, g, f) => look(V(...(o.cam || c)).add(HIDE.position), V(...(o.tgt || g)).add(HIDE.position), o.fov || f);
+  if (m === 'grin') {            // A EMOTIONAL: the tall man's grin fills the frame from below; Aren's spiky head small in the corner; red power rim
+    mono(.35); setRig({ ...RIG5.hide, rim: ['#ff2a3a', .9], rim2: ['#ff2a3a', .5], key: ['#ffc070', .5] });
+    put(AR(), HIDE, { p: [P5.aren[0], FL, P5.aren[1]], ry: 70, ex: 'calm' }); put(TL(), HIDE, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -110, ex: 'grinTeeth', head: [8, 0, 0] });
+    at([-.7, 1.35, -2.95], [.95, 2.12, -4.75], 40); return; }
+  if (m === 'map') {             // B MYSTERY: the map of red dots in the foreground, Aren's sly face above it in the lamp light, one red light outside
+    MAP.visible = true; DOTS.forEach((d, i) => { d.visible = true; d.scale.setScalar(i === 7 ? 1.8 : 1.2); d.userData.ring.material.opacity = .6; d.userData.ring.scale.setScalar(1.8); });
+    SKYL.material.opacity = 1; FLARES.forEach(f => { f.material.opacity = .85; f.scale.setScalar(2.2); });
+    put(AR(), HIDE, { p: [P5.aren[0], FL, P5.aren[1]], ry: 0, ex: 'sly', lean: 10, head: [8, 0, 0], hR: [.25, .3, .45], hL: [-.25, .3, .45] });
+    at([.1, 1.3, -2.75], [-.2, 1.62, -4.85], 50); return; }
+  // C SCALE + CLASH (default): the big man grins over Aren, the red thread meets the blue shield between them
+  mono(o.mono ?? .45);
   put(AR(), HIDE, { p: [P5.aren[0], FL, P5.aren[1]], ry: 70, ex: o.aex || 'calm' }); put(TL(), HIDE, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: o.tex || 'grinTeeth', lean: 14, head: [12, 0, 0] });
   scene.updateMatrixWorld(true); clash(o.lt ?? .85, -.5, .6, 1.0, headW(AR(), .15), headW(TL(), .1));
-  const cm = o.cam || [-1.5, 1.35, -2.4], g = o.tgt || [.3, 2.25, -4.8]; look(V(...cm).add(HIDE.position), V(...g).add(HIDE.position), o.fov || 46); } };
+  at([-1.5, 1.35, -2.4], [.3, 2.25, -4.8], 46); } };
 export const BENCH = { id: 'BENCH', t0: 0, fn: (lt, t, o = {}) => { reset(0); if (o.roof) { ZC.ROOF.visible = true; ZC.roofAt(3); alleyLight(); setRig(RIGS.alley); put(GM(), ZC.ROOF, { p: [0, 0, -6.2], ry: 180, ex: 'evil' }); const c = o.cam, g = o.tgt; look(V(...c).add(ZC.ROOF.position), V(...g).add(ZC.ROOF.position), o.fov || 50); ZC.zcLate(3, camera); return; } STREET.visible = true; streetLight(0); if (o.rig) setRig({ ...RIGS.street, ...o.rig }); const ids = ['aren', 'guard', 'fire', 'strong', 'thug1', 'thug2', 'thug3', 'gunman'];
   if (o.act) { const L = o.act, n = L.length, sp = o.sp ?? .85; ids.forEach((id) => put(CHARS[id], STREET, { p: [0, -50, -30], visible: false }));
     L.forEach((a, i) => { const id = o.who ? o.who[i % o.who.length] : ids[i % ids.length]; const pz = o.beats ? perform(o.lt, o.beats, { seed: i }) : typeof a === 'string' && POSES[a] && !o.faceOnly ? perform(5, [[0, a]], { seed: i, still: true }) : a.includes('|') ? { ex: a.split('|')[0], talk: a.split('|')[1] } : { ex: a };

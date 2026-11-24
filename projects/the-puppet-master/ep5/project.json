@@ -165,8 +165,12 @@
  ],
  "cover": {
   "sub": "THE PUPPET MASTER",
-  "l1": "หุ่นเชิดตัวแรก",
-  "l2": "ตอน 5"
+  "l1": "พลังใช้ไม่ได้?!",
+  "l2": "ตอน 5",
+  "alt": {
+   "B_map": "มันเริ่มแล้ว",
+   "note": "A/B test: B = map of red dots + sly Aren ({\"mode\":\"map\"})"
+  }
  },
  "post": {
   "title": "THE PUPPET MASTER ตอน 5",
