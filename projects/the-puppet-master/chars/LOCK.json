@@ -108,5 +108,16 @@
    "C12-Q.png": "f0a01271268ccbaf68dd0ab78b4963026cf4be3e0ad33fdff13649603b476eff",
    "C12-S.png": "25451e092226c3cc0cd4d83afa497ad6f10c3d302cad96cf9333f91bba1890a7"
   }
+ },
+ "C13": {
+  "version": 1,
+  "approved": "2026-11-24 18:51",
+  "note": "user OK in chat 2026-11-24 (EP7 Director)",
+  "files": {
+   "C13-B.png": "f627e80fbeaf1f14fb44501df0d39d68a1870b9ddcfeb51ed0113fa60af28299",
+   "C13-F.png": "d9aa60218f97603990b30a024b70f2bd8a0d3c0cbc93d5a50cee2b0fe201746c",
+   "C13-Q.png": "eba023e0eb993e0a7d49174465df9b11582eed559ac28779b5254fccf12aa833",
+   "C13-S.png": "45b5e71a24ddf5e6b512ce3d565d817a11dfb2859254479703f65188f03f69d0"
+  }
  }
 }
