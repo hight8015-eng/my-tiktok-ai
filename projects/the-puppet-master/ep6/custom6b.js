@@ -33,3 +33,4 @@ PS('X31', 85.9, 'cut', 'sky', (lt, t) => { MIND = 0;
   MICE.forEach((m, i) => { const ph = i * 1.7, x = Math.sin(t * .35 + ph) * 18 + Math.sin(t * .8 + ph * 2) * 3, z = Math.cos(t * .27 + ph * .8) * 18; m.position.copy(SKY.localToWorld(V(x, .9, z))); m.material.opacity = .9 * clamp(lt / .6); });
   camK(SKY, [{ at: 0, pos: [0, 30, 34], look: [0, 0, -2], fov: 50 }, { at: .1, glide: 150, pos: [-6, 17, 24], look: [0, 3, -4], fov: 52 }], lt, t); });
 SHOTS.sort((a, b) => a.t0 - b.t0);   // the shots were written place by place: keep them in time order
+

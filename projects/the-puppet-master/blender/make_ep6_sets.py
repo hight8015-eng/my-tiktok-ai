@@ -65,10 +65,16 @@ def shrine():
         x = -10.6 + s.R.random() * 1.2; z = -14 + i * 1.5 + s.R.random(); h = 5 + s.R.random() * 3; s.cyl(.07, h, [x, h / 2, z], '#2f8a74', group='bamboo', seg=6)
     # a sword stand next to the path (Zero's place) + a lone stone
     g([.5, 1.4, .5], [-2.2, .7, 3], '#2a2030', 'stand'); g([.1, 1.3, .1], [-2.1, 1.5, 3], '#cfd8ee', 'stand')
+    for i, x in enumerate((-5, -2.5, 0, 2.5, 5)):                                               # paper lanterns on a rope in front of the hall
+        g([.34, .5, .34], [x, 3.9 - .1 * (i % 2), -15.5], '#ffb860', 'lantpaper', emit=8)
+    g([12, .05, .05], [0, 4.2, -15.5], '#3a2a2a', 'plant')
+    for x in (-6, 6): s.cyl(.1, 4.3, [x, 2.15, -15.5], '#5a3a2a', group='plant')
+    g([1.6, .9, .8], [3.8, .45, -9.5], '#5a3a2a', 'plant'); g([1.8, .12, .9], [3.8, .96, -9.5], '#3a2a24', 'plant')      # offering box
+    s.cyl(.7, .5, [-4.6, .25, -9], '#6b7090', group='plant', seg=16); s.cyl(.55, .08, [-4.6, .54, -9], '#2a4a8a', group='plant', seg=16)   # water basin
     s.light('light_moon', 'sun', None, '#8fa8ff', 2.0, 0.0, rot=[48, 0, 28]); s.L[-1].pop('pos', None)
     s.cams = [{'name': 'cam_door', 'pos': [0, 1.6, 12], 'look': [0, 2.5, -14]}, {'name': 'cam_aerial', 'pos': [8, 9, 14], 'look': [0, 2, -10]}]
     s.C = [{'name': 'col_hall', 'size': [14, 5, 9], 'pos': [0, 2.5, -21]}, {'name': 'col_torii_l', 'size': [.7, 6, .7], 'pos': [-2.4, 3, -12]}, {'name': 'col_torii_r', 'size': [.7, 6, .7], 'pos': [2.4, 3, -12]}]
-    s.save({'color': '#171a36', 'strength': .5}, lowres=['lantemit', 'hallemit', 'bamboo'])
+    s.save({'color': '#171a36', 'strength': .5}, lowres=['lantemit', 'hallemit', 'bamboo', 'lantpaper'])
 
 # ------------------------------------------------------------------ SCRAPYARD: where Zero cuts steel. 26 x 30 m
 def scrapyard():
@@ -105,10 +111,14 @@ def scrapyard():
     # chain-link fence along the back (thin grid)
     for x in range(-14, 15, 2): g([.08, 3, .08], [x, 1.5, 17], '#4a5660', 'fence')
     g([30, .08, .08], [0, 3, 17], '#4a5660', 'fence'); g([30, .08, .08], [0, 1.5, 17], '#4a5660', 'fence')
+    for i in range(4): s.cyl(.42, .22, [-8.5, .11 + i * .22, 6], '#16181c', group='tires', seg=14)
+    for i in range(3): s.cyl(.42, .22, [-8.0, .11 + i * .22, 6.8], '#1c1e22', group='tires', seg=14)
+    g([2.2, .9, .8], [7.6, .45, 10.2], '#5a4a3a', 'bench'); g([.9, .22, .5], [7.2, 1.0, 10.2], '#7a828c', 'bench')
+    s.cyl(.03, 3, [-1.5, 6.5, -6], '#1a1a1a', group='lamp'); g([.5, .3, .5], [-1.5, 4.9, -6], '#ffd8a0', 'lampemit', emit=8); s.light('light_work', 'point', [-1.5, 4.6, -6], '#ffcf90', 120, .8)
     s.light('light_moon', 'sun', None, '#7fa8ff', 1.6, 0.0, rot=[52, 0, -30]); s.L[-1].pop('pos', None)
     s.cams = [{'name': 'cam_door', 'pos': [0, 1.6, 16], 'look': [0, 1.8, -6]}, {'name': 'cam_aerial', 'pos': [-12, 12, 16], 'look': [2, 1, -4]}]
     s.C = [{'name': 'col_rackL', 'size': [3.4, 1.8, 1.2], 'pos': [-4.5, .9, 4]}]
-    s.save({'color': '#101c26', 'strength': .5}, lowres=['fire', 'lamps', 'fence'])
+    s.save({'color': '#101c26', 'strength': .5}, lowres=['fire', 'lamps', 'fence', 'lampemit'])
 
 def shade_hex(h, k): h = h.lstrip('#'); v = [int(int(h[i:i + 2], 16) * k) for i in (0, 2, 4)]; return '#%02x%02x%02x' % tuple(min(255, x) for x in v)
 
@@ -139,10 +149,14 @@ def plaza():
     for x, z, c in [(-14, 4, '#d6e8ff'), (14, 4, '#d6e8ff'), (0, 12, '#ffd8a0')]:
         s.cyl(.16, 9, [x, 4.5, z], '#3a4258', group='poles'); g([1.6, .6, .3], [x, 9.2, z], c, 'lampsemit', emit=9); s.light(f'light_tower{int(x)}', 'spot', [x, 9, z], c, 1100, 1.3, rot=[62, 0, 0])
     g([.8, 30, .8], [-16, 15, -24], '#7a6a2a', 'crane'); g([26, .7, .7], [-3, 29.5, -24], '#7a6a2a', 'crane'); g([3, 1.2, 1.2], [8, 28.6, -24], '#5a5a62', 'crane')
+    for k in range(12): g([.18, .18, .18], [-9 + k * 1.6, 4.0 + .15 * math.sin(k), 8.5], '#ffd8a0' if k % 2 else '#ffb060', 'strlights', emit=7)
+    g([22, .05, .05], [0, 4.1, 8.5], '#2a2a30', 'strlights')
+    for k in range(5): g([2.2, .08, .35], [-7.2 + k * .9, .08 + .08 * k, 8 - k * .2], '#7a5a3a', 'planks')
+    for x in (-6, -3, 3, 6): s.cyl(.04, 1.0, [x, .5, 10.5], '#e8821e', group='tape', seg=6)
     s.light('light_moon', 'sun', None, '#8aa8ff', 1.4, 0.0, rot=[50, 0, 10]); s.L[-1].pop('pos', None)
     s.cams = [{'name': 'cam_door', 'pos': [0, 1.6, 12], 'look': [0, 5, -14]}, {'name': 'cam_aerial', 'pos': [14, 14, 14], 'look': [0, 6, -12]}]
     s.C = [{'name': 'col_truck', 'size': [2.4, 2.2, 5.4], 'pos': [11, 1.1, 6]}]
-    s.save({'color': '#141a2e', 'strength': .55}, lowres=['lampsemit', 'cones'])
+    s.save({'color': '#141a2e', 'strength': .55}, lowres=['lampsemit', 'cones', 'strlights', 'tape'])
 
 # ------------------------------------------------------------------ SKYLINE: a maze-city block seen from above (the prisoners are the mice). 56 x 56 m, streets form a maze, magenta + amber windows, red watching eyes on the towers
 def skyline():
