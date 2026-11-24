@@ -54,7 +54,7 @@ def hair_aren(d,view='F'):
         for i,(x,y) in enumerate(AREN):
             X=CX+(x-CX)*sx+dx
             if i<17 and x>CX+150 and y>520:                      # back-right: a smooth rounded end at the ear/nape, no hanging strip
-                if view=='S': X=CX+(x-CX)*sx*1.1+dx; y=max(y,640) if y>600 else y+30
+                if view=='S': X=min(CX+(x-CX)*sx+dx,CX+222); y=min(y,606)                    # the end of the back hair stays inside the skull's curve (no lock hanging outside the head)
                 else: X=CX+(x-CX)*sx*.97+dx; y=min(y,600)
             pts.append((X,y))
         poly(d,cr(pts,6),c)
@@ -199,25 +199,25 @@ def hair_topknot(d, view='F'):
 # ---- Zero (C12, ep6 the swordsman who cuts anything): long straight slate-black hair to the shoulders, sharp bangs, one silver
 #      streak on the left (silhouette 'long-straight' - nobody else in the cast has hair below the jaw). The hair flows down both sides of
 #      the face and joins the head (user rule), the face stays open between the two falls ----
-ZERO = [(CX - 252, 868), (CX - 272, 700), (CX - 266, 520), (CX - 222, 402), (CX - 142, 338), (CX - 40, 312), (CX + 60, 314), (CX + 160, 342),
-        (CX + 234, 410), (CX + 268, 530), (CX + 272, 700), (CX + 252, 868), (CX + 206, 846), (CX + 212, 650), (CX + 196, 560), (CX + 150, 520),
+ZERO = [(CX - 252, 846), (CX - 272, 700), (CX - 266, 520), (CX - 222, 402), (CX - 142, 338), (CX - 40, 312), (CX + 60, 314), (CX + 160, 342),
+        (CX + 234, 410), (CX + 268, 530), (CX + 272, 700), (CX + 252, 846), (CX + 206, 846), (CX + 212, 650), (CX + 196, 560), (CX + 150, 520),
         (CX + 116, 470), (CX + 74, 548), (CX + 32, 472), (CX - 16, 560), (CX - 60, 474), (CX - 108, 544), (CX - 146, 478), (CX - 196, 560),
         (CX - 212, 650), (CX - 206, 846)]
 def hair_zero(d, view='F'):
     c = hexc('#262b3a'); dk = shade(c, .62); sv = hexc('#d9dde8')
     if view == 'B':
-        poly(d, cr([(CX - 262, 880), (CX - 270, 540), (CX - 200, 380), (CX, 318), (CX + 200, 380), (CX + 270, 540), (CX + 262, 880), (CX, 900)], 6), c)
-        strands(d, [[(CX - 120, 420), (CX - 130, 640), (CX - 120, 860)], [(CX, 360), (CX, 620), (CX, 880)], [(CX + 120, 420), (CX + 130, 640), (CX + 120, 860)]], dk, 4); return
+        poly(d, cr([(CX - 262, 846), (CX - 270, 540), (CX - 200, 380), (CX, 318), (CX + 200, 380), (CX + 270, 540), (CX + 262, 846), (CX, 846)], 6), c)
+        strands(d, [[(CX - 120, 420), (CX - 130, 640), (CX - 120, 846)], [(CX, 360), (CX, 620), (CX, 846)], [(CX + 120, 420), (CX + 130, 640), (CX + 120, 846)]], dk, 4); return
     if view == 'Q':                                   # 3/4 (face to screen-left): the back falls cover the right, a narrow fall in front of the near ear
-        poly(d, cr([(CX - 250, 864), (CX - 266, 700), (CX - 258, 520), (CX - 210, 396), (CX - 120, 330), (CX, 308), (CX + 120, 322), (CX + 216, 376), (CX + 266, 470),
-                    (CX + 280, 640), (CX + 282, 800), (CX + 262, 888), (CX + 150, 892), (CX + 70, 870), (CX + 48, 720), (CX + 56, 600), (CX + 84, 530),
-                    (CX + 48, 472), (CX + 10, 552), (CX - 30, 470), (CX - 76, 548), (CX - 116, 474), (CX - 160, 540), (CX - 198, 560), (CX - 212, 650), (CX - 208, 848)], 5), c)
-        strands(d, [[(CX + 200, 460), (CX + 220, 660), (CX + 214, 860)], [(CX + 120, 560), (CX + 120, 720), (CX + 112, 870)], [(CX - 232, 580), (CX - 238, 840)]], dk, 4)
+        poly(d, cr([(CX - 250, 846), (CX - 266, 700), (CX - 258, 520), (CX - 210, 396), (CX - 120, 330), (CX, 308), (CX + 120, 322), (CX + 216, 376), (CX + 266, 470),
+                    (CX + 280, 640), (CX + 282, 800), (CX + 262, 846), (CX + 150, 846), (CX + 70, 846), (CX + 48, 720), (CX + 56, 600), (CX + 84, 530),
+                    (CX + 48, 472), (CX + 10, 552), (CX - 30, 470), (CX - 76, 548), (CX - 116, 474), (CX - 160, 540), (CX - 198, 560), (CX - 212, 650), (CX - 208, 846)], 5), c)
+        strands(d, [[(CX + 200, 460), (CX + 220, 660), (CX + 214, 846)], [(CX + 120, 560), (CX + 120, 720), (CX + 112, 846)], [(CX - 232, 580), (CX - 238, 840)]], dk, 4)
         poly(d, cr([(CX - 132, 352), (CX - 96, 338), (CX - 86, 420), (CX - 96, 520), (CX - 124, 470)], 4), sv, lw=0); return
     if view == 'S':                                   # side (face to screen-left): hair from the bangs over the crown down the back to the shoulders
-        poly(d, cr([(CX - 196, 532), (CX - 222, 430), (CX - 150, 344), (CX - 30, 306), (CX + 110, 318), (CX + 220, 384), (CX + 272, 500), (CX + 286, 680), (CX + 276, 892),
-                    (CX + 120, 898), (CX + 40, 872), (CX + 8, 720), (CX + 30, 600), (CX - 30, 556), (CX - 70, 600), (CX - 104, 532), (CX - 140, 590), (CX - 166, 520)], 5), c)
-        strands(d, [[(CX + 200, 430), (CX + 230, 660), (CX + 226, 880)], [(CX + 110, 500), (CX + 120, 700), (CX + 110, 880)]], dk, 4)
+        poly(d, cr([(CX - 196, 532), (CX - 222, 430), (CX - 150, 344), (CX - 30, 306), (CX + 110, 318), (CX + 220, 384), (CX + 272, 500), (CX + 286, 680), (CX + 276, 846),
+                    (CX + 120, 846), (CX + 40, 846), (CX + 8, 720), (CX + 30, 600), (CX - 30, 556), (CX - 70, 600), (CX - 104, 532), (CX - 140, 590), (CX - 166, 520)], 5), c)
+        strands(d, [[(CX + 200, 430), (CX + 230, 660), (CX + 226, 846)], [(CX + 110, 500), (CX + 120, 700), (CX + 110, 846)]], dk, 4)
         poly(d, cr([(CX - 176, 380), (CX - 140, 356), (CX - 128, 440), (CX - 140, 520), (CX - 168, 470)], 4), sv, lw=0); return
     poly(d, cr(ZERO, 5), c)
     strands(d, [[(CX - 236, 560), (CX - 240, 700), (CX - 232, 840)], [(CX + 236, 560), (CX + 240, 700), (CX + 232, 840)], [(CX + 60, 340), (CX + 70, 420), (CX + 72, 500)]], dk, 4)

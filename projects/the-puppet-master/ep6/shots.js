@@ -1,4 +1,4 @@
-// shots.js: THE PUPPET MASTER ep 5 (prefix from ep 4/ep 3) "ราชาแห่งเขตตะวันออก" (93.56 s) - times are real seconds, clocks run 1:1 (SP = 1)
+// shots.js: THE PUPPET MASTER ep 3 "ราชาแห่งเขตตะวันออก" (93.56 s) - times are real seconds, clocks run 1:1 (SP = 1)
 import { THREE, canvasTex, setSmoothLight, postScene, sceneDepth, scene, camera, clamp, lerp, sstep, eIO, eOut, eIn, eSine, D2R, noise1, rng, POST, mesh, rbox, toon, basic, group, cylBetween } from './engine.js';
 import * as Wd from './world.js';
 import * as ZC from './zc.js';
@@ -263,7 +263,7 @@ function ripples(set, t, stepRate, zAt, xAt = () => 0) {   // an expanding ring 
   for (let k = k1; k > k1 - 4; k--) { const ts = (k + .5) / (2 * stepRate), age = t - ts; if (age < 0 || age > .9 || i >= RIPN) continue; const m = RIPS[i++]; if (m.parent !== set) set.add(m); m.visible = true; const s = .12 + age * .75; m.scale.set(s, s, 1); m.position.set(xAt(ts) + (k % 2 ? -.13 : .13), .215, zAt(ts)); m.material.opacity = .55 * (1 - age / .9) ** 1.5; }
 }
 const kn = (A, B, u) => A.map((v, i) => v + (B[i] - v) * u);
-// ===================================================================== EP5 "หุ่นเชิดตัวแรก" (studio v8): Aren's hideout, Noah + three mind-resistant people, the power that shatters, the map of red dots
+// ===================================================================== EP6 "ดาบที่ตัดได้ทุกสิ่ง": Aren faces Zero, the swordsman who cuts anything (rain street, concrete, a building behind him)
 const mv = (name, lt, t0, o) => { const m = moveAt(name, lt, t0, o); delete m.phase; delete m.still; return m; };
 const camK = (set, keys, lt, t, o = {}) => { const b0 = t - lt;
   const ks = keys.map(k => ({ ...k, at: typeof k.at === 'number' ? k.at + b0 : k.at, pos: keep(k.pos, k.look) }));
@@ -271,267 +271,140 @@ const camK = (set, keys, lt, t, o = {}) => { const b0 = t - lt;
   const c = camPlan({ keys: ks, push: o.push ?? .2, punch: o.punch, kick: kk, mode: o.mode }, lt, t, { caps: TM.caps });
   look(V(...c.pos).add(set.position), V(...c.look).add(set.position), c.fov, c.roll); return c; };
 const wt = (w, fb, n = 1) => { try { return wordTime([w, n], TM); } catch (e) { return fb; } };
-const say = (t, a, b) => t >= a && t < b ? talkAt(t) : 0;   // a character's mouth moves only on its own line
-const TL = () => CHARS.tall, R1 = () => CHARS.res1, R2 = () => CHARS.res2, IN = () => CHARS.info, FT = () => CHARS.fight, RU = () => CHARS.runner;
-const FL = .18;                                                   // floor height of the hideout (same as the street pavement)
-// walk along a polyline at a speed, ease into the stop; returns a full pose (position, facing, gait). After the end: a living hold.
-function walkP(C, id, lt, t, t0, pts, sp = .9, ex = 'stoic', seed = 1, extra = {}) {
-  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-  const T = L[L.length - 1] / sp + .35, at = (u) => { const s = L[L.length - 1] * eOut(clamp((u - t0) / T)); let i = 1; while (i < L.length - 1 && L[i] < s) i++;
-    const k = (s - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [lerp(pts[i - 1][0], pts[i][0], clamp(k)), lerp(pts[i - 1][1], pts[i][1], clamp(k))]; };
-  const last = pts.length - 1, dir = Math.atan2(pts[last][0] - pts[last - 1][0], pts[last][1] - pts[last - 1][1]) / D2R;
-  if (t > t0 + T + .6 || lt < 0) return live(lt, seed, { p: [pts[last][0], FL, pts[last][1]], ry: extra.ry ?? dir, ex, ...extra }, .8);
-  const [x, z] = at(t), [x2, z2] = at(t + .05), ry = Math.hypot(x2 - x, z2 - z) > 1e-4 ? Math.atan2(x2 - x, z2 - z) / D2R : dir;
-  return { p: [x, FL, z], ry, ex, ...walkAlong(t, at, { stride: .21, LK, s: C.spec.s, t0, id }), ...extra, ry }; }
-
-// ---------------------------------------------------------------- the HIDEOUT (new set: a brick back room; walls x ±4.5, z -8..2.2, roof 4.2)
-const HIDE = group({ p: [1200, 0, 0], parent: scene }); HIDE.visible = false;
-const brick = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#4a3236'; x.fillRect(0, 0, w, h); const R = rng(51);
-  for (let r = 0; r < 16; r++) for (let c = -1; c < 9; c++) { const bx = c * 64 + (r % 2) * 32, by = r * 32; x.fillStyle = `rgb(${92 + R() * 30 | 0},${52 + R() * 18 | 0},${50 + R() * 16 | 0})`; x.fillRect(bx + 3, by + 3, 58, 26); }
-  for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(20,14,18,${.08 + R() * .12})`; x.fillRect(R() * w, R() * h, 4 + R() * 40, 2 + R() * 10); } });
-brick.wrapS = brick.wrapT = THREE.RepeatWrapping; brick.repeat.set(2.4, 1.2);
-const wallM = toon('#ffffff', { map: brick }); wallM.color.set('#b49aa0');
-const concM = toon('#4a4650'), darkM = toon('#26222c'), woodM = toon('#5a3e2a'), metalM = toon('#3a3e48');
-const hbox = (w, h, d, p, m = wallM, par = HIDE) => mesh(rbox(w, h, d), m, { p, parent: par });
-hbox(9.4, FL, 10.6, [0, FL / 2, -2.9], concM);                                                         // floor slab
-mesh(new THREE.PlaneGeometry(9.4, 10.6), darkM, { p: [0, 4.2, -2.9], r: [90, 0, 0], parent: HIDE, cast: false });   // ceiling
-hbox(.3, 4.2, 10.6, [-4.6, 2.1, -2.9]);                                                                // left wall
-hbox(9.4, 4.2, .3, [0, 2.1, 2.3]);                                                                     // front wall (behind the usual camera)
-// back wall with a wide window (x -1.9..1.9, y 1.25..3.25)
-hbox(2.8, 4.2, .3, [-3.3, 2.1, -8.1]); hbox(2.8, 4.2, .3, [3.3, 2.1, -8.1]); hbox(3.8, 1.25, .3, [0, .625, -8.1]); hbox(3.8, .95, .3, [0, 3.725, -8.1]);
-for (const x of [-1.9, -.63, .63, 1.9]) hbox(.08, 2.0, .12, [x, 2.25, -7.98], metalM); for (const y of [1.25, 2.25, 3.25]) hbox(3.9, .08, .12, [0, y, -7.98], metalM);
-// right wall with the door opening (z -2.4..-.6, h 2.6)
-hbox(.3, 4.2, 5.6, [4.6, 2.1, -5.2]); hbox(.3, 4.2, 2.8, [4.6, 2.1, .8]); hbox(.3, 1.6, 1.8, [4.6, 3.4, -1.5]);
-const DOOR = hbox(.12, 2.6, 1.9, [4.42, 1.3 + FL / 2, -1.5], metalM); for (let i = 0; i < 5; i++) hbox(.04, .06, 1.8, [-.07, -.8 + i * .5, 0], darkM, DOOR);
-const HDL = mesh(new THREE.PlaneGeometry(1.8, 2.6), basic('#8fb0ff', { transparent: true, opacity: .0, depthWrite: false }), { p: [4.9, 1.3 + FL, -1.5], r: [0, -90, 0], parent: HIDE, cast: false }); HDL.userData.noInk = true;
-// the city outside the window: a skyline card (dark) + the same card with every window lit (the "eyes" of the city)
-const skyTex = (lit) => canvasTex(1024, 512, (x, w, h) => { const R = rng(77); x.fillStyle = '#120e22'; x.fillRect(0, 0, w, h); const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1a1236'); g.addColorStop(1, '#3a1e40'); x.fillStyle = g; x.fillRect(0, 0, w, h * .7);
-  for (let b = 0; b < 26; b++) { const bw = 30 + R() * 60, bh = 120 + R() * 330, bx = R() * w, by = h - bh; x.fillStyle = `rgb(${18 + R() * 14 | 0},${14 + R() * 10 | 0},${30 + R() * 16 | 0})`; x.fillRect(bx, by, bw, bh);
-    for (let j = by + 10; j < h - 8; j += 14) for (let i = bx + 5; i < bx + bw - 6; i += 10) { const on = lit ? R() < .78 : R() < .12; x.fillStyle = on ? (R() < .6 ? '#ffc070' : '#7ad0ff') : 'rgba(0,0,0,0)'; x.fillRect(i, j, 5, 7); } } });
-const SKYD = mesh(new THREE.PlaneGeometry(30, 15), basic('#ffffff', { map: skyTex(false) }), { p: [0, 5.2, -22], parent: HIDE, cast: false }); SKYD.userData.noInk = true;
-const SKYL = mesh(new THREE.PlaneGeometry(30, 15), basic('#ffffff', { map: skyTex(true), transparent: true, opacity: 0, depthWrite: false }), { p: [0, 5.2, -21.9], parent: HIDE, cast: false }); SKYL.userData.noInk = true;
-const FLARES = []; for (let i = 0; i < 9; i++) { const s = Wd.glowSprite('#ff2a2a', 1.6, { opacity: 0 }); s.position.set(-10 + i * 2.5 + Math.sin(i * 7) * .8, 1.5 + (i * 37 % 5) * .9, -21.5); HIDE.add(s); FLARES.push(s); }
-// lamp over the table
-const LAMP = group({ p: [0, 4.2, -3.6], parent: HIDE }); cylBetween([0, 0, 0], [0, -1.15, 0], .012, darkM, LAMP, 6);
-mesh(new THREE.ConeGeometry(.42, .34, 24, 1, true), toon('#2e3a34', { side: THREE.DoubleSide }), { p: [0, -1.23, 0], parent: LAMP }); mesh(new THREE.SphereGeometry(.1, 14, 10), basic('#fff0c8'), { p: [0, -1.33, 0], parent: LAMP, cast: false });
-const LGLOW = Wd.glowSprite('#ffc070', 2.4, { opacity: .45 }); LGLOW.position.set(0, -1.35, 0); LAMP.add(LGLOW);
-// the table + the map
-const HTABLE = group({ p: [0, FL, -3.6], parent: HIDE }); mesh(rbox(2.1, .1, 1.15), woodM, { p: [0, .9, 0], parent: HTABLE }); for (const [x, z] of [[-.95, -.48], [.95, -.48], [-.95, .48], [.95, .48]]) mesh(rbox(.09, .88, .09), darkM, { p: [x, .44, z], parent: HTABLE });
-const mapTex = canvasTex(1024, 704, (x, w, h) => { x.fillStyle = '#efe6d2'; x.fillRect(0, 0, w, h); const R = rng(91);
-  x.strokeStyle = '#7fb0c8'; x.lineWidth = 34; x.beginPath(); x.moveTo(-20, 520); x.bezierCurveTo(300, 420, 520, 640, 1040, 470); x.stroke();                               // river
-  x.strokeStyle = '#b8ad98'; x.lineWidth = 3; for (let i = 0; i < 26; i++) { x.beginPath(); x.moveTo(R() * w, 0); x.lineTo(R() * w, h); x.stroke(); x.beginPath(); x.moveTo(0, R() * h); x.lineTo(w, R() * h); x.stroke(); }
-  x.strokeStyle = '#6a5e50'; x.lineWidth = 9; [[0, 230, 1024, 260], [380, 0, 420, 704], [0, 600, 1024, 560], [760, 0, 700, 704]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); });
-  x.fillStyle = 'rgba(90,70,60,.16)'; for (let i = 0; i < 60; i++) x.fillRect(R() * w, R() * h, 20 + R() * 50, 14 + R() * 40);
-  x.fillStyle = '#3a3040'; x.font = '700 40px Prompt'; [['เขตตะวันออก', 560, 120], ['เขตเหนือ', 90, 110], ['ท่าเรือ', 120, 660], ['ตลาดมืด', 800, 380], ['ประตูใหญ่', 430, 470]].forEach(([s, a, b]) => x.fillText(s, a, b));
-  x.strokeStyle = '#3a3040'; x.lineWidth = 6; x.strokeRect(10, 10, w - 20, h - 20); x.font = '800 34px Prompt'; x.fillText('ZERO CITY', 24, 52); });
-const MAP = group({ parent: HTABLE }); const MAPP = mesh(new THREE.PlaneGeometry(1.02, .7), toon('#ffffff', { map: mapTex, side: THREE.DoubleSide }), { r: [-90, 0, 0], parent: MAP, cast: false }); MAP.position.set(0, .956, .05); MAP.visible = false;
-const DOTS = [[.32, -.21], [-.3, -.18], [.1, .06], [-.4, .14], [.38, .17], [-.05, -.24], [.2, -.04], [-.18, .02]].map(([x, z], i) => { const g = group({ parent: MAP });
-  mesh(new THREE.CircleGeometry(.028, 20), basic('#e0202a'), { p: [0, .002, 0], r: [-90, 0, 0], parent: g, cast: false }); const r = mesh(new THREE.RingGeometry(.03, .04, 24), basic('#ff3040', { transparent: true, opacity: .7, depthWrite: false }), { p: [0, .003, 0], r: [-90, 0, 0], parent: g, cast: false });
-  g.userData.ring = r; g.position.set(x, 0, z); g.visible = false; return g; });
-const FOLD = mesh(rbox(.16, .02, .11), toon('#efe6d2'), { parent: HIDE, cast: false }); FOLD.visible = false;   // the folded map in Aren's hand
-// the info corner: desk + monitor (scrolling lines) + file boxes
-const monTex = canvasTex(256, 512, (x, w, h) => { x.fillStyle = '#062014'; x.fillRect(0, 0, w, h); const R = rng(33); x.font = '16px monospace'; for (let j = 0; j < 30; j++) { x.fillStyle = R() < .2 ? '#ff5a5a' : '#5fe0a0'; x.fillText(Array.from({ length: 18 }, () => '01ABCDEFX#'[R() * 10 | 0]).join(''), 8, 18 + j * 17); } });
-monTex.wrapT = THREE.RepeatWrapping; monTex.repeat.set(1, .5);
-const DESK = group({ p: [-3.0, FL, -7.4], parent: HIDE }); mesh(rbox(1.6, .08, .7), woodM, { p: [0, .78, 0], parent: DESK }); for (const x of [-.72, .72]) mesh(rbox(.08, .78, .6), darkM, { p: [x, .39, 0], parent: DESK });
-mesh(rbox(.62, .44, .08), metalM, { p: [.1, 1.08, -.12], parent: DESK }); const MON = mesh(new THREE.PlaneGeometry(.54, .36), basic('#ffffff', { map: monTex }), { p: [.1, 1.08, -.075], parent: DESK, cast: false }); MON.userData.noInk = true;
-const MGLOW = Wd.glowSprite('#5fe0a0', 1.3, { opacity: .3 }); MGLOW.position.set(.1, 1.08, .05); DESK.add(MGLOW);
-for (let i = 0; i < 7; i++) mesh(rbox(.42, .3, .34), toon(['#8a7a5a', '#6a5a44', '#9a8a6a'][i % 3]), { p: [-4.1 + (i % 2) * .05, FL + .15 + i * .3 - (i > 3 ? 1.2 : 0), -6.6 + (i > 3 ? .5 : 0)], parent: HIDE });
-const FILE = mesh(rbox(.24, .02, .32), toon('#d8c89a'), { parent: HIDE, cast: false }); FILE.visible = false;
-// the fighter's corner: a heavy bag on a chain
-const BAGG = group({ p: [3.2, 4.2, -6.6], parent: HIDE }); cylBetween([0, 0, 0], [0, -2.25, 0], .014, metalM, BAGG, 6);
-mesh(new THREE.CylinderGeometry(.22, .22, 1.0, 18), toon('#7a2a2a'), { p: [0, -2.8, 0], parent: BAGG }); mesh(new THREE.CylinderGeometry(.225, .225, .08, 18), toon('#2a2a2a'), { p: [0, -2.33, 0], parent: BAGG });
-// the runner's wall map (left wall) with a red route drawn on by the finger
-const WALLMAP = mesh(new THREE.PlaneGeometry(1.3, .9), toon('#ffffff', { map: mapTex }), { p: [-4.43, 1.75, -2.6], r: [0, 90, 0], parent: HIDE, cast: false });
-const ROUTEP = [[-.5, -.28], [-.3, -.2], [-.28, .02], [-.02, .05], [.05, .22], [.32, .2], [.4, -.05], [.56, -.1]];
-const routeGeo = new THREE.BufferGeometry().setFromPoints(ROUTEP.map(([a, b]) => V(-4.41, 1.75 + b, -2.6 + a)));
-const ROUTE = new THREE.Line(routeGeo, new THREE.LineBasicMaterial({ color: '#ff2a3a' })); ROUTE.userData.noInk = true; HIDE.add(ROUTE);
-// crates
-const RC = rng(5); for (let i = 0; i < 6; i++) hbox(.6 + RC() * .3, .5 + RC() * .3, .6, [(i < 3 ? -3.7 : 3.7) + RC() * .3, .35, (i < 3 ? .8 : 1.2) + (i % 3) * -.7], woodM);
-// the shield the tall man's mind shows when the thread hits it + the vapour aura of the resistant
-const SHIELD = mesh(new THREE.SphereGeometry(.42, 28, 20), basic('#9fd8ff', { transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }), { parent: scene, cast: false }); SHIELD.userData.noInk = true;
-const AURAS = [0, 1, 2, 3].map(() => { const s = Wd.glowSprite('#8fd0ff', 1.1, { opacity: 0 }); scene.add(s); return s; });
-const STR = [0, 1, 2].map(() => { const r = makeRope('#ff2a3a', .006, 14); r.material.emissive = new THREE.Color('#ff2a3a'); r.material.emissiveIntensity = 1; r.visible = false; scene.add(r); return r; });
-const VOID = group({ p: [0, 0, -1200], parent: scene }); mesh(new THREE.CircleGeometry(4, 40), toon('#1a1420'), { p: [0, .01, 0], r: [-90, 0, 0], parent: VOID, cast: false }); VOID.visible = false;
-function p5reset() { p4reset(); HIDE.visible = false; VOID.visible = false; MAP.visible = false; DOTS.forEach(d => d.visible = false); FOLD.visible = false; FILE.visible = false; SHIELD.material.opacity = 0;
-  AURAS.forEach(a => a.material.opacity = 0); STR.forEach(r => r.visible = false); THREAD.visible = false; SKYL.material.opacity = 0; FLARES.forEach(f => f.material.opacity = 0); DOOR.position.z = -1.5; HDL.material.opacity = 0;
-  routeGeo.setDrawRange(0, 0); BAGG.rotation.set(0, 0, 0); MAPP.scale.set(1, 1, 1); }
-const RIG5 = { hide: { dir: [-.2, .9, .35], cel: .58, base: 1.0, key: ['#ffc070', .42], keySide: -1, fill: ['#6a7cff', .2], top: ['#ffd8a0', .18], rim: ['#7a9cff', .55], rimDir: [1, .3], rim2: ['#ff9a50', .3], shadow: .2, rimW: .007 } };
-function hideLight(o = {}) { setRig({ ...RIG5.hide, ...(o.rig || {}) }); nightCity({ hemiI: 1.7, sunI: .6, fog: '#140e14', fogN: 12, fogF: 60, stars: 0, moon: 0, glowAmt: .1 });
-  Wd.setShadowFocus(1200, 1, -3.6, 7); neonPt(0, HIDE.localToWorld(V(0, 2.3, -3.6)), '#ffbe6a', 7, 7); neonPt(1, HIDE.localToWorld(V(0, 2.4, -7.4)), '#6a86ff', 3.5, 8);
-  neonPt(2, HIDE.localToWorld(V(-2.9, 1.3, -7.0)), '#5fe0a0', 1.1, 2.6); neonPt(3, HIDE.localToWorld(V(3.6, 2.2, -1.5)), '#8fb0ff', o.door ?? 0, 6);
-  monTex.offset.y = (NOW * .25) % 1; LGLOW.material.opacity = .42 + .04 * Math.sin(NOW * 3); LAMP.rotation.z = .025 * Math.sin(NOW * .9); LAMP.rotation.x = .02 * Math.sin(NOW * .7 + 1); }
-const HS = (id, t0, tr, fn, o = {}) => S(id, t0, tr, HIDE, (lt, t) => { p5reset(); HIDE.visible = true; hideLight(o.light || {}); fn(lt, t); }, { rain: false, push: 0, ...o });
-// where everyone stands in the hideout (x, z)
-const P5 = { aren: [-.2, -4.85], info: [-3.0, -6.7], fight: [3.2, -5.75], runner: [-3.7, -2.6], noah: [.2, -2.25], tall: [1.3, -1.95], res1: [-.95, -2.0], res2: [2.35, -1.75], tallC: [.95, -4.75] };
-const VIS = (t) => t >= 30.76;                                                     // Noah's group is in the room from his entrance on
-const ENT = (k) => [[5.6, -1.4], [3.6, -1.5], P5[k]];   // in through the door, then to the spot
-function crew(lt, t, o = {}) {                                                       // Aren's three people at their stations (alive, never frozen)
-  put(IN(), HIDE, live(lt, 21, { p: [P5.info[0], FL, P5.info[1]], ry: o.look ? 40 : 180, ex: 'focused', ...(o.info || {}) }, .7));
-  put(FT(), HIDE, live(lt, 22, { p: [P5.fight[0], FL, P5.fight[1]], ry: o.look ? -60 : 180, ex: 'smug', ...(o.fight || {}) }, .7));
-  put(RU(), HIDE, live(lt, 23, { p: [P5.runner[0], FL, P5.runner[1]], ry: o.look ? 60 : -90, ex: 'calm', ...(o.runner || {}) }, .7)); }
-function guests(lt, t, o = {}) {                                                     // Noah + the three (after the entrance they stand across the table)
-  if (!VIS(t)) return; const SET = t >= 35.0; const ent = (C, id, k, d, sd, ex) => { if (o[k] === false) return; if (!o[k] && k === 'tall' && t > 49.4) { put(C(), HIDE, live(lt, sd, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex }, .6)); return; } put(C(), HIDE, o[k] || (SET ? live(lt, sd, { p: [P5[k][0], FL, P5[k][1]], ry: 180, ex }, .7) : walkP(C(), id, lt, t, 32.45 + d * .6, ENT(k), 1.6, ex, sd, { ry: 180 }))); };
-  put(NO(), HIDE, o.noah || (SET ? live(lt, 9, { p: [P5.noah[0], FL, P5.noah[1]], ry: 180, ex: 'stoic' }, .7) : walkP(NO(), 'noah', lt, t, 32.38, [[4.95, -1.5], [3.4, -1.6], P5.noah], 1.4, 'stoic', 9, { ry: 180 })));
-  ent(TL, 'tall', 'tall', .25, 31, 'smug'); ent(R1, 'res1', 'res1', .55, 32, 'frown'); ent(R2, 'res2', 'res2', .85, 33, 'stoic'); }
-const AREN = (lt, ex = 'calm', extra = {}) => live(lt, 1, { p: [P5.aren[0], FL, P5.aren[1]], ry: 0, ex, ...extra }, .8);
-// the power: a red thread from Aren's head reaches a target; on `hit` it meets a shield and shatters into sparks
-function thread(a, b, u) { THREAD.visible = u > 0; if (!THREAD.visible) return; const e = a.clone().lerp(b, clamp(u)); updateRope(THREAD, a, e, { sag: .02, t: NOW, sway: .01 }); }
-function clash(lt, t0, hit, brk, A, B) {                                             // A, B world points; hit/brk local times
-  const u = clamp((lt - t0) / Math.max(.05, hit - t0)); if (lt < brk) thread(A, B, eIn(u) * .97);
-  SHIELD.position.copy(B); SHIELD.material.opacity = lt > hit - .05 ? .5 * Math.exp(-(lt - hit) * 2.2) * (lt < brk ? 1 : 1.4) : 0; SHIELD.scale.setScalar(1 + .25 * clamp((lt - hit) * 3));
-  if (lt > hit && lt < brk) { sparkAt(A.clone().lerp(B, .95), .6 + .4 * Math.sin(lt * 40), .7); }
-  if (lt >= brk) { const k = clamp((lt - brk) / .6); shockAt(B, k, .55, '#ffd0d8'); if (k < 1) for (let i = 0; i < 4; i++) sparkAt(A.clone().lerp(B, .55 + i * .11).add(V(0, -k * .3 * (i + 1) * .3, 0)), 1 - k, .9); } }
+const say = (t, a, b) => t >= a && t < b ? talkAt(t) : 0;
+const ZR = () => CHARS.zero;
+const ZZ = -14.2, AZ0 = -8.0, AZ1 = -11.3;                    // Zero stands at z -14.2 facing the camera side; Aren walks from -8 to -11.3 (facing -z)
+const AWALK6 = (t) => walkAlong(t, (u) => [0, lerp(AZ0, AZ1, clamp((u - 18.98) / 4.2))], { stride: .21, LK, s: AR().spec.s, t0: 18.98, id: 'aren' });
+const AP = (t) => t < 23.1 ? { p: [0, .18, lerp(AZ0, AZ1, clamp((t - 18.98) / 4.2))], ry: 180, ...AWALK6(t) } : { p: [0, .18, AZ1], ry: 180 };
+const ZP = (lt, extra = {}) => live(lt, 31, { p: [0, .18, ZZ], ry: 0, ex: 'stoic', ...extra }, .7);
+// ---- props: the katana, things it cuts, the crack in the concrete, the building that splits
+const SWORD = group({ parent: scene }); SWORD.visible = false;
+const BLADE = mesh(rbox(.016, 1.05, .034), basic('#eef4ff'), { p: [0, .62, 0], parent: SWORD, cast: false });
+mesh(rbox(.05, .02, .09), toon('#c9a24a'), { p: [0, .09, 0], parent: SWORD, cast: false }); mesh(new THREE.CylinderGeometry(.018, .02, .26, 8), toon('#1a1420'), { p: [0, -.05, 0], parent: SWORD, cast: false });
+const SGL = Wd.glowSprite('#cfe0ff', .8, { opacity: 0 }); scene.add(SGL);
+const CUTL = mesh(new THREE.PlaneGeometry(1, 1), basic('#ffffff', { transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }), { parent: scene, cast: false }); CUTL.userData.noInk = true; CUTL.visible = false;
+const half = (w, h, d, col) => { const g = group({ parent: scene }); g.userData.a = mesh(rbox(w, h, d), toon(col), { p: [-w / 2, h / 2, 0], parent: g }); g.userData.b = mesh(rbox(w, h, d), toon(col), { p: [w / 2, h / 2, 0], parent: g }); g.visible = false; return g; };
+const PIPE = half(.07, 1.6, .07, '#6a6f7a'), PLATE = half(.3, .55, .08, '#8a7a4a'), BAR = half(.05, 1.2, .05, '#9aa0ab');
+const BLD = half(3.2, 16, 5, '#3a2f4a');
+const FLOORCRACK = mesh(new THREE.PlaneGeometry(.34, 1), basic('#ff9a3c', { transparent: true, opacity: .0, depthWrite: false, blending: THREE.AdditiveBlending }), { parent: scene, r: [-90, 0, 0], cast: false }); FLOORCRACK.userData.noInk = true; FLOORCRACK.visible = false;
+const FLOORCRACKD = mesh(new THREE.PlaneGeometry(.14, 1), basic('#07050b'), { parent: scene, r: [-90, 0, 0], cast: false }); FLOORCRACKD.visible = false;
+function p6reset() { p4reset(); SWORD.visible = false; SGL.material.opacity = 0; CUTL.visible = false; [PIPE, PLATE, BAR, BLD].forEach(h => h.visible = false); FLOORCRACK.visible = FLOORCRACKD.visible = false; BLADE.scale.y = 1; }
+// split a half-object: place at a street-local spot, parted by k (0 = whole .. 1 = fully apart)
+function split(h, set, p, k, slide = .28, drop = 0) { h.visible = true; h.position.copy(set.localToWorld(V(...p))); h.userData.a.position.x = -h.userData.a.geometry.parameters.width / 2 - slide * k; h.userData.b.position.x = h.userData.b.geometry.parameters.width / 2 + slide * k; h.userData.b.position.y = h.userData.b.geometry.parameters.height / 2 - drop * k; h.userData.a.rotation.z = .08 * k; h.userData.b.rotation.z = -.08 * k; }
+function cutFlash(set, p, age, len = .9) { if (age < 0 || age > .35) { return; } CUTL.visible = true; CUTL.position.copy(set.localToWorld(V(...p))); CUTL.quaternion.copy(camera.quaternion); CUTL.scale.set(len, .02 + .05 * (1 - age / .35), 1); CUTL.material.opacity = 1 - age / .35; }
+// the sword at Zero's right hand: a = pitch from vertical (deg; 0 up, 90 forward, 180 down), len = how much blade shows (0 = sheathed)
+function swordAt(C, a, len) { SWORD.visible = len > .02; if (!SWORD.visible) return; SWORD.position.copy(hw(C, 1)); SWORD.rotation.set(a * D2R, 0, 0); BLADE.scale.y = len; BLADE.position.y = .1 + .52 * len; SGL.position.copy(SWORD.localToWorld(V(0, .1 + 1.04 * len, 0))); SGL.material.opacity = .5 * Math.min(1, len); }
 
 // ======================================================================== shots
-// E01 HOOK "พลังของผม ใช้กับผู้ชายคนนี้ไม่ได้": the world drains, a red thread leaves Aren's head for the big man in the foreground and breaks
-HS('E01', 0, 'cut', (lt, t) => { MIND = 1.6; mono(U(lt, .5));
-  put(AR(), HIDE, live(lt, 1, { p: [P5.aren[0], FL, P5.aren[1]], ry: 30, ex: 'focused' }, .7)); put(TL(), HIDE, live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: 'smug' }, .6));
-  clash(lt, .3, 1.35, 2.2, headW(AR(), .15), headW(TL(), .1));
-  camK(HIDE, [{ at: 0, pos: [-1.4, 1.6, -1.3], look: [.35, 1.8, -4.8], fov: 44 }, { at: .2, glide: 60, pos: [-1.2, 1.6, -1.5], look: [.35, 1.82, -4.8], fov: 42 }], lt, t, { kick: [[2.2, .5]] }); });
-// E02 "หลังจากคืนนั้น โนอาห์ไม่ได้กลับไปหาวิกเตอร์": the rainy street, Noah turns his back on the way to Victor's warehouse and walks the other way
-S('E02', 3.44, 'blur', STREET, (lt, t) => { p5reset(); streetLight(lt); MIND = 2.6;
-  put(NO(), STREET, lt < 1.3 ? live(lt, 9, { p: [0, .18, -11], ry: 180, ex: 'stoic', ...turn(lt, .5, .7, 180, 235) }, .7) : walkP(NO(), 'noah', lt, t, 3.44 + 1.3, [[0, -11], [-1.2, -11.7], [-3.0, -12.8]], .55, 'stoic', 9));
-  camK(STREET, [{ at: 0, pos: [1.2, 2.4, -5.6], look: [0, 1.3, -11.4], fov: 40 }, { at: .3, glide: 96, pos: [-.3, 2.1, -6.6], look: [-1.3, 1.25, -11.9], fov: 38 }], lt, t); });
-// E03 "และไม่ได้มาเข้าร่วมกับผม": Aren on the rooftop, his back to us, watching the street below
-S('E03', 7.5, 'cut', ROOF, (lt, t) => { p5reset(); alleyLight(); setRig(RIGS.alley); MIND = 2.4;
-  put(AR(), ROOF, live(lt, 1, { p: [0, 0, -6.2], ry: 180, ex: 'calm', head: [10, 0, 0] }, .7));
-  camK(ROOF, [{ at: 0, pos: [1.9, 2.3, -2.3], look: [0, 1.3, -7.6], fov: 42 }, { at: .2, glide: 70, pos: [1.4, 2.2, -2.8], look: [0, 1.3, -7.8], fov: 40 }], lt, t); });
-// E04 "ผมปล่อยเขาไป": his face; the eyes close, a breath
-S('E04', 9.6, 'cut', ROOF, (lt, t) => { p5reset(); alleyLight(); setRig(RIGS.alley); MIND = 1.7;
-  put(AR(), ROOF, live(lt, 1, { p: [0, 0, -6.2], ry: 165, ex: lt > .45 ? 'sleepy' : 'calm', head: [6, -4, 0] }, .8));
-  camK(ROOF, [{ at: 0, pos: [-.7, 1.62, -8.7], look: [0, 1.58, -6.2], fov: 36 }, { at: .1, glide: 40, pos: [-.55, 1.62, -8.55], look: [0, 1.6, -6.2], fov: 35 }], lt, t); });
-// E05 "เพราะคนที่ถูกบังคับให้ภักดี ทรยศได้ทุกเมื่อ": a puppet on three red strings in the dark; on "ทรยศ" the strings snap and the puppet turns
-S('E05', 10.58, 'cut', VOID, (lt, t) => { p5reset(); VOID.visible = true; setRig({ ...RIGS.alley, base: .95, key: ['#ff6a78', .45], keySide: 1, fill: ['#6a5aff', .18], rim: ['#ff2a3a', .85], rim2: ['#ff2a3a', .5] }); nightCity({ hemiI: 1.2, sunI: .3, fog: '#08060c', fogN: 4, fogF: 16, stars: 0, moon: 0, glowAmt: 0 }); MIND = 2.2;
-  const snap = 1.95, C = NO(); put(C, VOID, live(lt, 9, { p: [0, .02 + .1 * clamp(1 - (lt - snap) * 3), 0], ry: lt < snap + .2 ? 0 : 0, ex: lt < snap ? 'dazed' : 'sinister', hR: [.34, .5, .05], hL: [-.34, .5, .05], ...(lt > snap + .3 ? { head: [0, -18, 0] } : {}) }, .6));
-  lightAt(VOID.localToWorld(V(0, 4, -1)), '#ff2a3a', 3, .5); neonPt(0, VOID.localToWorld(V(0, 4.5, 1)), '#ff3040', 5, 8);
-  const tips = [hw(C, 1), hw(C, -1), headW(C, .25)];
-  STR.forEach((r, i) => { const top = VOID.localToWorld(V([.5, -.5, 0][i], 5.5, 0)), cut = snap + i * .12; r.visible = lt < cut + .5;
-    if (lt < cut) updateRope(r, top, tips[i], { sag: .01, t: NOW, sway: .02 }); else { const k = clamp((lt - cut) / .5); updateRope(r, top, top.clone().lerp(tips[i], .5 - .4 * k), { sag: .2 * k, t: NOW }); if (k < .3) sparkAt(top.clone().lerp(tips[i], .5), 1 - k * 3, .8); } });
-  camK(VOID, [{ at: 0, pos: [0, 1.4, 4.2], look: [0, 1.5, 0], fov: 40 }, { at: .2, glide: 120, pos: [.5, 1.5, 3.0], look: [0, 1.55, 0], fov: 38 }], lt, t, { kick: [[snap, .6]] }); }, { rain: false });
-// E06 "ผมเริ่มรวบรวมคนของผมเอง": the hideout; Aren bent over the table under the lamp, his people at their corners
-HS('E06', 14.58, 'blur', (lt, t) => { MIND = 2.6; put(AR(), HIDE, AREN(lt, 'focused', { lean: 16, head: [14, 0, 0], hR: [.28, .3, .3], hL: [-.28, .3, .3] })); crew(lt, t);
-  camK(HIDE, [{ at: 0, pos: [2.7, 2.2, 1.5], look: [-.2, 1.35, -4.8], fov: 46 }, { at: .2, glide: 80, pos: [1.9, 1.85, .2], look: [-.2, 1.4, -4.8], fov: 44 }], lt, t); });
-// E07 "บางคนมีข้อมูล": the info man (C10) at the monitor, flipping a file; green screen light on his face
-HS('E07', 16.92, 'cut', (lt, t) => { MIND = 1.8; crew(lt, t, { info: { ry: 165, ...perform(lt, [[0, 'thinking'], [.9, 'point']], { seed: 4 }) } });
-  camK(HIDE, [{ at: 0, pos: [-1.2, 1.5, -6.9], look: [-3.0, 1.6, -6.7], fov: 44 }, { at: .1, glide: 60, pos: [-1.35, 1.52, -7.0], look: [-3.0, 1.62, -6.7], fov: 42 }], lt, t); });
-// E08 "บางคนมีพลังต่อสู้": the fighter (C05) hits the heavy bag twice; it swings, dust jumps off it
-HS('E08', 18.62, 'cut', (lt, t) => { MIND = 2.0; const h1 = .45, h2 = 1.25, p = actPunch(lt, lt < .95 ? h1 : h2, { side: lt < .95 ? 1 : -1 });
-  put(FT(), HIDE, { p: [P5.fight[0], FL, P5.fight[1]], ry: 180, ex: 'angry', ...p });
-  const sw = (a) => a > 0 ? .22 * Math.exp(-a * 2.2) * Math.sin(a * 6.5) : 0; BAGG.rotation.x = -(sw(lt - h1) + sw(lt - h2) * 1.2);
-  [h1, h2].forEach(h => dustAt(HIDE.localToWorld(V(3.2, 1.45, -6.4)), (lt - h) / .5, .8));
-  camK(HIDE, [{ at: 0, pos: [1.6, 1.5, -7.5], look: [3.15, 1.45, -5.85], fov: 42 }, { at: .2, glide: 50, pos: [1.75, 1.48, -7.4], look: [3.15, 1.48, -5.85], fov: 40 }], lt, t, { kick: [[h1, .5], [h2, .8]] }); });
-// E09 "บางคนรู้ทางหนีทุกซอกในเมือง": the runner (C06) traces an escape route on the wall map; the red line follows his finger
-HS('E09', 20.82, 'cut', (lt, t) => { MIND = 1.6; const u = clamp((lt - .2) / 1.9); routeGeo.setDrawRange(0, Math.max(2, Math.ceil(u * ROUTEP.length)));
-  const tip = ROUTEP[Math.min(ROUTEP.length - 1, Math.floor(u * (ROUTEP.length - 1)))];
-  crew(lt, t, { runner: { ry: -90, hR: [.36, .62 + tip[1] * .5, .45], ex: 'sly' } });
-  camK(HIDE, [{ at: 0, pos: [-2.0, 1.7, -.6], look: [-4.1, 1.65, -2.75], fov: 42 }, { at: .1, glide: 90, pos: [-2.3, 1.72, -.9], look: [-4.2, 1.68, -2.65], fov: 38 }], lt, t); });
-// E10 "ผมไม่ได้ต้องการกองทัพ": wide and high: four people in an empty room
-HS('E10', 23.14, 'cut', (lt, t) => { MIND = 2.6; put(AR(), HIDE, AREN(lt, 'calm')); crew(lt, t, { look: true }); routeGeo.setDrawRange(0, ROUTEP.length);
-  camK(HIDE, [{ at: 0, pos: [3.4, 2.9, 1.7], look: [-.6, 1.0, -4.6], fov: 50 }, { at: .1, glide: 50, pos: [3.6, 3.1, 1.9], look: [-.6, 1.0, -4.7], fov: 52 }], lt, t); });
-// E11 "ผมต้องการตา ที่มองเห็นทั้งเมือง": past Aren to the window; the city's windows light up one after another (eyes)
-HS('E11', 25.28, 'cut', (lt, t) => { MIND = 1.5; put(AR(), HIDE, live(lt, 1, { p: [-.6, FL, -6.8], ry: 180, ex: 'calm' }, .7)); SKYL.material.opacity = clamp((lt - .6) / 2.0);
-  camK(HIDE, [{ at: 0, pos: [.6, 1.75, -3.9], look: [-.6, 1.8, -8], fov: 44 }, { at: .1, glide: 100, pos: [.45, 1.75, -7.4], look: [.2, 2.3, -16], fov: 50 }], lt, t); });
-// E12 "แต่ผมประเมินบางอย่างผิดไป": lightning; Aren's head turns to the door
-HS('E12', 28.48, 'cut', (lt, t) => { MIND = 1.7; const fl = Math.max(0, Math.exp(-(lt - .15) * 9) * (lt > .15 ? 1 : 0)) + .5 * Math.max(0, Math.exp(-(lt - .42) * 12) * (lt > .42 ? 1 : 0));
-  tintAt('#dfe6ff', fl * .55); SKYL.material.opacity = 1;
-  put(AR(), HIDE, live(lt, 1, { p: [-.6, FL, -6.8], ry: lt < .7 ? 180 : 180 - 95 * U(lt - .7, .45), ex: lt < .7 ? 'calm' : 'suspicious' }, .7));
-  camK(HIDE, [{ at: 0, pos: [1.5, 1.62, -4.1], look: [-.6, 1.62, -6.8], fov: 38 }], lt, t, { push: .25 }); });
-// E13 "โนอาห์กลับมาอีกครั้ง": the door slides open on the rain; Noah stands in it, backlit
-HS('E13', 30.76, 'cut', (lt, t) => { MIND = 2.4; const op = U(lt, .6); DOOR.position.z = -1.5 + 1.9 * op; HDL.material.opacity = .85 * op;
-  put(NO(), HIDE, live(lt, 9, { p: [4.95, FL, -1.5], ry: -90, ex: 'stoic' }, .7)); setRig({ ...RIG5.hide, rim: ['#9fc0ff', 1.0], rim2: ['#9fc0ff', .6], rimDir: [-1, .3] });
-  camK(HIDE, [{ at: 0, pos: [.6, 1.45, -2.4], look: [4.8, 1.5, -1.5], fov: 40 }, { at: .3, glide: 60, pos: [1.0, 1.45, -2.3], look: [4.8, 1.55, -1.5], fov: 38 }], lt, t); }, { light: { door: 6 } });
-// E14 "คราวนี้พร้อมคนอีกสามคน": wide: Noah walks in, three more step through the door behind him, the tall one last and biggest
-HS('E14', 32.38, 'cut', (lt, t) => { MIND = 2.6; DOOR.position.z = .4; HDL.material.opacity = .85; put(AR(), HIDE, AREN(lt, 'suspicious', { ry: 40 })); guests(lt, t); crew(lt, t, { look: true });
-  camK(HIDE, [{ at: 0, pos: [-3.1, 1.55, -5.4], look: [2.4, 1.45, -1.6], fov: 50 }, { at: .1, glide: 90, pos: [-2.9, 1.55, -5.7], look: [1.4, 1.5, -1.9], fov: 48 }], lt, t); }, { light: { door: 6 } });
-// E15 "ทุกคนมีพลังต้านการควบคุมจิตใจ": a slow pan across the four faces; a cold aura breathes around each head
-HS('E15', 35.02, 'cut', (lt, t) => { MIND = 2.0; DOOR.position.z = .4; HDL.material.opacity = .85; guests(lt, t);
-  [NO, TL, R1, R2].forEach((C, i) => { const a = AURAS[i]; a.position.copy(headW(C(), .05)); a.material.opacity = .32 * clamp((lt - .2 - i * .35) / .5) * (.85 + .15 * Math.sin(NOW * 3 + i)); });
-  camK(HIDE, [{ at: 0, pos: [-1.5, 1.65, -5.0], look: [-1.05, 1.75, -2.0], fov: 36 }, { at: .05, glide: 100, pos: [2.0, 1.85, -5.1], look: [2.3, 1.75, -1.7], fov: 36 }], lt, t); }, { light: { door: 6 } });
-// E16 "ฉันรู้แล้วว่าแกทำอะไร": Noah speaks, low and close
-HS('E16', 37.7, 'cut', (lt, t) => { MIND = 1.7; DOOR.position.z = .4; guests(lt, t, { noah: live(lt, 9, { p: [P5.noah[0], FL, P5.noah[1]], ry: 180, ex: 'frown', talk: talkAt(t) }, .8) });
-  camK(HIDE, [{ at: 0, pos: [.45, 1.38, -4.6], look: [.2, 1.72, -2.25], fov: 36 }, { at: .1, glide: 40, pos: [.4, 1.4, -4.45], look: [.2, 1.74, -2.25], fov: 34 }], lt, t); }, { light: { door: 6 } });
-// E17 "แกไม่ได้ควบคุมคน แกควบคุมสถานการณ์": over Noah's shoulder; Aren does not move
-HS('E17', 39.86, 'cut', (lt, t) => { MIND = 2.2; DOOR.position.z = .4; put(AR(), HIDE, AREN(lt, 'stoic'));
-  guests(lt, t, { noah: live(lt, 9, { p: [P5.noah[0], FL, P5.noah[1]], ry: 180, ex: 'frown', talk: talkAt(t), ...perform(lt, [[0, 'neutral'], [1.6, 'point']], { seed: 9 }) }, .8) });
-  camK(HIDE, [{ at: 0, pos: [1.35, 2.2, -.4], look: [-.2, 1.6, -4.85], fov: 32 }, { at: .2, glide: 60, pos: [1.15, 2.18, -.6], look: [-.2, 1.62, -4.85], fov: 30 }], lt, t); }, { light: { door: 6 } });
-// E18 "ผมไม่ตอบ เพราะเขาเข้าใจถูกแค่ครึ่งเดียว": Aren close, the corner of the mouth moves
-HS('E18', 43.7, 'cut', (lt, t) => { MIND = 1.6; put(AR(), HIDE, AREN(lt, lt < 1.4 ? 'stoic' : 'sly'));
-  camK(HIDE, [{ at: 0, pos: [-.6, 1.6, -2.45], look: [-.2, 1.62, -4.85], fov: 36 }, { at: .2, glide: 30, pos: [-.45, 1.62, -2.6], look: [-.2, 1.64, -4.85], fov: 34 }], lt, t); });
-// E19 "ชายร่างสูงคนหนึ่งเดินเข้ามาประชิด": the tall man walks round the table end to Aren; low angle, his size against Aren
-HS('E19', 46.98, 'cut', (lt, t) => { MIND = 2.4; DOOR.position.z = .4; put(AR(), HIDE, AREN(lt, 'calm', { ry: lt > 1.4 ? 70 * U(lt - 1.4, .5) : 0 }));
-  guests(lt, t, { tall: walkP(TL(), 'tall', lt, t, 47.1, [P5.tall, [1.8, -2.7], [1.75, -4.4], P5.tallC], .95, 'smug', 31, { ry: -100 }) });
-  camK(HIDE, [{ at: 0, pos: [-2.7, 1.15, -2.9], look: [.7, 1.85, -3.8], fov: 46 }, { at: .1, glide: 80, pos: [-2.6, 1.1, -3.2], look: [.5, 1.9, -4.6], fov: 44 }], lt, t); }, { light: { door: 6 } });
-// E20 "ผมส่งความคิดเข้าไป": the power: the world drains to grey, Aren's red rim, the thread leaves his head
-HS('E20', 49.56, 'cut', (lt, t) => { MIND = 1.6; mono(U(lt, .4)); put(AR(), HIDE, AREN(lt, 'focused', { ry: 70 })); put(TL(), HIDE, live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: 'smug' }, .6));
-  scribbleAt(AR(), (lt - .3) / .5, .14); thread(headW(AR(), .15), headW(TL(), .1), eIn(clamp((lt - .7) / 1.6)) * .55);
-  camK(HIDE, [{ at: 0, pos: [-.8, 1.6, -2.5], look: [-.2, 1.64, -4.85], fov: 36 }, { at: .2, glide: 40, pos: [-.65, 1.6, -2.7], look: [-.1, 1.68, -4.85], fov: 33 }], lt, t); });
-// E21 "แต่มันชนอะไรบางอย่าง แล้วแตกกระจาย": profile two-shot; the thread meets a cold shield on "ชน" and bursts on "แตกกระจาย"
-HS('E21', 51.44, 'cut', (lt, t) => { MIND = 2.0; const hit = wt('ชน', 51.5) + .4 - 51.44, brk = wt('แตกกระจาย', 52.9) - 51.44; mono(1 - U(lt - brk - .4, .5));
-  put(AR(), HIDE, AREN(lt, 'focused', { ry: 70 })); put(TL(), HIDE, live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: lt < brk ? 'stoic' : 'smug' }, .6));
-  clash(lt, -.5, hit, brk, headW(AR(), .15), headW(TL(), .1));
-  camK(HIDE, [{ at: 0, pos: [.35, 1.75, -.7], look: [.35, 1.8, -4.8], fov: 44 }, { at: .3, glide: 50, pos: [.35, 1.74, -.9], look: [.35, 1.82, -4.8], fov: 42 }], lt, t, { kick: [[brk, .8]] }); });
-// E22 "เขายิ้ม / พลังของแก ใช้กับฉันไม่ได้หรอก": the tall man smiles and leans down over Aren
-HS('E22', 54.3, 'cut', (lt, t) => { MIND = 1.8; const ln = U(lt - .6, .8);
-  put(AR(), HIDE, AREN(lt, 'calm', { ry: 70 })); put(TL(), HIDE, live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: lt < .6 ? 'grinTeeth' : 'smug', lean: 16 * ln, head: [14 * ln, 0, 0], talk: say(t, 54.9, 57.7) }, .6));
-  camK(HIDE, [{ at: 0, pos: [-1.9, 1.3, -2.6], look: [.85, 1.95, -4.75], fov: 44 }, { at: .2, glide: 50, pos: [-1.75, 1.28, -2.75], look: [.8, 1.92, -4.75], fov: 42 }], lt, t); });
-// E23 "ผมรู้": Aren, calm
-HS('E23', 57.68, 'cut', (lt, t) => { MIND = 1.6; put(AR(), HIDE, AREN(lt, 'calm', { ry: 60, talk: say(t, 57.98, 58.6), head: [-8, 0, 0] }));
-  camK(HIDE, [{ at: 0, pos: [1.2, 1.85, -2.2], look: [-.2, 1.62, -4.85], fov: 34 }], lt, t, { push: .3 }); });
-// E24 "เขาชะงักไปเล็กน้อย / เพราะคำนั้นแปลว่า": the tall man flinches a little; the others turn their heads
-HS('E24', 58.56, 'cut', (lt, t) => { MIND = 2.0; put(AR(), HIDE, AREN(lt, 'calm', { ry: 70 }));
-  put(TL(), HIDE, { ...live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: lt < .2 ? 'smug' : 'shocked' }, .6), ...mv('flinch', lt, .2) });
-  guests(lt, t, { tall: false, noah: live(lt, 9, { p: [P5.noah[0], FL, P5.noah[1]], ry: 180 + 25 * U(lt - .6, .4), ex: 'suspicious' }, .7) });
-  camK(HIDE, [{ at: 0, pos: [3.2, 1.8, -2.2], look: [.95, 1.95, -4.75], fov: 40 }, { at: .4, glide: 70, pos: [2.9, 2.1, -3.3], look: [.3, 1.75, -4.4], fov: 46 }], lt, t); }, { light: { door: 6 } });
-// E25 "ผมไม่เคยคิดจะควบคุมเขาตั้งแต่แรก": the camera circles the two of them
-HS('E25', 62.34, 'cut', (lt, t) => { MIND = 2.0; put(AR(), HIDE, AREN(lt, 'sly', { ry: 70 })); put(TL(), HIDE, live(lt, 31, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: 'suspicious' }, .6));
-  const a = -.9 + 1.5 * U(lt, 2.6, eSine), c = [.2, 1.7, -4.85]; camK(HIDE, [{ at: 0, pos: [c[0] + 3.0 * Math.sin(a), 1.7, c[2] + 3.0 * Math.cos(a)], look: c, fov: 40 }], lt, t, { push: 0 }); });
-// E26 "ผมหยิบกระดาษแผ่นหนึ่งออกมา / แผนที่ทั้งเมือง": the folded paper from his coat, opened on the table
-HS('E26', 64.92, 'cut', (lt, t) => { MIND = 2.0; const take = U(lt - .2, .6), open = U(lt - 1.3, .8); guests(lt, t); crew(lt, t, { look: true });
-  put(AR(), HIDE, AREN(lt, 'calm', { lean: 12 * open, hR: lp([.2, .5, .25], [.25, .3, .45], take), head: [10 * open, 0, 0] }));
-  if (open < .05) { FOLD.visible = take > 0; FOLD.position.copy(hw(AR(), 1)); } else { MAP.visible = true; MAPP.scale.set(Math.max(.15, open), Math.max(.15, eOut(open)), 1); }
-  camK(HIDE, [{ at: 0, pos: [.9, 2.3, -2.75], look: [-.15, 1.3, -4.4], fov: 44 }, { at: .4, glide: 70, pos: [.6, 2.5, -2.9], look: [0, 1.05, -3.75], fov: 42 }], lt, t); }, { light: { door: 6 } });
-// E27 "พร้อมจุดสีแดง ทุกที่ที่ความขัดแย้งกำลังจะระเบิด": top-down on the map; red dots appear one by one, the last pulses on "ระเบิด"
-HS('E27', 68.2, 'cut', (lt, t) => { MIND = 0; MAP.visible = true; const tb = wt('ระเบิด', 71.6) - 68.2;
-  DOTS.forEach((d, i) => { const at = .15 + i * (tb - .15) / (DOTS.length - 1); d.visible = lt > at; const a = lt - at; d.scale.setScalar(a > 0 ? 1 + .6 * Math.exp(-a * 6) * (i === DOTS.length - 1 ? 2.5 : 1) : 1);
-    d.userData.ring.material.opacity = a > 0 ? .7 * Math.max(0, 1 - a * .8) : 0; d.userData.ring.scale.setScalar(1 + a * 2.5); });
-  camK(HIDE, [{ at: 0, pos: [0, 2.7, -3.52], look: [0, 1.13, -3.55], fov: 44 }, { at: .1, glide: 40, pos: [.04, 2.45, -3.53], look: [0, 1.13, -3.55], fov: 42 }], lt, t, { kick: [[tb, .7]] }); });
-// E28 "พวกคุณคิดว่าผมกำลังสร้างกองทัพเหรอ": Aren looks up from the map at the four of them
-HS('E28', 72.06, 'cut', (lt, t) => { MIND = 2.0; MAP.visible = true; DOTS.forEach(d => d.visible = true); guests(lt, t);
-  put(AR(), HIDE, AREN(lt, 'calm', { lean: 8 * (1 - U(lt, .6)), talk: talkAt(t) }));
-  camK(HIDE, [{ at: 0, pos: [-.4, 1.85, -1.3], look: [-.2, 1.6, -4.85], fov: 36 }, { at: .2, glide: 40, pos: [-.4, 1.82, -1.5], look: [-.2, 1.62, -4.85], fov: 33 }], lt, t); }, { light: { door: 6 } });
-// E29 "เปล่า": Aren close / "ผมกำลังทำให้ทุกฝ่ายในเมืองนี้ หันมาสู้กันเอง": through the window, red flares wake across the city
-HS('E29', 74.94, 'cut', (lt, t) => { const c = .8; if (lt < c) { MIND = 1.6; put(AR(), HIDE, AREN(lt, 'sly', { talk: talkAt(t) }));
-    camK(HIDE, [{ at: 0, pos: [-.4, 1.62, -2.45], look: [-.2, 1.66, -4.85], fov: 34 }], lt, t, { push: .3 }); return; }
-  MIND = 0; SKYL.material.opacity = 1; FLARES.forEach((f, i) => { const a = lt - c - .3 - i * .36; f.material.opacity = a > 0 ? (.75 + .25 * Math.sin(NOW * 7 + i)) * clamp(a * 3) : 0; f.scale.setScalar(1.6 * (1 + .5 * Math.exp(-Math.max(0, a) * 4))); });
-  camK(HIDE, [{ at: c, pos: [0, 1.9, -8.7], look: [0, 3.2, -22], fov: 52 }, { at: c + .1, glide: 100, pos: [0, 2.0, -9.2], look: [-1, 3.0, -22], fov: 46 }], lt, t); });
-// E30 "โนอาห์มองแผนที่ แล้วเงยหน้าขึ้น / แกจะเริ่มเมื่อไร": Noah looks down at the map, then up at Aren and asks
-HS('E30', 79.14, 'cut', (lt, t) => { MIND = 1.9; MAP.visible = true; DOTS.forEach(d => d.visible = true); const up = wt('เงยหน้าขึ้น', 80.7) + .3 - 79.14;
-  guests(lt, t, { noah: live(lt, 9, { p: [P5.noah[0], FL, P5.noah[1]], ry: 180, ex: lt < up ? 'focused' : 'suspicious', head: [lt < up ? 11 : 11 - 19 * U(lt - up, .4), 0, 0], talk: say(t, 82.0, 83.2) }, .8) });
-  camK(HIDE, [{ at: 0, pos: [-.1, 1.42, -4.9], look: [.2, 1.6, -2.25], fov: 38 }, { at: .2, glide: 50, pos: [0, 1.44, -4.7], look: [.2, 1.68, -2.25], fov: 36 }], lt, t); }, { light: { door: 6 } });
-// E31 "มันเริ่มไปแล้ว": Aren to camera; behind him, through the window, the first red light bursts over the city
-HS('E31', 83.44, 'cut', (lt, t) => { MIND = 1.7; SKYL.material.opacity = 1; put(AR(), HIDE, AREN(lt, 'sly', { talk: talkAt(t) }));
-  FLARES.forEach((f, i) => { f.material.opacity = .8; f.scale.setScalar(1.6); }); const b = lt - .9; if (b > 0) { const f = FLARES[4]; f.scale.setScalar(1.6 + 5 * eOut(clamp(b / .6))); f.material.opacity = 1 - .5 * clamp(b / 1.5); }
-  camK(HIDE, [{ at: 0, pos: [-.1, 1.62, -2.2], look: [-.2, 1.7, -4.85], fov: 38 }, { at: .1, glide: 60, pos: [-.15, 1.63, -2.45], look: [-.2, 1.72, -4.85], fov: 35 }], lt, t); });
+// X01 "ถ้าผมต้องสู้กับผู้ชายคนนี้ตรง ๆ… ผมตายแน่": Aren's face, calm; Zero's long shadow with a sword glint behind him
+S('X01', 0, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.8; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1], ry: 170, ex: lt < 2.6 ? 'calm' : 'focused' }, .7));
+  put(ZR(), STREET, ZP(lt, { p: [0, .18, ZZ - 1.2], ry: 0, ex: 'stoic' })); swordAt(ZR(), 20, 1); SGL.material.opacity = .4 + .4 * Math.sin(lt * 5);
+  camK(STREET, [{ at: 0, pos: [-.7, 1.6, AZ1 - 2.2], look: [0, 1.62, AZ1], fov: 34 }, { at: .1, glide: 100, pos: [-.5, 1.62, AZ1 - 1.8], look: [0, 1.64, AZ1], fov: 31 }], lt, t); }, { push: 0 });
+// X02 "ชื่อของเขาคือเซโร่": Zero from low, the name appears
+S('X02', 4.42, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.2; put(ZR(), STREET, ZP(lt, { ex: 'stoic' })); swordAt(ZR(), 15, 1);
+  const n = U(lt - .3, .5); if (n > 0) bigWord && 0; camK(STREET, [{ at: 0, pos: [-1.8, .6, ZZ + 4.2], look: [0, 1.7, ZZ], fov: 42 }, { at: .1, glide: 50, pos: [-1.0, .75, ZZ + 3.4], look: [0, 1.75, ZZ], fov: 38 }], lt, t); }, { push: 0 });
+// X03 "นักดาบที่ตัดผ่านได้ทุกสิ่ง ถึงระดับอะตอม": a steel pipe parts cleanly; sparkles at the cut (atoms)
+S('X03', 6.08, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.4; const k = U(lt - 1.2, .7); split(PIPE, STREET, [.4, .18, -10.5], k, .22, .1); cutFlash(STREET, [.4, 1.0, -10.5], lt - 1.2, 1.1);
+  if (lt > 1.2) for (let i = 0; i < 6; i++) sparkAt(STREET.localToWorld(V(.4 + (hs(i) - .5) * .2, .9 + hs(i + 5) * .3, -10.5)), 1 - clamp((lt - 1.2) / 1.6), .5);
+  camK(STREET, [{ at: 0, pos: [1.3, 1.2, -9.2], look: [.4, 1.0, -10.5], fov: 34 }, { at: .1, glide: 90, pos: [1.0, 1.05, -9.6], look: [.4, 1.0, -10.5], fov: 28 }], lt, t, { kick: [[1.2, .6]] }); }, { push: 0 });
+// X04 "ไม่มีเกราะไหนกันได้": an armour plate parts
+S('X04', 10.3, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.4; const k = U(lt - .5, .5); split(PLATE, STREET, [-.3, 1.0, -10.5], k, .3, .05); cutFlash(STREET, [-.3, 1.28, -10.5], lt - .5, .6);
+  camK(STREET, [{ at: 0, pos: [-.3, 1.5, -9.1], look: [-.3, 1.28, -10.5], fov: 32 }, { at: .1, glide: 60, pos: [-.3, 1.38, -9.5], look: [-.3, 1.28, -10.5], fov: 28 }], lt, t, { kick: [[.5, .5]] }); }, { push: 0 });
+// X05 "ไม่มีอาวุธไหนรับคมดาบเขาได้": a steel bar parted in a block
+S('X05', 11.92, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.4; const k = U(lt - 1.6, .5); split(BAR, STREET, [.1, .18, -10.5], k, .2, .08); cutFlash(STREET, [.1, .8, -10.5], lt - 1.6, .8);
+  camK(STREET, [{ at: 0, pos: [-.9, 1.1, -9.0], look: [.1, .8, -10.5], fov: 34 }, { at: .1, glide: 80, pos: [-.6, 1.0, -9.4], look: [.1, .8, -10.5], fov: 30 }], lt, t, { kick: [[1.6, .5]] }); }, { push: 0 });
+// X06 "และที่สำคัญ…": Aren
+S('X06', 14.82, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.7; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ0], ry: 170, ex: 'suspicious' }, .8));
+  camK(STREET, [{ at: 0, pos: [.55, 1.62, AZ0 - 2.2], look: [0, 1.62, AZ0], fov: 34 }, { at: .1, glide: 40, pos: [.4, 1.62, AZ0 - 1.8], look: [0, 1.64, AZ0], fov: 31 }], lt, t); }, { push: 0 });
+// X07 "เขาไม่เคยเข้าร่วมกับกลุ่มไหนเลย": Zero alone at the end of the empty street, rain
+S('X07', 15.82, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.6; put(ZR(), STREET, ZP(lt)); swordAt(ZR(), 15, 1);
+  camK(STREET, [{ at: 0, pos: [1.2, 2.4, -3.6], look: [0, 1.4, ZZ], fov: 46 }, { at: .2, glide: 120, pos: [.5, 1.9, -5.2], look: [0, 1.5, ZZ], fov: 40 }], lt, t); }, { push: 0 });
+// X08 "ผมเดินเข้าไปหาเขา": Aren walks toward Zero, seen from behind
+S('X08', 18.98, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.4; put(AR(), STREET, { ...AP(t), ex: 'calm' }); put(ZR(), STREET, ZP(lt)); swordAt(ZR(), 15, 1);
+  camK(STREET, [{ at: 0, pos: [-.5, 1.5, AZ0 + 3.2], look: [0, 1.5, AZ0 - 2.5], fov: 40 }, { at: .1, glide: 60, pos: [-.3, 1.4, AZ0 + 1.2], look: [0, 1.5, AZ0 - 4.5], fov: 38 }], lt, t); }, { push: 0 });
+// X09 "เขาชักดาบออกมาแค่นิดเดียว": Zero's hand, the blade shows a hand's width, a flash
+S('X09', 20.34, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.4; put(ZR(), STREET, ZP(lt, { ex: 'stoic' })); const d = U(lt - .5, .25); swordAt(ZR(), 160 - 70 * d, .1 + .12 * d); tintAt('#dfe8ff', Math.max(0, .35 * (1 - (lt - .75) * 3)) * (lt > .7 ? 1 : 0));
+  camK(STREET, [{ at: 0, pos: [-.7, 1.25, ZZ + 1.9], look: [.2, 1.1, ZZ], fov: 36 }, { at: .1, glide: 50, pos: [-.5, 1.2, ZZ + 1.6], look: [.2, 1.1, ZZ], fov: 30 }], lt, t, { kick: [[.75, .7]] }); }, { push: 0 });
+// X10 "พื้นคอนกรีตตรงหน้าผม แยกเป็นสองซีกทันที": a crack runs across the concrete toward the camera and opens; dust
+S('X10', 23.0, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.0; const r = eOut(clamp((lt - .4) / .5)), o = U(lt - .6, 1.4);
+  FLOORCRACK.visible = FLOORCRACKD.visible = true; const L = 7.5 * r; for (const m of [FLOORCRACK, FLOORCRACKD]) { m.scale.set(m === FLOORCRACK ? 1 + 1.2 * o : .5 + 2.2 * o, L, 1); m.position.copy(STREET.localToWorld(V(0, .22, -11.3 - L / 2 + 1))); } FLOORCRACK.material.opacity = .9 * (1 - .4 * o);
+  dustAt(STREET.localToWorld(V(0, .3, -9.6)), (lt - .5) / 1.4, 1.4);
+  put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1 - 1.9], ry: 175, ex: 'shocked' }, .6));
+  camK(STREET, [{ at: 0, pos: [-1.0, 1.1, -7.7], look: [0, .2, -11.4], fov: 46 }, { at: .1, glide: 60, pos: [-.7, .9, -8.3], look: [0, .2, -11.8], fov: 42 }], lt, t, { kick: [[.45, .9]] }); }, { push: 0 });
+// X11 "พูดมา… ก่อนที่ฉันจะเปลี่ยนใจ": Zero speaks, low and close; the crack glows below him
+S('X11', 26.76, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(ZR(), STREET, ZP(lt, { ex: 'angry', talk: say(t, 26.76, 29.1) })); swordAt(ZR(), 15, 1);
+  camK(STREET, [{ at: 0, pos: [-.55, 1.2, ZZ + 2.9], look: [0, 1.7, ZZ], fov: 38 }, { at: .2, glide: 40, pos: [-.4, 1.25, ZZ + 2.6], look: [0, 1.74, ZZ], fov: 34 }], lt, t); }, { push: 0 });
+// X12 "ผมมองดาบในมือเขา": the sword close, Aren's reflection in the blade
+S('X12', 29.5, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.0; put(ZR(), STREET, ZP(lt)); swordAt(ZR(), 12 + 3 * Math.sin(lt * 2), 1);
+  camK(STREET, [{ at: 0, pos: [-.6, 1.5, ZZ + 1.9], look: [.15, 1.35, ZZ], fov: 36 }, { at: .1, glide: 40, pos: [-.5, 1.4, ZZ + 1.5], look: [.15, 1.3, ZZ], fov: 30 }], lt, t); }, { push: 0 });
+// X13 "ผมไม่ได้มาขอให้คุณช่วย / ผมแค่อยากรู้ว่า": Aren, calm
+S('X13', 31.42, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.7; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1], ry: 170, ex: 'calm', talk: say(t, 31.42, 34.7) }, .8));
+  camK(STREET, [{ at: 0, pos: [-.6, 1.62, AZ1 - 2.3], look: [0, 1.62, AZ1], fov: 34 }, { at: .2, glide: 50, pos: [-.4, 1.64, AZ1 - 1.9], look: [0, 1.64, AZ1], fov: 31 }], lt, t); }, { push: 0 });
+// X14 "ใครสั่งให้คุณฆ่าคนในเขตตะวันตก": two-shot over Aren's shoulder, Zero's blade hand in frame
+S('X14', 34.94, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.0; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1], ry: 180, ex: 'focused', talk: say(t, 34.94, 37.5) }, .8)); put(ZR(), STREET, ZP(lt)); swordAt(ZR(), 15, 1);
+  camK(STREET, [{ at: 0, pos: [.9, 1.75, AZ1 + 1.7], look: [-.2, 1.6, ZZ + .6], fov: 36 }, { at: .2, glide: 60, pos: [.7, 1.72, AZ1 + 1.4], look: [-.1, 1.62, ZZ + .4], fov: 33 }], lt, t); }, { push: 0 });
+// X15 "ดวงตาของเซโร่ เปลี่ยนไปทันที": Zero's eyes, extreme close
+S('X15', 37.72, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 0.9; put(ZR(), STREET, ZP(lt, { ex: lt < .9 ? 'stoic' : 'shocked', head: [0, 0, 0] }));
+  camK(STREET, [{ at: 0, pos: [.3, 1.78, ZZ + 1.9], look: [0, 1.74, ZZ], fov: 30 }, { at: .1, glide: 40, pos: [.2, 1.76, ZZ + 1.5], look: [0, 1.75, ZZ], fov: 26 }], lt, t, { kick: [[.9, .6]] }); }, { push: 0 });
+// X16 "แกรู้เรื่องนั้นได้ยังไง": Zero speaks, tense
+S('X16', 40.64, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(ZR(), STREET, ZP(lt, { ex: 'angry', talk: say(t, 40.64, 42) })); swordAt(ZR(), 25, 1);
+  camK(STREET, [{ at: 0, pos: [-.7, 1.4, ZZ + 2.6], look: [0, 1.68, ZZ], fov: 36 }, { at: .2, glide: 40, pos: [-.5, 1.45, ZZ + 2.3], look: [0, 1.7, ZZ], fov: 32 }], lt, t); }, { push: 0 });
+// X17 "ผมไม่ตอบ": Aren says nothing, still
+S('X17', 42.28, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1], ry: 172, ex: 'stoic' }, .8));
+  camK(STREET, [{ at: 0, pos: [.5, 1.62, AZ1 - 2.1], look: [0, 1.62, AZ1], fov: 33 }], lt, t, { push: .3 }); }, { push: 0 });
+// X18 "เพราะคำถามที่สำคัญกว่าคือ … โดยไม่เคยถามว่าใครอยู่เบื้องหลัง": the camera circles Zero slowly; strings of rain behind him
+S('X18', 43.36, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.0; put(ZR(), STREET, ZP(lt, { ex: 'stoic' })); swordAt(ZR(), 15, 1);
+  const a = -.8 + 1.3 * U(lt, 8.3, eSine); camK(STREET, [{ at: 0, pos: [3.4 * Math.sin(a), 1.5, ZZ + 3.4 * Math.cos(a)], look: [0, 1.5, ZZ], fov: 38 }], lt, t, { push: 0 }); }, { push: 0 });
+// X19 "เซโร่กำดาบแน่น": the hand tightens on the grip
+S('X19', 52.06, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.0; put(ZR(), STREET, ZP(lt, { ex: 'angry' })); swordAt(ZR(), 15 + 4 * U(lt, .6), 1);
+  camK(STREET, [{ at: 0, pos: [-.5, 1.3, ZZ + 1.8], look: [.2, 1.25, ZZ], fov: 34 }, { at: .1, glide: 50, pos: [-.4, 1.28, ZZ + 1.5], look: [.2, 1.25, ZZ], fov: 28 }], lt, t, { kick: [[.3, .4]] }); }, { push: 0 });
+// X20 "แกกำลังจะบอกว่า ฉันถูกหลอกงั้นเหรอ": Zero, angry, talks
+S('X20', 53.84, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(ZR(), STREET, ZP(lt, { ex: 'angry', talk: say(t, 53.84, 56.7) })); swordAt(ZR(), 20, 1);
+  camK(STREET, [{ at: 0, pos: [.6, 1.45, ZZ + 2.6], look: [0, 1.7, ZZ], fov: 36 }, { at: .2, glide: 60, pos: [.4, 1.5, ZZ + 2.2], look: [0, 1.72, ZZ], fov: 32 }], lt, t); }, { push: 0 });
+// X21 "ผมไม่ได้บอกอะไรเลย / คุณต่างหากที่เริ่มสงสัย": Aren, deadpan then a sly line
+S('X21', 56.92, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1], ry: 172, ex: lt < 1.6 ? 'stoic' : 'sly', talk: say(t, 56.92, 60.6) }, .8));
+  camK(STREET, [{ at: 0, pos: [-.5, 1.62, AZ1 - 2.2], look: [0, 1.62, AZ1], fov: 34 }, { at: .3, glide: 80, pos: [.5, 1.6, AZ1 - 1.9], look: [0, 1.64, AZ1], fov: 31 }], lt, t); }, { push: 0 });
+// X22 "ทันใดนั้น…": a flash of the blade
+S('X22', 60.84, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.8; put(ZR(), STREET, ZP(lt)); swordAt(ZR(), 15, 1); SGL.material.opacity = Math.min(1, lt * 1.2);
+  camK(STREET, [{ at: 0, pos: [.6, 1.0, ZZ + 3.2], look: [0, 1.5, ZZ], fov: 40 }, { at: .1, glide: 24, pos: [.3, .95, ZZ + 2.2], look: [0, 1.6, ZZ], fov: 34 }], lt, t); }, { push: 0 });
+// X23 "เซโร่ฟันดาบลงบนพื้น": the downward stroke, impact on the street
+S('X23', 62.08, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.0; const hit = .55, s = U(lt - .2, hit - .2, eIn); put(ZR(), STREET, ZP(lt, { ex: 'angry', lean: lt > .2 ? 24 * s : 0, hR: [.3, .5, .1 + .3 * s] }));
+  swordAt(ZR(), lt < .2 ? 15 : 15 + 160 * s, 1); if (lt > hit) { FLOORCRACK.visible = true; FLOORCRACK.material.opacity = Math.max(0, .9 - (lt - hit)); FLOORCRACK.scale.set(2.5, 6, 1); FLOORCRACK.position.copy(STREET.localToWorld(V(0, .22, ZZ + 3))); impactAt(STREET.localToWorld(V(0, .3, ZZ + .8)), (lt - hit) / .5, 1.3); dustAt(STREET.localToWorld(V(0, .3, ZZ + 1)), (lt - hit) / 1.4, 1.6); }
+  camK(STREET, [{ at: 0, pos: [-1.1, .9, ZZ + 3.4], look: [0, 1.2, ZZ], fov: 42 }, { at: .1, glide: 50, pos: [-.8, .7, ZZ + 2.8], look: [0, .9, ZZ + .6], fov: 38 }], lt, t, { kick: [[hit, 1.2]] }); }, { push: 0 });
+// X24 "แรงดาบผ่าอาคารด้านหลัง ออกเป็นสองท่อน": the building behind Zero parts from top to bottom; dust and debris
+S('X24', 64.26, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.4; const k = eOut(clamp((lt - .4) / 2.4)); split(BLD, STREET, [0, .18, ZZ - 8], k, 1.7, .6); put(ZR(), STREET, ZP(lt, { ex: 'angry' })); swordAt(ZR(), 175, 1);
+  dustAt(STREET.localToWorld(V(0, 1.5, ZZ - 5.6)), (lt - .4) / 2.6, 3.2); if (lt > .4 && lt < 1.4) cutFlash(STREET, [0, 7, ZZ - 5.5], lt - .4, 2.6);
+  camK(STREET, [{ at: 0, pos: [-2.4, 1.0, ZZ + 4.6], look: [0, 6.5, ZZ - 8], fov: 62 }, { at: .1, glide: 90, pos: [-1.2, 1.2, ZZ + 3.4], look: [0, 6.0, ZZ - 8], fov: 58 }], lt, t, { kick: [[.4, 1.2]] }); }, { push: 0 });
+// X25 "ถ้าแกโกหก ฉันจะฆ่าแก": Zero, down on one knee of rage, close
+S('X25', 67.6, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(ZR(), STREET, ZP(lt, { ex: 'angry', talk: say(t, 67.6, 69.9) })); swordAt(ZR(), 150, 1);
+  camK(STREET, [{ at: 0, pos: [.7, 1.4, ZZ + 2.4], look: [0, 1.68, ZZ], fov: 36 }, { at: .2, glide: 40, pos: [.5, 1.45, ZZ + 2.1], look: [0, 1.7, ZZ], fov: 32 }], lt, t); }, { push: 0 });
+// X26 "ผมเดินผ่านเขาไปโดยไม่หันกลับ": Aren walks past Zero's shoulder and does not turn
+S('X26', 70.26, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.0; const u = clamp(lt / 2.2); put(ZR(), STREET, ZP(lt, { ex: 'angry', ry: 0 })); swordAt(ZR(), 160, 1);
+  put(AR(), STREET, { p: [.7, .18, lerp(ZZ + 1.8, ZZ - 2.4, eIO(u))], ry: 180, ex: 'calm', ...walkAlong(t, (x) => [.7, lerp(ZZ + 1.8, ZZ - 2.4, eIO(clamp((x - 70.26) / 2.2)))], { stride: .21, LK, s: AR().spec.s, t0: 70.26, id: 'aren' }) });
+  camK(STREET, [{ at: 0, pos: [-1.9, 1.5, ZZ + 3.0], look: [.3, 1.5, ZZ - .6], fov: 40 }, { at: .1, glide: 70, pos: [-1.6, 1.5, ZZ + 2.2], look: [.5, 1.5, ZZ - 1.6], fov: 38 }], lt, t); }, { push: 0 });
+// X27 "ถ้าผมโกหก คุณคงไม่เสียเวลาขู่ผมหรอก": Aren from behind as he walks away into the rain; Zero stands still
+S('X27', 72.44, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.6; put(ZR(), STREET, ZP(lt, { ex: 'stoic' })); swordAt(ZR(), 165, 1);
+  put(AR(), STREET, { p: [.7, .18, lerp(ZZ - 2.4, ZZ - 9, U(lt, 3.3, eIO))], ry: 180, ex: 'sly', ...walkAlong(t, (x) => [.7, lerp(ZZ - 2.4, ZZ - 9, eIO(clamp((x - 72.44) / 3.3)))], { stride: .21, LK, s: AR().spec.s, t0: 72.44, id: 'aren' }) });
+  camK(STREET, [{ at: 0, pos: [-.4, 1.5, ZZ + 2.4], look: [.4, 1.5, ZZ - 3], fov: 42 }, { at: .1, glide: 100, pos: [-.2, 1.7, ZZ + 3.4], look: [.5, 1.4, ZZ - 7], fov: 44 }], lt, t); }, { push: 0 });
+// X28 "วันนั้น ผมไม่ได้ได้พันธมิตรมา": Aren alone in the rain, the street empty behind
+S('X28', 76.16, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.0; put(AR(), STREET, live(lt, 1, { p: [0, .18, ZZ - 9.5], ry: 0, ex: 'calm' }, .8));
+  camK(STREET, [{ at: 0, pos: [.8, 1.55, ZZ - 6.8], look: [0, 1.6, ZZ - 9.5], fov: 36 }, { at: .2, glide: 90, pos: [.4, 1.6, ZZ - 7.4], look: [0, 1.62, ZZ - 9.5], fov: 33 }], lt, t); }, { push: 0 });
+// X29 "ผมแค่สร้างศัตรูที่อันตรายที่สุด ให้ใครบางคน": Zero's silhouette, the half-split building behind, his eyes red-lit
+S('X29', 79.02, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 2.4; split(BLD, STREET, [0, .18, ZZ - 8], 1, 1.7, .6); put(ZR(), STREET, ZP(lt, { ex: 'angry' })); swordAt(ZR(), 165, 1); lightAt(STREET.localToWorld(V(0, 1.7, ZZ + .6)), '#ff2a3a', 1.4, .8);
+  camK(STREET, [{ at: 0, pos: [-1.2, .9, ZZ + 5.4], look: [0, 1.7, ZZ], fov: 46 }, { at: .1, glide: 110, pos: [-.4, 1.0, ZZ + 4.2], look: [0, 1.9, ZZ], fov: 40 }], lt, t); }, { push: 0 });
+// X30 "และผมได้เบาะแสสำคัญมาหนึ่งอย่าง": Aren's face, the clue clicks into place
+S('X30', 83.16, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 1.6; put(AR(), STREET, live(lt, 1, { p: [0, .18, AZ1], ry: 170, ex: lt < 1.2 ? 'focused' : 'sly' }, .8));
+  camK(STREET, [{ at: 0, pos: [-.5, 1.62, AZ1 - 2.2], look: [0, 1.62, AZ1], fov: 34 }, { at: .2, glide: 60, pos: [-.3, 1.63, AZ1 - 1.8], look: [0, 1.64, AZ1], fov: 30 }], lt, t); }, { push: 0 });
+// X31 "มีคนกำลังใช้นักโทษทั้งเมือง เป็นหนูทดลอง": the city from above, a grid of tiny figures running a maze under watching red eyes
+S('X31', 85.9, 'cut', STREET, (lt, t) => { p6reset(); streetLight(lt); MIND = 0; TOWER.visible = true; EYEG.visible = true;
+  camK(STREET, [{ at: 0, pos: [0, 5.5, -3.0], look: [0, 1.5, -14], fov: 50 }, { at: .1, glide: 160, pos: [0, 15, -3], look: [0, .5, -16], fov: 50 }], lt, t); }, { push: 0 });
 
 export function initShots(timing) { TM.env = timing.env; TM.vis = timing.vis; TM.caps = timing.caps; for (let i = 0; i < SHOTS.length; i++) SHOTS[i].t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : timing.end; }
 export function runShot(sh, t) { reset(t); sh.fn(t - sh.t0, t); }
 export const WHITEK = { k: 0 };
-export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(55); p5reset(); HIDE.visible = true; NOW = 55; hideLight({ door: 6 }); MIND = 0;
-  const m = o.mode || 'clash', at = (c, g, f) => look(V(...(o.cam || c)).add(HIDE.position), V(...(o.tgt || g)).add(HIDE.position), o.fov || f);
-  if (m === 'grin') {            // A EMOTIONAL: the tall man's grin fills the frame from below; Aren's spiky head small in the corner; red power rim
-    mono(.35); setRig({ ...RIG5.hide, rim: ['#ff2a3a', .9], rim2: ['#ff2a3a', .5], key: ['#ffc070', .5] });
-    put(AR(), HIDE, { p: [P5.aren[0], FL, P5.aren[1]], ry: 70, ex: 'calm' }); put(TL(), HIDE, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -110, ex: 'grinTeeth', head: [8, 0, 0] });
-    at([-.7, 1.35, -2.95], [.95, 2.12, -4.75], 40); return; }
-  if (m === 'map') {             // B MYSTERY: the map of red dots in the foreground, Aren's sly face above it in the lamp light, one red light outside
-    MAP.visible = true; DOTS.forEach((d, i) => { d.visible = true; d.scale.setScalar(i === 7 ? 1.8 : 1.2); d.userData.ring.material.opacity = .6; d.userData.ring.scale.setScalar(1.8); });
-    SKYL.material.opacity = 1; FLARES.forEach(f => { f.material.opacity = .85; f.scale.setScalar(2.2); });
-    put(AR(), HIDE, { p: [P5.aren[0], FL, P5.aren[1]], ry: 0, ex: 'sly', lean: 10, head: [8, 0, 0], hR: [.25, .3, .45], hL: [-.25, .3, .45] });
-    at([.1, 1.3, -2.75], [-.2, 1.62, -4.85], 50); return; }
-  // C SCALE + CLASH (default): the big man grins over Aren, the red thread meets the blue shield between them
-  mono(o.mono ?? .45);
-  put(AR(), HIDE, { p: [P5.aren[0], FL, P5.aren[1]], ry: 70, ex: o.aex || 'calm' }); put(TL(), HIDE, { p: [P5.tallC[0], FL, P5.tallC[1]], ry: -100, ex: o.tex || 'grinTeeth', lean: 14, head: [12, 0, 0] });
-  scene.updateMatrixWorld(true); clash(o.lt ?? .85, -.5, .6, 1.0, headW(AR(), .15), headW(TL(), .1));
-  at([-1.5, 1.35, -2.4], [.3, 2.25, -4.8], 46); } };
+export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(30); p6reset(); STREET.visible = true; ZC.zcAt(30, camera); ZC.streetAt(30); streetLight(0); MIND = 0;
+  put(ZR(), STREET, { p: [0, .18, ZZ], ry: 0, ex: 'angry' }); swordAt(ZR(), 160, 1); split(BLD, STREET, [0, .18, ZZ - 8], 1, 1.7, .6); put(AR(), STREET, { p: [-1.1, .18, ZZ + 3.6], ry: 200, ex: 'calm' });
+  const cm = o.cam || [-2.2, 1.3, ZZ + 8], g = o.tgt || [-.3, 2.0, ZZ - .5]; look(V(...cm).add(STREET.position), V(...g).add(STREET.position), o.fov || 46); rain3d(STREET, 30, .5); } };
 export const BENCH = { id: 'BENCH', t0: 0, fn: (lt, t, o = {}) => { reset(0); if (o.roof) { ZC.ROOF.visible = true; ZC.roofAt(3); alleyLight(); setRig(RIGS.alley); put(GM(), ZC.ROOF, { p: [0, 0, -6.2], ry: 180, ex: 'evil' }); const c = o.cam, g = o.tgt; look(V(...c).add(ZC.ROOF.position), V(...g).add(ZC.ROOF.position), o.fov || 50); ZC.zcLate(3, camera); return; } STREET.visible = true; streetLight(0); if (o.rig) setRig({ ...RIGS.street, ...o.rig }); const ids = ['aren', 'guard', 'fire', 'strong', 'thug1', 'thug2', 'thug3', 'gunman'];
   if (o.act) { const L = o.act, n = L.length, sp = o.sp ?? .85; ids.forEach((id) => put(CHARS[id], STREET, { p: [0, -50, -30], visible: false }));
     L.forEach((a, i) => { const id = o.who ? o.who[i % o.who.length] : ids[i % ids.length]; const pz = o.beats ? perform(o.lt, o.beats, { seed: i }) : typeof a === 'string' && POSES[a] && !o.faceOnly ? perform(5, [[0, a]], { seed: i, still: true }) : a.includes('|') ? { ex: a.split('|')[0], talk: a.split('|')[1] } : { ex: a };
