@@ -88,6 +88,16 @@ hit('scream_long_51', I[34] + .8, 'mid', dur=2.4, lpf_hz=2400, rev=.6); hit('sus
 hit('heartbeat_m01', I[43] + .4, 'small', dur=2.4); hit('reverse_whoosh_n01', I[46] - .3, 'mid', dur=1.0); hit('radio_m01', I[47] + .3, 'small', dur=2.4, lpf_hz=3000)
 hit('click_n01', I[48] + .2, 'mid', dur=.3); hit('scream_72', I[48] + .6, 'mid', dur=1.4, rev=.3); hit('click_26', I[49] + 2.0, 'mid', dur=.3); hit('door_m01', I[51] + .2, 'small', dur=.8)
 hit('whoosh_n01', I[52] - .2, 'mid', dur=.8); hit('hit_dramatic_10', I[52] + .4, 'big', dip=True, rev=.3); hit('click_n01', I[53] + .2, 'small', dur=.3)
+# kit audio targets (docs/07 6): ~8 hits per 10 s, whooshes on about 1 in 3 camera moves (station glides happen at caption chunks, see block2 STN)
+CAPS = [c[0] for c in T['caps']]; ST = []
+for i in range(len(I)):
+    t0, t1, last = I[i], E(i), I[i]
+    for tc in CAPS:
+        if tc < t0 + 1.2 or tc > t1 - .9 or tc - last < 1.3: continue
+        ST.append(tc); last = tc
+for k, tc in enumerate(ST):
+    if k % 3 == 0: hit(['whoosh_soft_n01', 'swish_n01', 'whoosh_n02'][k % 3 if k % 3 else (k // 3) % 3], tc - .08, 'small', dur=.5, lpf_hz=5000, pan=(.15 if k % 2 else -.15))
+print('station whooshes', len(ST[::3]), 'of', len(ST), 'stations')
 hit('scream_long_51', I[57] + .3, 'small', dur=2.2, lpf_hz=1800, rev=.8); hit('siren_m02', I[59] + .5, 'small', dur=3.5, lpf_hz=3000)
 duck = 1 - .3 * np.clip(env * 2.5, 0, 1)
 bus = np.stack([vo, vo]) * .9 + BED * duck * QUIET + B

@@ -28,14 +28,15 @@ const RIGP = {
   interro: { dir: [0, 1, .2], cel: .6, base: 1.0, key: ['#fff0d0', .5], keySide: -1, fill: ['#3a4050', .2], top: ['#fff6e0', .2], rim: ['#9fb4ff', .35], rimDir: [1, .3], rim2: ['#ffcf90', .2], shadow: .22, rimW: .007 },
   lab: { dir: [-.3, .6, .7], cel: .58, base: 1.0, key: ['#9fc8ff', .42], keySide: -1, fill: ['#2a3a6a', .24], top: ['#d8e8ff', .12], rim: ['#7fd8ff', .5], rimDir: [1, .3], rim2: ['#ffcf90', .3], shadow: .16, rimW: .007 } };
 let FLASH = 0;
+const GRADE = { manor: [1.7, 2.6], bedroom: [1.75, 2.3], interro: [1.45, 2.0], lab: [1.62, 2.2] };   // [exposure lift, ambient fill]
 function setLight(key) {
-  const R = SETS[key].root, W = (x, y, z) => R.localToWorld(V(x, y, z));
+  const R = SETS[key].root, W = (x, y, z) => R.localToWorld(V(x, y, z)); POST.lift = GRADE[key][0] * (FLASH > .5 ? .92 : 1); POST.vig = .24; POST.sat = 1.32;
   setRig(key === 'bedroom' && FLASH > .5 ? RIGP.flash : RIGP[key]);
-  if (key === 'manor') { nightCity({ top: '#04081a', mid: '#0c1636', hor: '#1e2c5a', glow: '#3a4a8a', glowAmt: .1, cloud: '#141c3a', hemiI: 1.5, sunI: .2, fog: '#10182e', fogN: 18, fogF: 75, stars: .1, moon: .5 });
+  if (key === 'manor') { nightCity({ top: '#04081a', mid: '#0c1636', hor: '#1e2c5a', glow: '#3a4a8a', glowAmt: .1, cloud: '#141c3a', hemiI: GRADE.manor[1], sunI: .3, fog: '#16224a', fogN: 18, fogF: 75, stars: .1, moon: .5 });
     neonPt(0, W(0, 3.4, -7.6), '#ffd9a0', 6, 10); const a = POL.userData.r ?? .5; neonPt(1, W(6.4, 2.2, 8.8), '#ff2a3a', 4 * a, 12); neonPt(2, W(5.8, 2.2, 9.2), '#2a6aff', 4 * (1 - a), 12); }
-  else if (key === 'bedroom') { nightCity({ hemiI: FLASH > .5 ? 1.1 : 1.3, sunI: .1, fog: '#0c0e18', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(-1.45, 1.2, -2.6), '#ffcf90', 4.5, 6); neonPt(1, W(-3.6, 2.0, -.6), '#7a9aff', 3, 7); neonPt(2, W(1.45, .9, -2.4), '#ffcf90', 0, 3); }
-  else if (key === 'interro') { nightCity({ hemiI: 1.3, sunI: .1, fog: '#0c0e14', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .2 }); neonPt(0, W(0, 2.2, -.4), '#fff0d0', 9, 6); neonPt(1, W(0, 1.6, -2.3), '#7a9aff', 1.5, 5); }
-  else { nightCity({ hemiI: 1.3, sunI: .1, fog: '#0a0c14', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(0, 1.75, -2.6), '#7fb8ff', 6, 7); neonPt(1, W(1.5, 1.4, -2.0), '#ffcf90', 3, 5); }
+  else if (key === 'bedroom') { nightCity({ hemiI: GRADE.bedroom[1] * (FLASH > .5 ? .85 : 1), sunI: .15, fog: '#141a30', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(-1.45, 1.2, -2.6), '#ffcf90', 4.5, 6); neonPt(1, W(-3.6, 2.0, -.6), '#7a9aff', 3, 7); neonPt(2, W(1.45, .9, -2.4), '#ffcf90', 0, 3); }
+  else if (key === 'interro') { nightCity({ hemiI: GRADE.interro[1], sunI: .15, fog: '#141824', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .2 }); neonPt(0, W(0, 2.2, -.4), '#fff0d0', 9, 6); neonPt(1, W(0, 1.6, -2.3), '#7a9aff', 1.5, 5); }
+  else { nightCity({ hemiI: GRADE.lab[1], sunI: .15, fog: '#121a2e', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(0, 1.75, -2.6), '#7fb8ff', 6, 7); neonPt(1, W(1.5, 1.4, -2.0), '#ffcf90', 3, 5); }
   Wd.setShadowFocus(R.position.x, 1, R.position.z, 10); }
 
 // ---- the world that acts + is full (v9 / v9.1 kit)
@@ -94,15 +95,26 @@ const HOLDQ = [];   // put() resets a character's grip, so grips are queued here
 const holdP = (C, obj, kind, x = {}) => { const g = GRIP[kind]; obj.visible = true; HOLDQ.push(() => { C._hold = { ...(C._hold || {}), R: { obj, off: g.off || [0, -.02, 0], rot: g.rot || [0, 0, 0], mass: g.mass ?? .25, dirT: g.dirT, edgeT: g.edgeT, hang: g.hang, ...x } }; }); return { hR: x.hand || g.hand }; };
 const flushHolds = () => { HOLDQ.forEach(f => f()); HOLDQ.length = 0; };
 // HUD: the storyboard's yellow time cards, the flip clock, the flashback tint
+const FGALL = [];
+const fgPlant = (parent, col = '#2f5a34') => { const g = group({ parent }); mesh(new THREE.CylinderGeometry(.22, .17, .42, 14), toon('#7a4a30'), { p: [0, .21, 0], parent: g });
+  for (let i = 0; i < 11; i++) { const a = i * 2.4, h = .7 + (i % 5) * .26, L2 = mesh(new THREE.SphereGeometry(.22, 10, 8), toon(i % 2 ? col : '#3a6a3a'), { p: [Math.sin(a) * .2, h, Math.cos(a) * .2], s: [.55, 1.25, .22], parent: g }); L2.rotation.set(Math.cos(a) * .5, a, Math.sin(a) * .5); }
+  g.visible = false; FGALL.push(g); return g; };
+const fgLamp = (parent) => { const g = group({ parent }); mesh(new THREE.CylinderGeometry(.18, .2, .04, 14), toon('#2a2a30'), { p: [0, .02, 0], parent: g }); mesh(new THREE.CylinderGeometry(.018, .018, 1.7, 8), toon('#2a2a30'), { p: [0, .87, 0], parent: g });
+  mesh(new THREE.CylinderGeometry(.11, .2, .24, 16, 1, true), toon('#d8c8a0', { side: THREE.DoubleSide, emissive: '#ffcf80', ei: .25 }), { p: [0, 1.86, 0], parent: g }); g.visible = false; FGALL.push(g); return g; };
+const fgPost = (parent) => { const g = group({ parent }); mesh(rbox(.16, 1.5, .16), toon('#16161a'), { p: [0, .75, 0], parent: g }); mesh(new THREE.SphereGeometry(.1, 10, 8), toon('#16161a'), { p: [0, 1.56, 0], parent: g });
+  mesh(new THREE.PlaneGeometry(1.4, .09), basic('#ffffff', { map: tapeTex, side: THREE.DoubleSide, noInk: true }), { p: [.7, 1.05, 0], parent: g, cast: false }); g.visible = false; FGALL.push(g); return g; };
+const fgUnique = (g) => { g.traverse(m => { if (m.isMesh) m.material = m.material.clone(); }); return g; };
+const FGPOOL0 = { manor: [fgPost(MAN), fgPlant(MAN, '#24452a')], bedroom: [fgLamp(BED), fgPlant(BED)], interro: [fgPlant(INT, '#3a5a3a'), fgLamp(INT)], lab: [fgPlant(LAB), fgLamp(LAB)] };
+const FGPOOL = Object.fromEntries(Object.entries(FGPOOL0).map(([k, v]) => [k, v.map(fgUnique)]));
 const HUD = V9P.makeHUD(); let HS = {};
 const card = (txt, a, b) => (HS.cards = [...(HS.cards || []), [txt, a, b]]);
-function lsReset() { p4reset(); Object.values(SETS).forEach(s => { s.root.visible = false; }); HELD.forEach(o => { o.visible = false; }); for (const C of Object.values(CHARS)) C._hold = null;
+function lsReset() { p4reset(); Object.values(SETS).forEach(s => { s.root.visible = false; }); HELD.forEach(o => { o.visible = false; }); FGALL.forEach(o => { o.visible = false; }); for (const C of Object.values(CHARS)) C._hold = null;
   FLASH = 0; HS = {}; WAVEHI = 0; DECK.userData.play = 0; DECK.userData.cassette.visible = true; DECK2.userData.play = 0; PLUG.userData.on = 0; PLUG.userData.dial = undefined; BDOOR.userData.set(0); KEY.visible = true; RADIO.visible = false; SHEET.visible = true; }
-const STN = (t0, t1) => { const out = []; let last = t0; for (const tc of CAPT1) { if (tc < t0 + 1.6 || tc > t1 - 1.0 || tc - last < 1.6) continue; out.push(tc); last = tc; } return out; };
+const STN = (t0, t1) => { const out = []; let last = t0; for (const tc of CAPT1) { if (tc < t0 + 1.2 || tc > t1 - .9 || tc - last < 1.3) continue; out.push(tc); last = tc; } return out; };
 const PS = (id, t0, tr, key, fn, o = {}) => { const li = L1S.indexOf(t0), t1 = li >= 0 ? LE(li) : t0 + 3, side = li % 2 ? -1 : 1, so = { push: 0, rain: key === 'manor' ? .75 : 0, ...o };
   S(id, t0, tr, SETS[key].root, (lt0, t) => { lsReset(); CULL[key].reset(); CVON = o.split !== false; CVSIDE = side; CVEND = t1; SETS[key].root.visible = true; (TICK[key] || []).forEach(u => u(t)); fn(t - t0, t); flushHolds(); RAINX.length = 0; if (key === 'manor') for (const C of Object.values(CHARS)) { if (!(C.g && C.g.parent === MAN && C.g.visible)) continue; const w = C.g.getWorldPosition(V()), um = C._hold?.R && UMB.includes(C._hold.R.obj); RAINX.push([w.x, w.z, um ? .85 : .45, w.y + (um ? 2.6 : 2.0)]); } setLight(key); MOTES[key]?.(t); HUD.frame(t, HS); }, so); };
 const trackK = (C, off, o = {}) => { const p = C.g.position, y = o.y ?? 1.25; return [{ at: 0, pos: [p.x + off[0], off[1], p.z + off[2]], look: [p.x + (o.lx || 0), y, p.z + (o.lz || 0)], fov: o.fov ?? 46 }]; };
-const pp = (C, SET, lt, sd, p, ry, ex, x = {}) => put(C, SET, live(lt, sd, { p, ry, ex, ...x }, .7));
+const pp = (C, SET, lt, sd, p, ry, ex, x = {}) => put(C, SET, live(lt, sd, { p, ry, ex, ...((x.hR || x.hL || x.sitK || x.noAct || x.phase !== undefined) ? {} : MO(C, sd % 2 ? 'Idle_Talking_Loop' : 'Idle_Loop', lt + sd * .7, { loop: true })), ...x }, .7));
 const walkTo = (C, SET, t, t0, a, b, dur, ry, ex = 'calm', x = {}) => { const u = (q) => clamp((q - t0) / dur); put(C, SET, { p: [lerp(a[0], b[0], u(t)), 0, lerp(a[1], b[1], u(t))], ry, ex, ...walkAlong(t, (q) => [lerp(a[0], b[0], u(q)), lerp(a[1], b[1], u(q))], { stride: .21, LK, s: C.spec.s, t0, id: C.spec.id }), ...x }); };
 const seated = (C, SET, chair, lt, sd, ex, x = {}) => { const g = chair.position, ry = chair.rotation.y / D2R; put(C, SET, live(lt, sd, { ...V9.seatPut([g.x, g.z], ry, C.spec.s), sitK: 1, seat: chair.userData.seatH, ex, ...x }, .5)); };
 // people at the manor: officers at the gate, neighbours outside the fence under umbrellas
