@@ -7,7 +7,7 @@ LT = [round(i[0], 3) for i in T['islands']]
 s = s.replace("import { LK, CHARS,", "import { attachHeld, LK, CHARS,", 1)
 s = s.replace("import { camPlan } from './camplan.js';", "import { camPlan, wordTime } from './camplan.js';" + chr(10) + "import { loadSet } from './blendset.js';" + chr(10) + "import { loadMocap, mocapPose } from './mocap.js';", 1)
 a = s.index("// ===================================================================== v3 (studio v8)"); b = s.index("export function initShots")
-head = f"const L1S = {json.dumps(LT)}, TEND = {T['end']};\n"
+head = f"const L1S = {json.dumps(LT)}, TEND = {T['end']}, CAPT1 = {json.dumps([round(c[0], 3) for c in T['caps']])};\n"
 s = s[:a] + head + blk + "\n" + s[b:]
 c = s.index("export const COVER = "); d = s.index("export const BENCH = ")
 cover = """export const COVER = { id: 'COVER', t0: 0, fn: (lt, t, o = {}) => { reset(30); efReset(); MIND = 0; HALL.visible = true; PT.userData.set(o.pic || 'empty'); crowd(.5, o.crowdEx || 'surprised', { face: o.face ?? 180 });

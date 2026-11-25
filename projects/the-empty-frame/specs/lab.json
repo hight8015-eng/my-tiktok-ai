@@ -494,6 +494,282 @@
    "color": "#3a4a6a",
    "tag": "d2",
    "rough": 0.8
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "uvl_pole",
+   "r": 0.03,
+   "h": 1.7,
+   "pos": [
+    -1.15,
+    0.85,
+    -2.15
+   ],
+   "color": "#2a2a30",
+   "tag": "d3",
+   "seg": 8,
+   "group": "uvl"
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "uvl_base",
+   "r": 0.25,
+   "h": 0.05,
+   "pos": [
+    -1.15,
+    0.03,
+    -2.15
+   ],
+   "color": "#2a2a30",
+   "tag": "d3",
+   "seg": 14,
+   "group": "uvl"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "uvl_head",
+   "size": [
+    0.5,
+    0.14,
+    0.22
+   ],
+   "pos": [
+    -0.95,
+    1.72,
+    -2.15
+   ],
+   "color": "#3a2a5a",
+   "tag": "d3",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "group": "uvl"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "uvl_tube_emit",
+   "size": [
+    0.42,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    -0.95,
+    1.64,
+    -2.12
+   ],
+   "color": "#b07aff",
+   "tag": "d3",
+   "emit": 1.0,
+   "albedo": "#200a30",
+   "nobevel": true
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "canv1",
+   "size": [
+    0.9,
+    0.7,
+    0.05
+   ],
+   "pos": [
+    -3.86,
+    0.38,
+    1.3
+   ],
+   "color": "#e8dcc0",
+   "tag": "d3",
+   "rot": [
+    0,
+    90,
+    -8
+   ],
+   "group": "canv"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "canv2",
+   "size": [
+    0.7,
+    0.9,
+    0.05
+   ],
+   "pos": [
+    -3.84,
+    0.48,
+    2.1
+   ],
+   "color": "#d8c8a8",
+   "tag": "d3",
+   "rot": [
+    0,
+    90,
+    -6
+   ],
+   "group": "canv"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "canv3",
+   "size": [
+    1.0,
+    0.8,
+    0.05
+   ],
+   "pos": [
+    3.84,
+    0.43,
+    2.4
+   ],
+   "color": "#efe6cc",
+   "tag": "d3",
+   "rot": [
+    0,
+    -90,
+    7
+   ],
+   "group": "canv"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "sinkbench",
+   "size": [
+    1.4,
+    0.9,
+    0.6
+   ],
+   "pos": [
+    3.2,
+    0.45,
+    -3.05
+   ],
+   "color": "#4a4a52",
+   "tag": "d3",
+   "group": "sink"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "sink",
+   "size": [
+    0.6,
+    0.12,
+    0.4
+   ],
+   "pos": [
+    3.0,
+    0.92,
+    -3.0
+   ],
+   "color": "#c8ccd4",
+   "tag": "d3",
+   "group": "sink"
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "tap",
+   "r": 0.03,
+   "h": 0.3,
+   "pos": [
+    3.0,
+    1.06,
+    -3.2
+   ],
+   "color": "#c8c8d0",
+   "tag": "d3",
+   "seg": 8,
+   "group": "sink"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "jar0",
+   "r": 0.05,
+   "h": 0.16,
+   "pos": [
+    -3.25,
+    0.98,
+    -1.55
+   ],
+   "color": "#7ad0ff",
+   "tag": "d3",
+   "seg": 10,
+   "group": "jars"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "jar1",
+   "r": 0.05,
+   "h": 0.16,
+   "pos": [
+    -3.05,
+    0.98,
+    -1.55
+   ],
+   "color": "#ffd24a",
+   "tag": "d3",
+   "seg": 10,
+   "group": "jars"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "jar2",
+   "r": 0.05,
+   "h": 0.16,
+   "pos": [
+    -2.85,
+    0.98,
+    -1.55
+   ],
+   "color": "#9a7aff",
+   "tag": "d3",
+   "seg": 10,
+   "group": "jars"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "jar3",
+   "r": 0.05,
+   "h": 0.16,
+   "pos": [
+    -2.65,
+    0.98,
+    -1.55
+   ],
+   "color": "#ff6a4a",
+   "tag": "d3",
+   "seg": 10,
+   "group": "jars"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "jar4",
+   "r": 0.05,
+   "h": 0.16,
+   "pos": [
+    -2.45,
+    0.98,
+    -1.55
+   ],
+   "color": "#8ab17d",
+   "tag": "d3",
+   "seg": 10,
+   "group": "jars"
   }
  ],
  "practicals": [

@@ -151,6 +151,38 @@
    "albedo": "#0a0f20"
   },
   {
+   "kind": "box",
+   "name": "ceil_beam1",
+   "size": [
+    8,
+    0.22,
+    0.24
+   ],
+   "pos": [
+    0,
+    3.48,
+    -1.2
+   ],
+   "color": "#5a3c28",
+   "group": "rbeams"
+  },
+  {
+   "kind": "box",
+   "name": "ceil_beam2",
+   "size": [
+    8,
+    0.22,
+    0.24
+   ],
+   "pos": [
+    0,
+    3.48,
+    1.4
+   ],
+   "color": "#5a3c28",
+   "group": "rbeams"
+  },
+  {
    "kind": "asset",
    "name": "drawer_cabinet_1",
    "file": "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf",
@@ -215,7 +247,6 @@
     -1.2
    ],
    "color": "#6a2a2a",
-   "tag": "d2",
    "rough": 0.95
   },
   {
@@ -231,12 +262,29 @@
     0.004,
     -1.2
    ],
-   "color": "#c8a050",
-   "tag": "d2"
+   "color": "#c8a050"
   },
   {
    "kind": "asset",
    "name": "Shelf_01_3",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    -3.1,
+    0,
+    -3.25
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 2.2,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_4",
    "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
    "pos": [
     3.8264423076923078,
@@ -254,7 +302,7 @@
   },
   {
    "kind": "asset",
-   "name": "Shelf_01_4",
+   "name": "Shelf_01_5",
    "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
    "pos": [
     3.8264423076923078,
@@ -272,7 +320,7 @@
   },
   {
    "kind": "asset",
-   "name": "hanging_picture_frame_02_5",
+   "name": "hanging_picture_frame_02_6",
    "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
    "pos": [
     -1.6,
@@ -291,7 +339,7 @@
   },
   {
    "kind": "asset",
-   "name": "hanging_picture_frame_02_6",
+   "name": "hanging_picture_frame_02_7",
    "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
    "pos": [
     3.9,
@@ -310,7 +358,7 @@
   },
   {
    "kind": "asset",
-   "name": "painted_wooden_chair_02_7",
+   "name": "painted_wooden_chair_02_8",
    "file": "models/polyhaven/painted_wooden_chair_02/1k/painted_wooden_chair_02_1k.gltf",
    "pos": [
     0,
@@ -327,7 +375,7 @@
   },
   {
    "kind": "asset",
-   "name": "potted_plant_01_8",
+   "name": "potted_plant_01_9",
    "file": "models/polyhaven/potted_plant_01/1k/potted_plant_01_1k.gltf",
    "pos": [
     3.5,
@@ -345,7 +393,7 @@
   },
   {
    "kind": "asset",
-   "name": "office_notepads_9",
+   "name": "office_notepads_10",
    "file": "models/polyhaven/office_notepads/1k/office_notepads_1k.gltf",
    "pos": [
     -0.2,
@@ -362,7 +410,7 @@
   },
   {
    "kind": "asset",
-   "name": "ArmChair_01_10",
+   "name": "ArmChair_01_11",
    "file": "models/polyhaven/ArmChair_01/1k/ArmChair_01_1k.gltf",
    "pos": [
     2.5,
@@ -380,7 +428,25 @@
   },
   {
    "kind": "asset",
-   "name": "lantern_chandelier_01_11",
+   "name": "metal_trash_can_12",
+   "file": "models/polyhaven/metal_trash_can/1k/metal_trash_can_1k.gltf",
+   "pos": [
+    1.4,
+    0,
+    -2.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.42,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "lantern_chandelier_01_13",
    "file": "models/polyhaven/lantern_chandelier_01/1k/lantern_chandelier_01_1k.gltf",
    "pos": [
     0,
@@ -398,7 +464,7 @@
   },
   {
    "kind": "asset",
-   "name": "side_table_01_12",
+   "name": "side_table_01_14",
    "file": "models/polyhaven/side_table_01/1k/side_table_01_1k.gltf",
    "pos": [
     3.3,
@@ -416,7 +482,24 @@
   },
   {
    "kind": "asset",
-   "name": "desk_lamp_arm_01_13",
+   "name": "cardboard_box_01_15",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    3.072308732415375,
+    0,
+    2.786603503189566
+   ],
+   "rot": [
+    0,
+    205.52892827282437,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "desk_lamp_arm_01_16",
    "file": "models/polyhaven/desk_lamp_arm_01/1k/desk_lamp_arm_01_1k.gltf",
    "pos": [
     0.8,
@@ -434,7 +517,7 @@
   },
   {
    "kind": "asset",
-   "name": "clipboard_14",
+   "name": "clipboard_17",
    "file": "models/polyhaven/clipboard/1k/clipboard_1k.gltf",
    "pos": [
     0.3,
@@ -450,17 +533,127 @@
    "layer": 3
   },
   {
+   "kind": "box",
+   "name": "safe",
+   "size": [
+    0.72,
+    0.85,
+    0.62
+   ],
+   "pos": [
+    -1.75,
+    0.43,
+    -3.1
+   ],
+   "color": "#34343c",
+   "group": "safe"
+  },
+  {
+   "kind": "cyl",
+   "name": "safe_dial",
+   "r": 0.09,
+   "h": 0.05,
+   "pos": [
+    -1.75,
+    0.55,
+    -2.77
+   ],
+   "color": "#c8a050",
+   "axis": "z",
+   "seg": 16,
+   "group": "safe"
+  },
+  {
+   "kind": "box",
+   "name": "safe_handle",
+   "size": [
+    0.04,
+    0.2,
+    0.05
+   ],
+   "pos": [
+    -1.5,
+    0.45,
+    -2.77
+   ],
+   "color": "#c8a050",
+   "group": "safe"
+  },
+  {
+   "kind": "cyl",
+   "name": "coatr_pole",
+   "r": 0.035,
+   "h": 1.85,
+   "pos": [
+    -3.45,
+    0.93,
+    3.05
+   ],
+   "color": "#3a2416",
+   "seg": 8,
+   "group": "coatr"
+  },
+  {
+   "kind": "cyl",
+   "name": "coatr_base",
+   "r": 0.24,
+   "h": 0.05,
+   "pos": [
+    -3.45,
+    0.03,
+    3.05
+   ],
+   "color": "#3a2416",
+   "seg": 12,
+   "group": "coatr"
+  },
+  {
+   "kind": "box",
+   "name": "coatr_coat",
+   "size": [
+    0.36,
+    0.85,
+    0.14
+   ],
+   "pos": [
+    -3.35,
+    1.3,
+    3.05
+   ],
+   "color": "#6a5a48",
+   "rot": [
+    0,
+    0,
+    5
+   ],
+   "group": "coatr"
+  },
+  {
+   "kind": "cyl",
+   "name": "coatr_hat",
+   "r": 0.16,
+   "h": 0.12,
+   "pos": [
+    -3.4,
+    1.9,
+    3.05
+   ],
+   "color": "#3a2a20",
+   "seg": 12,
+   "group": "coatr"
+  },
+  {
    "kind": "asset",
-   "name": "book_encyclopedia_set_01_15",
+   "name": "book_encyclopedia_set_01_18",
    "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
    "pos": [
-    3.8264423076923078,
-    0.9,
-    -1.5467263063940278
+    -3.2449474602401818,
+    0.9900000000000001,
+    -3.249784791257368
    ],
    "rot": [
     0,
-    -87.92187647653117,
+    2.0781235234688307,
     0
    ],
    "height": 0.28,
@@ -471,16 +664,16 @@
   },
   {
    "kind": "asset",
-   "name": "book_encyclopedia_set_01_16",
+   "name": "book_encyclopedia_set_01_19",
    "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
    "pos": [
-    3.8264423076923078,
-    1.72,
-    -1.5467263063940278
+    -3.2449474602401818,
+    1.8920000000000001,
+    -3.2444042127173334
    ],
    "rot": [
     0,
-    -86.90498427934017,
+    3.095015720659825,
     0
    ],
    "height": 0.28,
@@ -491,12 +684,12 @@
   },
   {
    "kind": "asset",
-   "name": "book_encyclopedia_set_01_17",
+   "name": "book_encyclopedia_set_01_20",
    "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
    "pos": [
     3.8264423076923078,
     0.14,
-    1.353273693605972
+    -1.5467263063940278
    ],
    "rot": [
     0,
@@ -511,12 +704,12 @@
   },
   {
    "kind": "asset",
-   "name": "book_encyclopedia_set_01_18",
+   "name": "book_encyclopedia_set_01_21",
    "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
    "pos": [
     3.8264423076923078,
     0.36,
-    1.353273693605972
+    -1.5467263063940278
    ],
    "rot": [
     0,
@@ -531,12 +724,12 @@
   },
   {
    "kind": "asset",
-   "name": "book_encyclopedia_set_01_19",
+   "name": "book_encyclopedia_set_01_22",
    "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
    "pos": [
     3.8264423076923078,
     1.18,
-    1.353273693605972
+    -1.5467263063940278
    ],
    "rot": [
     0,
@@ -551,12 +744,12 @@
   },
   {
    "kind": "asset",
-   "name": "book_encyclopedia_set_01_20",
+   "name": "book_encyclopedia_set_01_23",
    "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
    "pos": [
     3.8264423076923078,
     2.0,
-    1.353273693605972
+    -1.5467263063940278
    ],
    "rot": [
     0,
@@ -571,7 +764,207 @@
   },
   {
    "kind": "asset",
-   "name": "binder_notebook_21",
+   "name": "book_encyclopedia_set_01_24",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.9,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -90.48020358378133,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_5",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_25",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    1.44,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -87.20145329597287,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_5",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_26",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    -3.2449474602401818,
+    0.9900000000000001,
+    -3.249784791257368
+   ],
+   "rot": [
+    0,
+    2.0781235234688307,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_27",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    -3.2449474602401818,
+    1.8920000000000001,
+    -3.2444042127173334
+   ],
+   "rot": [
+    0,
+    3.095015720659825,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_28",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.14,
+    -1.5467263063940278
+   ],
+   "rot": [
+    0,
+    -96.98936127906428,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_29",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.36,
+    -1.5467263063940278
+   ],
+   "rot": [
+    0,
+    -88.54464890451108,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_30",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    1.18,
+    -1.5467263063940278
+   ],
+   "rot": [
+    0,
+    -93.54939360537783,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_31",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    2.0,
+    -1.5467263063940278
+   ],
+   "rot": [
+    0,
+    -88.9897238294735,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_32",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    0.9,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -90.48020358378133,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_5",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_33",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    3.8264423076923078,
+    1.44,
+    1.353273693605972
+   ],
+   "rot": [
+    0,
+    -87.20145329597287,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_5",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "binder_notebook_34",
    "file": "models/polyhaven/binder_notebook/1k/binder_notebook_1k.gltf",
    "pos": [
     -0.6,
@@ -590,7 +983,7 @@
   },
   {
    "kind": "asset",
-   "name": "mantel_clock_01_22",
+   "name": "mantel_clock_01_35",
    "file": "models/polyhaven/mantel_clock_01/1k/mantel_clock_01_1k.gltf",
    "pos": [
     -0.8,
@@ -609,7 +1002,26 @@
   },
   {
    "kind": "asset",
-   "name": "vintage_oil_lamp_23",
+   "name": "mantel_clock_01_36",
+   "file": "models/polyhaven/mantel_clock_01/1k/mantel_clock_01_1k.gltf",
+   "pos": [
+    -1.75,
+    0.86,
+    -3.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.3,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_oil_lamp_37",
    "file": "models/polyhaven/vintage_oil_lamp/1k/vintage_oil_lamp_1k.gltf",
    "pos": [
     3.3,
@@ -639,8 +1051,39 @@
     0.815,
     -2.45
    ],
-   "color": "#8a1424",
-   "tag": "d2"
+   "color": "#8a1424"
+  },
+  {
+   "kind": "box",
+   "name": "paperstack1",
+   "size": [
+    0.32,
+    0.14,
+    0.24
+   ],
+   "pos": [
+    -3.4,
+    1.86,
+    -1.4
+   ],
+   "color": "#efe6cc",
+   "group": "papers"
+  },
+  {
+   "kind": "box",
+   "name": "paperstack2",
+   "size": [
+    0.3,
+    0.1,
+    0.22
+   ],
+   "pos": [
+    -3.4,
+    1.86,
+    0.6
+   ],
+   "color": "#e8dcc0",
+   "group": "papers"
   }
  ],
  "style": {

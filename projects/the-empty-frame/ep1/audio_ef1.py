@@ -91,6 +91,11 @@ hit('paper_n03', I[26] + .4, 'small', dur=.6); hit('paper_n04', I[26] + 1.4, 'sm
 hit('door_creak_m01', I[30], 'mid', dur=1.6, rev=.3); hit('click_n01', I[30] + .3, 'small', dur=.3); hit('reveal_m01', I[31] + 1.0, 'big', dip=True, dur=2.0); hit('shimmer_64', I[31] + 1.1, 'mid', dur=2.0); hit('door_m01', I[31] + 1.6, 'mid', dur=1.0)
 hit('suspense_hit_n01', I[32] + .2, 'mid', dur=1.6); hit('hit_dramatic_10', I[33] + .4, 'big', rev=.3, dip=True); hit('voice_react_44', I[34] + .5, 'small', dur=1.2)
 hit('lever_m01', I[36] + 1.2, 'mid', dur=.5); hit('boom_n02', I[36] + 1.3, 'mid', lpf_hz=500)
+# v3 (engine v9 props that act): chairs swivel and roll, doors open and shut, the Blender dust sheet is pulled off
+hit('door_m01', I[13] + .05, 'small', dur=1.0); hit('cloth_n01', I[18] + .7, 'small', dur=.6); hit('cloth_n02', I[19] + .4, 'small', dur=.6)
+hit('door_m01', I[26] + .05, 'small', dur=1.0); hit('door_m01', I[26] + 2.25, 'small', dur=.8, lpf_hz=3000); hit('swish_n01', I[26] + 2.35, 'small', dur=.7); hit('cloth_n02', I[27] + .7, 'small', dur=.7)
+hit('swish_n01', I[29] + 1.3, 'small', dur=.7); hit('cloth_n01', I[29] + 1.35, 'small', dur=.6)
+hit('whoosh_n01', I[31] + .45, 'mid', dur=.9); hit('cloth_n01', I[31] + .55, 'mid', dur=.9); hit('door_m01', I[31] + 1.55, 'mid', dur=1.0)
 hit('kwing_67', I[38] + .3, 'mid', dur=1.0); hit('keys_m01', I[40] + .8, 'small', dur=1.2); hit('mding_103', I[42] + 1.5, 'mid', dur=1.6)
 duck = 1 - .3 * np.clip(env * 2.5, 0, 1)
 bus = np.stack([vo, vo]) * .9 + BED * duck * QUIET + B

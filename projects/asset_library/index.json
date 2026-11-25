@@ -1012,5 +1012,16 @@
   ],
   "materials": 1,
   "src": "bronze_ray_statue_1k.gltf"
+ },
+ "models/polyhaven/street_lamp_02/1k/street_lamp_02_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   0.387,
+   1.675,
+   0.807
+  ],
+  "materials": 3,
+  "src": "street_lamp_02_1k.gltf"
  }
 }

@@ -14,7 +14,7 @@ from dress import Dresser, screen_wall, index
 import asset_lib as AL
 BLENDER = os.environ.get('BLENDER', 'E:/SteamLibrary/steamapps/common/Blender/blender.exe')
 DENS = {'low': .35, 'medium': .65, 'high': 1.0, 'ultra': 1.5}
-KINDS = {'place', 'rows', 'along_wall', 'scatter', 'ceiling', 'screens', 'box', 'on_surfaces'}
+KINDS = {'place', 'rows', 'along_wall', 'scatter', 'ceiling', 'screens', 'box', 'cyl', 'on_surfaces'}   # v9: cyl (r, h, axis, seg) passes through like box
 
 def validate(S):
     err = [f'missing {k}' for k in ('name', 'type', 'layers') if k not in S]
@@ -23,7 +23,7 @@ def validate(S):
     if S.get('density', 'high') not in DENS: err.append('density must be ' + '|'.join(DENS))
     for i, L in enumerate(S.get('layers', [])):
         if L.get('kind') not in KINDS: err.append(f'layer {i}: kind must be one of {sorted(KINDS)}')
-        if L.get('kind') not in ('screens', 'box') and not L.get('need'): err.append(f'layer {i}: needs "need"')
+        if L.get('kind') not in ('screens', 'box', 'cyl') and not L.get('need'): err.append(f'layer {i}: needs "need"')
     if err: sys.exit('SPEC INVALID: ' + '; '.join(err))
 
 class Resolver:
@@ -122,8 +122,8 @@ def build(S, fetch=True):
                             lx = x + iw / 2; lz = rr.uniform(-1, 1) * max(0, td / 2 - idp / 2 - .03); y = t['pos'][1] + v * th
                             dz.place(f, [t['pos'][0] + lx * cs + lz * sn, y, t['pos'][2] - lx * sn + lz * cs], t['rot'][1] + rr.uniform(-8, 8), hgt, collide=False, foot=False, on=t['name'], **meta)
                         x += iw + rr.uniform(.02, .12)
-        elif k == 'box':
-            O.append({'kind': 'box', **{q: v for q, v in L.items() if q not in ('kind', 'layer')}})
+        elif k in ('box', 'cyl'):
+            O.append({'kind': k, **{q: v for q, v in L.items() if q not in ('kind', 'layer', 'tag')}})
     r['lights'] = [{'name': f"light_p{i}", 'type': 'point', 'pos': p['pos'], 'color': p.get('color', '#ffd9a8'), 'power': p.get('power', 150), 'engine_power': p.get('engine_power', 1.2)} for i, p in enumerate(S.get('practicals', []))]
     r['cams'] = S.get('cams', [{'name': 'cam_door', 'pos': [0, 1.5, z1 - .8], 'look': [0, 1.3, z0_ + 1]}])
     return r
