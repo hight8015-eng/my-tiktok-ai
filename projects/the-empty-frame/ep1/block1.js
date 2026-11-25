@@ -7,30 +7,45 @@ import * as V9 from './v9.js'; import { sitMove } from './acting.js';
 // subject, then a fast glide (18-40 f) and a push-in (refs: ~6 camera moves per 10 s). Props between lens and subject are culled.
 let CV = 0, CVS = 1, CVT = 0, CVE = 1e9;
 const mv = (name, lt, t0, o) => { const m = moveAt(name, lt, t0, o); delete m.phase; delete m.still; return m; };
-const camK = (set, keys, lt, t, o = {}) => { const b0 = t - lt;
+// v4 camera (user: "movement not smooth, jerks in many scenes"; measured 92 one-frame jumps + 59 shots < 0.6 s in v2):
+// ONE continuous camera per narration line. Angle changes at the caption chunks are 34-frame smootherstep glides (no jump cuts),
+// each angle keeps drifting (slow arc + rise) until the next; the guard is analytic (continuous); culling is decided once per line.
+let CVON = true, CVSIDE = 1, CVEND = 1e9;
+const glideTo = (from, to, at, f) => ({ ...to, at, glide: f });
+function lineKeys(keys, b0, o) {
   let ks = keys.map(k => ({ ...k, glide: Math.max(18, Math.min(k.glide ?? 24, 40)) }));
-  if (CV > 0 && !o.noVar && !keys.some(k => typeof k.at === 'number' && k.at > .5)) { const lk = ks[ks.length - 1], [k0, k1] = V9.variantKeys(lk.pos, lk.look, lk.fov ?? 44, CV, CVS), a0 = CVT - b0; ks = [{ ...k0, at: a0 }, { ...k1, at: a0 + .04, glide: 26 }]; }
-  if (!o.noDrift && ks.every(k => typeof k.at === 'number')) { const lk = ks[ks.length - 1], ends = lk.at + (ks.length > 1 ? (lk.glide ?? 24) / 30 : 0), dur = CVE - b0 - ends;
-    if (dur > .5) { const rel = [lk.pos[0] - lk.look[0], lk.pos[2] - lk.look[2]], a = Math.atan2(rel[0], rel[1]) + CVS * .17, r = Math.hypot(...rel) * .94;
-      ks.push({ at: ends, glide: dur * 30, pos: [lk.look[0] + Math.sin(a) * r, lk.pos[1] + .22, lk.look[2] + Math.cos(a) * r], look: [...lk.look], fov: (lk.fov ?? 44) - 1.5, roll: (lk.roll ?? 0) * .5 }); } }
-  ks = ks.map(k => ({ ...k, at: typeof k.at === 'number' ? k.at + b0 : k.at, pos: keep(k.pos, k.look) }));
-  const kk = (o.kick || []).map(k => typeof k[0] === 'number' ? [k[0] + b0, k[1]] : k);
-  if (!o.punch && !o.noPunch) { const w = TM.caps.find(c => String(c[2]).includes('*') && c[0] >= b0 + .2 && c[0] < b0 + 3.5); if (w) o = { ...o, punch: { at: w[0], rate: .2, n: 24 } }; }
-  const c = camPlan({ keys: ks, push: o.push ?? .22, punch: o.punch, kick: kk, mode: o.mode }, lt, t, { caps: TM.caps });
-  const gd = camGuard(set, c.pos, c.look, o.near); c.pos = gd.p; c.fov = Math.min(64, 2 * Math.atan(Math.tan(Math.max(c.fov, 40) * Math.PI / 360) * gd.k) * 360 / Math.PI); look(V(...c.pos).add(set.position), V(...c.look).add(set.position), c.fov, c.roll);
-  const cr = CULL[Object.keys(SETS).find(k => SETS[k].root === set)]; if (cr) { const T = [V(...c.look).add(set.position)]; for (const C of Object.values(CHARS)) if (C.g && C.g.parent === set && C.g.visible) T.push(C.g.getWorldPosition(V()).add(V(0, 1.2 * (C.spec.s || .85), 0))); cr.test(camera.position, T); }
+  if (!ks.every(k => typeof k.at === 'number')) return ks;
+  const base = ks[ks.length - 1], authored = keys.some(k => typeof k.at === 'number' && k.at > .5);
+  const stn = (CVON && !o.noVar && !authored) ? STN(b0, CVEND).map(s => s - b0) : [], segEnd = [...stn, CVEND - b0];
+  const drift = (lk, from, to, j) => { const dur = to - from; if (dur < .5 || o.noDrift) return null; const rel = [lk.pos[0] - lk.look[0], lk.pos[2] - lk.look[2]], a = Math.atan2(rel[0], rel[1]) + CVSIDE * (j % 2 ? -.15 : .15), r = Math.hypot(...rel) * .95;
+    return { at: from, glide: dur * 30, pos: [lk.look[0] + Math.sin(a) * r, lk.pos[1] + .18, lk.look[2] + Math.cos(a) * r], look: [...lk.look], fov: (lk.fov ?? 44) - 1.2, roll: 0 }; };
+  const out = [...ks]; let end0 = base.at + (ks.length > 1 ? base.glide / 30 : 0); const d0 = drift(base, end0, segEnd[0], 0); if (d0) out.push(d0);
+  stn.forEach((s, j) => { const [, k1] = V9.variantKeys(base.pos, base.look, base.fov ?? 44, j + 1, CVSIDE); const kj = glideTo(null, k1, s, 34); out.push(kj); const dj = drift(kj, s + 34 / 30, segEnd[j + 1], j + 1); if (dj) out.push(dj); });
+  return out;
+}
+const camK = (set, keys, lt, t, o = {}) => { const b0 = t - lt;
+  const ks = lineKeys(keys, b0, o).map(k => ({ ...k, at: typeof k.at === 'number' ? k.at + b0 : k.at, pos: keep(k.pos, k.look) }));
+  const kk = (o.kick || []).map(k => typeof k[0] === 'number' ? [k[0] + b0, k[1] * .5] : k);
+  if (!o.punch && !o.noPunch) { const w = TM.caps.find(c => String(c[2]).includes('*') && c[0] >= b0 + .2 && c[0] < b0 + 3.5); if (w) o = { ...o, punch: { at: w[0], rate: .16, n: 30 } }; }
+  const plan = (l, tt) => { const c = camPlan({ keys: ks, push: o.push ?? .2, punch: o.punch, kick: kk, mode: o.mode }, l, tt, { caps: TM.caps }); const gd = camGuard(set, c.pos, c.look, o.near);
+    c.pos = gd.p; c.fov = Math.min(64, 2 * Math.atan(Math.tan(Math.max(c.fov, 40) * Math.PI / 360) * gd.k) * 360 / Math.PI); return c; };
+  const c = plan(lt, t); look(V(...c.pos).add(set.position), V(...c.look).add(set.position), c.fov, c.roll);
+  const cr = CULL[Object.keys(SETS).find(k => SETS[k].root === set)];
+  if (cr && !o.noCull) { const T = [V(...c.look).add(set.position)]; for (const C of Object.values(CHARS)) if (C.g && C.g.parent === set && C.g.visible) T.push(C.g.getWorldPosition(V()).add(V(0, 1.2 * (C.spec.s || .85), 0)));
+    for (let s = b0; s <= Math.min(CVEND, b0 + 12); s += .4) { const cs = plan(s - b0, s); cr.test(V(...cs.pos).add(set.position), [V(...cs.look).add(set.position), ...T.slice(1)]); } }   // one cull set per line: nothing pops mid-shot
   return c; };
 // v2 camera guard (user rule: never too close on faces, the room stays visible): the camera keeps >= 3.8 m from what it looks at
 // (2.0 m for prop inserts with o.near) and >= 3.2 m from every character head in front of it, backing off along its own view line,
 // then stays inside the room. Applied to the final interpolated camera, so glides stay continuous.
 const ROOMB = { hall: [-8.5, .35, -7.5, 8.5, 6.4, 7.8], storage: [-4.6, .35, -4.6, 4.6, 3.6, 4.85], cctv: [-3.25, .35, -2.8, 3.25, 3.15, 2.9], lab: [-3.75, .35, -3.3, 3.75, 3.4, 3.4], records: [-3.75, .35, -3.3, 3.75, 3.4, 3.4], street: [-7.6, .35, -8.6, 7.6, 14, 14] };
 function camGuard(set, pos, lk, near) {
-  const key = Object.keys(SETS).find(k => SETS[k].root === set); const B = ROOMB[key]; let p = [...pos];
-  let d = [p[0] - lk[0], p[1] - lk[1], p[2] - lk[2]], L0 = Math.hypot(...d) || 1; const u = d.map(v => v / L0);
-  const heads = Object.values(CHARS).filter(C => C.g && C.g.parent === set && C.g.visible).map(C => { const w = C.g.getWorldPosition(V()).sub(set.position); return [w.x, w.y + 1.25 * (C.spec.s || .85), w.z]; });
-  let L = Math.max(L0, near ? 2.0 : 3.3);
-  for (let i = 0; i < 40; i++) { const q = lk.map((v, j) => v + u[j] * L); const bad = heads.some(h => { const v = [h[0] - q[0], h[1] - q[1], h[2] - q[2]]; const fw = -(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]); return fw > 0 && Math.hypot(...v) < 2.7; }); if (!bad) break; L += .15; }
-  p = lk.map((v, j) => v + u[j] * L);
+  const key = Object.keys(SETS).find(k => SETS[k].root === set); const B = ROOMB[key];
+  const d = [pos[0] - lk[0], pos[1] - lk[1], pos[2] - lk[2]], L0 = Math.hypot(...d) || 1, u = d.map(v => v / L0), Rh = 2.7;
+  const base = Math.max(L0, near ? 2.0 : 3.3); let L = base;
+  for (const C of Object.values(CHARS)) { if (!(C.g && C.g.parent === set && C.g.visible)) continue; const w = C.g.getWorldPosition(V()).sub(set.position), h = [w.x - lk[0], w.y + 1.25 * (C.spec.s || .85) - lk[1], w.z - lk[2]];
+    const a = h[0] * u[0] + h[1] * u[1] + h[2] * u[2], perp2 = h[0] * h[0] + h[1] * h[1] + h[2] * h[2] - a * a, need = a + Math.sqrt(Math.max(0, Rh * Rh - perp2));
+    const wgt = sstep(base + .6, base - .6, a); L = Math.max(L, base + (Math.max(base, need) - base) * wgt); }
+  let p = lk.map((v, j) => v + u[j] * L);
   if (B) { p[0] = clamp(p[0], B[0], B[3]); p[1] = clamp(p[1], B[1], B[4]); p[2] = clamp(p[2], B[2], B[5]); }
   const Lc = Math.hypot(p[0] - lk[0], p[1] - lk[1], p[2] - lk[2]) || 1; return { p, k: Math.max(1, Math.min(1.6, L / Lc)) }; }
 const say = (t, a, b) => t >= a && t < b ? talkAt(t) : 0;
@@ -170,12 +185,9 @@ function overlay(mode, t, a = 1) {       // mode: 'cctv' | 'flash' (sepia flashb
 let UVON = 0, FOUND = 0;
 function efReset() { p4reset(); Object.values(SETS).forEach(s => { s.root.visible = false; }); [MAG, GAVEL, TORCH, UVT, BOOK].forEach(o => { o.visible = false; }); for (const C of Object.values(CHARS)) C._hold = null;
   PT.userData.set('real'); PT.visible = true; PB2.visible = false; SPO.visible = false; SHEET.visible = false; HDOOR.userData.set(0); RDOOR.userData.set(0); SDOOR.userData.set(0); CHR.userData.pose({ p: RCH0, ry: 180 }); CHC.userData.pose({ p: GCH, ry: 180 }); LP.userData.set('real'); RETURN_HI.material.opacity = 0; DARK = 0; FB = 0; UVON = 0; FOUND = 0; overlay('', 0); }
-const STN = (t0, t1) => { const out = []; let last = t0; for (const tc of CAPT1) { if (tc < t0 + 1.2 || tc > t1 - 1.0 || tc - last < 1.2) continue; out.push(tc); last = tc; } return out; };
+const STN = (t0, t1) => { const out = []; let last = t0; for (const tc of CAPT1) { if (tc < t0 + 1.6 || tc > t1 - 1.0 || tc - last < 1.6) continue; out.push(tc); last = tc; } return out; };
 const PS = (id, t0, tr, key, fn, o = {}) => { const li = L1S.indexOf(t0), t1 = li >= 0 ? LE(li) : t0 + 3, side = li % 2 ? -1 : 1, so = { push: 0, rain: 0, ...o };
-  const st = o.split === false ? [] : STN(t0, t1), ends = [...st, t1];
-  const run = (j, tc) => (lt0, t) => { efReset(); CULL[key].reset(); CV = j; CVS = side; CVT = tc; CVE = ends[j]; SETS[key].root.visible = true; fn(t - t0, t); CV = 0; setLight(key); MOTES[key]?.(t); (TICK[key] || []).forEach(u => u(t)); };
-  S(id, t0, tr, SETS[key].root, run(0, t0), so);
-  st.forEach((tc, j) => S(`${id}_${j + 1}`, tc, 'cut', SETS[key].root, run(j + 1, tc), so)); };
+  S(id, t0, tr, SETS[key].root, (lt0, t) => { efReset(); CULL[key].reset(); CVON = o.split !== false; CVSIDE = side; CVEND = t1; SETS[key].root.visible = true; fn(t - t0, t); setLight(key); MOTES[key]?.(t); (TICK[key] || []).forEach(u => u(t)); }, so); };
 const trackK = (C, off, o = {}) => { const p = C.g.position, y = o.y ?? 1.25; return [{ at: 0, pos: [p.x + off[0], off[1], p.z + off[2]], look: [p.x + (o.lx || 0), y, p.z + (o.lz || 0)], fov: o.fov ?? 46 }]; };
 const seatDet = (lt, ry, ex, extra = {}) => { CHR.userData.pose({ p: RCH1, ry }); put(DET(), REC, live(lt, 1, { ...V9.seatPut(RCH1, ry, DET().spec.s), sitK: 1, seat: CHR.userData.seatH, ex, ...extra }, .5)); };
 const guardSeat = (lt, ry, ex = 'calm', extra = {}) => { CHC.userData.pose({ p: GCH, ry }); put(GRD(), CCT, live(lt, 20, { ...V9.seatPut(GCH, ry, GRD().spec.s), sitK: 1, seat: CHC.userData.seatH, ex, ...extra }, .5)); };
@@ -197,42 +209,42 @@ PS('A00', L(0), 'dis', 'street', (lt, t) => { MIND = 0; arrive(t);
   camK(STR, [{ at: 0, pos: [0, 11.5, 14], look: [0, 9.5, -10], fov: 52 }, { at: .05, glide: 40, pos: [1.2, 2.8, 7.4], look: [0, 4.6, -9.5], fov: 50 }], lt, t, { noPunch: true }); }, { split: false });
 PS('A01', L(1), 'dis', 'street', (lt, t) => { MIND = 0; arrive(t);
   camK(STR, trackK(CHARS.lady1, [1.6, 1.5 + lt * .9, -3.6], { y: 1.3 + lt * .5, lz: 2.5, fov: 48 }), lt, t, { noDrift: true, noPunch: true }); }, { split: false });
-PS('A02', L(2), 'push', 'hall', (lt, t) => { MIND = 0; crowd(lt); ownerAt(lt); camK(HALL, [{ at: 0, pos: [.9, 1.65, -1.6], look: [0, 1.6, -5.35], fov: 40 }, { at: .1, glide: 60, pos: [.4, 1.7, -2.6], look: [0, 1.65, -5.35], fov: 38 }], lt, t); });
+PS('A02', L(2), 'dis', 'hall', (lt, t) => { MIND = 0; crowd(lt); ownerAt(lt); camK(HALL, [{ at: 0, pos: [.9, 1.65, -1.6], look: [0, 1.6, -5.35], fov: 40 }, { at: .1, glide: 60, pos: [.4, 1.7, -2.6], look: [0, 1.65, -5.35], fov: 38 }], lt, t); });
 PS('A03', L(3), 'dis', 'hall', (lt, t) => { MIND = 0; crowd(lt, 'calm', { mocap: 'Idle_Talking_Loop' }); ownerAt(lt); holdIt(OWN(), GAVEL, [0, 0, 0]);
   camK(HALL, [{ at: 0, pos: [0, 5.2, 7.2], look: [0, 2.2, -6], fov: 50 }, { at: .1, glide: 90, pos: [0, 3.0, 4.4], look: [0, 1.8, -6], fov: 48 }], lt, t, { noPunch: true }); });
 PS('A04', L(4), 'cut', 'hall', (lt, t) => { const k = clamp((lt - .5) / .25); DARK = k; overlay(k > 0 ? 'dark' : '', t, k); crowd(lt, k > .5 ? 'surprised' : 'calm'); ownerAt(lt, { ex: k > .5 ? 'surprised' : 'mocking' }); MIND = 0;
   camK(HALL, [{ at: 0, pos: [0, 2.6, 4.2], look: [0, 1.6, -5], fov: 50 }, { at: .1, glide: 60, pos: [0, 2.4, 3.2], look: [0, 1.6, -5], fov: 48 }], lt, t, { kick: [[.55, .5]] }); }, { split: false });
 PS('A05', L(5), 'cut', 'hall', (lt, t) => { const k = 1 - clamp((lt - .5) / .15); DARK = k; overlay(k > 0 ? 'dark' : '', t, k); crowd(lt, 'surprised', { face: 0 }); ownerAt(lt, { ex: 'surprised' }); PT.userData.set('empty'); MIND = 0;
   camK(HALL, [{ at: 0, pos: [-1.6, 1.4, 1.0], look: [0, 1.4, -3], fov: 46 }, { at: .1, glide: 40, pos: [-1.4, 1.4, .6], look: [0, 1.45, -3.2], fov: 44 }], lt, t, { kick: [[.6, .4]] }); }, { split: false });
-PS('A06', L(6), 'whip', 'hall', (lt, t) => { PT.userData.set('empty'); crowd(lt, 'surprised'); ownerAt(lt, { ex: 'dread', ...MO(OWN(), 'Interact', clamp(lt, 0, 1.2)) }); MIND = 0;
+PS('A06', L(6), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); crowd(lt, 'surprised'); ownerAt(lt, { ex: 'dread', ...MO(OWN(), 'Interact', clamp(lt, 0, 1.2)) }); MIND = 0;
   camK(HALL, [{ at: 0, pos: [0, 1.8, -2.4], look: [0, 1.85, -5.35], fov: 42 }, { at: .1, glide: 40, pos: [0, 1.82, -3.0], look: [0, 1.86, -5.35], fov: 40 }], lt, t, { kick: [[.25, .6]] }); });
 // 7-9 strange: every door still locked, nobody left the room
 PS('A07', L(7), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); crowd(lt, 'suspicious'); put(GRD(), HALL, live(lt, 20, { p: [7.6, 0, 2.8], ry: -90, ex: 'focused' }, .7)); MIND = 0;
   camK(HALL, [{ at: 0, pos: [3.4, 1.6, 5.2], look: [8.6, 1.6, 2.2], fov: 44 }, { at: .1, glide: 50, pos: [4.4, 1.6, 4.6], look: [8.8, 1.6, 2.0], fov: 42 }], lt, t); });
-PS('A08', L(8), 'push', 'hall', (lt, t) => { PT.userData.set('empty'); put(GRD(), HALL, { p: [7.9, 0, 2.0], ry: -90, ex: 'annoyed', ...MO(GRD(), 'Push_Loop', lt, { loop: true }) }); MIND = 0;
+PS('A08', L(8), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); put(GRD(), HALL, { p: [7.9, 0, 2.0], ry: -90, ex: 'annoyed', ...MO(GRD(), 'Push_Loop', lt, { loop: true }) }); MIND = 0;
   camK(HALL, [{ at: 0, pos: [6.0, 1.7, 3.6], look: [8.9, 1.5, 2.0], fov: 42 }, { at: .1, glide: 50, pos: [6.6, 1.6, 3.0], look: [8.9, 1.5, 2.0], fov: 40 }], lt, t, { kick: [[.4, .3], [1.0, .3]] }); });
 PS('A09', L(9), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); crowd(lt, (i) => ['surprised', 'anxious', 'suspicious', 'dread'][i % 4]); ownerAt(lt, { ex: 'anxious' }); put(GRD(), HALL, live(lt, 20, { p: [8.0, 0, 2.6], ry: -120, ex: 'focused' }, .7)); MIND = 0;
   camK(HALL, [{ at: 0, pos: [-7.6, 4.6, 6.6], look: [0, 1.0, -2], fov: 52 }, { at: .1, glide: 60, pos: [-6.6, 4.2, 5.4], look: [0, 1.0, -2.4], fov: 50 }], lt, t); });
 // 10-12 and the CCTV found no one carrying it out... so how did it vanish?
-PS('A10', L(10), 'sweep', 'cctv', (lt, t) => { MIND = 0; guardSeat(lt, 180); camK(CCT, [{ at: 0, pos: [.2, 1.5, 1.6], look: [0, 1.15, -2.6], fov: 44 }, { at: .1, glide: 60, pos: [.1, 1.4, .6], look: [0, 1.15, -2.6], fov: 42 }], lt, t); });
+PS('A10', L(10), 'dis', 'cctv', (lt, t) => { MIND = 0; guardSeat(lt, 180); camK(CCT, [{ at: 0, pos: [.2, 1.5, 1.6], look: [0, 1.15, -2.6], fov: 44 }, { at: .1, glide: 60, pos: [.1, 1.4, .6], look: [0, 1.15, -2.6], fov: 42 }], lt, t); });
 PS('A11', L(11), 'cut', 'hall', (lt, t) => { overlay('cctv', t); PT.userData.set('empty'); crowd(lt, 'calm', { mocap: 'Idle_Loop' }); ownerAt(lt); MIND = 0;
   camK(HALL, [{ at: 0, pos: [8.2, 6.2, 7.2], look: [0, .8, -3], fov: 56 }, { at: .1, glide: 80, pos: [8.0, 6.1, 7.0], look: [.4, .8, -3.4], fov: 54 }], lt, t, { noPunch: true }); });
 PS('A12', L(12), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); MIND = 0; const a = lt * .25;
   camK(HALL, [{ at: 0, pos: [Math.sin(a) * 2.2, 1.85, -5.35 + Math.cos(a) * 2.2], look: [0, 1.86, -5.35], fov: 40 }], lt, t, { push: .05 }); }, { split: false });
 // 13-17 the detective is called in; he studies the frame: small dents on its edge, as if another picture had been mounted there
-PS('A13', L(13), 'whip', 'hall', (lt, t) => { PT.userData.set('empty'); HDOOR.userData.set(clamp(lt / .7)); crowd(lt, 'surprised', { face: 0 }); put(DET(), HALL, { ry: 180, ex: 'focused', ...detW(t, L(13) + .3, [0, 7.75], [0, 3.0], 3.2) }); MIND = 0;
+PS('A13', L(13), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); HDOOR.userData.set(clamp(lt / .7)); crowd(lt, 'surprised', { face: 0 }); put(DET(), HALL, { ry: 180, ex: 'focused', ...detW(t, L(13) + .3, [0, 7.75], [0, 3.0], 3.2) }); MIND = 0;
   camK(HALL, lt < 1.0 ? [{ at: 0, pos: [1.4, 1.75, 2.2], look: [0, 1.8, 7.8], fov: 46 }] : trackK(DET(), [.9, 1.7, -3.4], { lz: 1.2, fov: 46 }), lt, t, { noDrift: true }); }, { split: false });
 PS('A14', L(14), 'dis', 'hall', (lt, t) => { PT.userData.set('empty'); put(DET(), HALL, { p: [.35, .3, -4.2], ry: 175, ex: 'focused', ...MO(DET(), 'Interact', lt % 1.6) }); holdIt(DET(), MAG, [0, 0, 0]); crowd(lt, 'suspicious'); MIND = 0;
   camK(HALL, [{ at: 0, pos: [2.4, 1.9, -2.2], look: [0, 1.7, -5.2], fov: 44 }, { at: .1, glide: 60, pos: [1.9, 1.85, -2.8], look: [0, 1.75, -5.2], fov: 42 }], lt, t); });
-PS('A15', L(15), 'push', 'hall', (lt, t) => { PT.userData.set('dents'); put(DET(), HALL, { p: [.35, .3, -4.2], ry: 175, ex: 'focused' }); holdIt(DET(), MAG); MIND = 0;
+PS('A15', L(15), 'dis', 'hall', (lt, t) => { PT.userData.set('dents'); put(DET(), HALL, { p: [.35, .3, -4.2], ry: 175, ex: 'focused' }); holdIt(DET(), MAG); MIND = 0;
   camK(HALL, [{ at: 0, pos: [.3, 1.95, -4.1], look: [.15, 1.9, -5.35], fov: 40 }, { at: .1, glide: 40, pos: [.25, 1.93, -4.35], look: [.15, 1.9, -5.35], fov: 36 }], lt, t); });
 PS('A16', L(16), 'dis', 'hall', (lt, t) => { PT.userData.set('dents'); put(DET(), HALL, { p: [.35, .3, -4.2], ry: 20, ex: 'thinking', head: [-.1, 0, 0] }); holdIt(DET(), MAG); crowd(lt, 'suspicious'); MIND = 1.4;
   camK(HALL, [{ at: 0, pos: [-.8, 1.7, -1.6], look: [.35, 1.55, -4.2], fov: 42 }, { at: .1, glide: 40, pos: [-.6, 1.7, -1.9], look: [.35, 1.57, -4.2], fov: 40 }], lt, t); });
-PS('A17', L(17), 'blur', 'hall', (lt, t) => { PT.userData.set('dents'); MIND = 0; camK(HALL, [{ at: 0, pos: [0, 1.86, -3.6], look: [0, 1.86, -5.35], fov: 42 }, { at: .1, glide: 40, pos: [0, 1.86, -4.0], look: [0, 1.86, -5.35], fov: 40 }], lt, t); });
+PS('A17', L(17), 'dis', 'hall', (lt, t) => { PT.userData.set('dents'); MIND = 0; camK(HALL, [{ at: 0, pos: [0, 1.86, -3.6], look: [0, 1.86, -5.35], fov: 42 }, { at: .1, glide: 40, pos: [0, 1.86, -4.0], look: [0, 1.86, -5.35], fov: 40 }], lt, t); });
 // 18-22 the CCTV replay: before the show a staff member checked the frame briefly; and the painting does not match the catalogue
-PS('A18', L(18), 'sweep', 'cctv', (lt, t) => { put(DET(), CCT, { ry: 200, ex: 'focused', ...detW(t, L(18), [1.4, 2.0], [.95, -.45], 1.5) }); guardSeat(lt, lerp(180, 25, V9.smoother((lt - .6) / .8)), lt > 1.1 ? 'surprised' : 'calm'); MIND = 0;
+PS('A18', L(18), 'dis', 'cctv', (lt, t) => { put(DET(), CCT, { ry: 200, ex: 'focused', ...detW(t, L(18), [1.4, 2.0], [.95, -.45], 1.5) }); guardSeat(lt, lerp(180, 25, V9.smoother((lt - .6) / .8)), lt > 1.1 ? 'surprised' : 'calm'); MIND = 0;
   camK(CCT, [{ at: 0, pos: [-1.6, 1.6, 2.2], look: [0, 1.2, -2], fov: 48 }, { at: .1, glide: 50, pos: [-1.3, 1.6, 1.8], look: [0, 1.2, -2.2], fov: 46 }], lt, t); });
-PS('A19', L(19), 'push', 'cctv', (lt, t) => { put(DET(), CCT, live(lt, 1, { p: [.95, 0, -.45], ry: 200, ex: 'focused' }, .6)); guardSeat(lt, lerp(25, 170, V9.smoother((lt - .4) / .7)), 'focused'); MIND = 0;
+PS('A19', L(19), 'dis', 'cctv', (lt, t) => { put(DET(), CCT, live(lt, 1, { p: [.95, 0, -.45], ry: 200, ex: 'focused' }, .6)); guardSeat(lt, lerp(25, 170, V9.smoother((lt - .4) / .7)), 'focused'); MIND = 0;
   camK(CCT, [{ at: 0, pos: [-.9, 1.55, -.2], look: [-.1, 1.15, -2.4], fov: 42 }, { at: .1, glide: 50, pos: [-.7, 1.5, -.7], look: [-.1, 1.15, -2.4], fov: 40 }], lt, t); });
 PS('A20', L(20), 'cut', 'hall', (lt, t) => { overlay('cctv', t); PT.userData.set('real'); put(STF(), HALL, { p: [.5, .3, -4.25], ry: 180, ex: 'anxious', ...MO(STF(), 'Interact', lt % 1.6) }); MIND = 0; const z = lt > 3 ? 1 : 0;
   camK(HALL, [{ at: 0, pos: [8.2, 6.2, 7.2], look: [0, 1.0, -4.5], fov: 56 }, { at: 3.0, glide: 20, pos: [3.6, 4.0, -.6], look: [.3, 1.4, -4.6], fov: 40 }], lt, t, { noPunch: true }); });
@@ -241,19 +253,19 @@ PS('A21', L(21), 'dis', 'cctv', (lt, t) => { put(DET(), CCT, live(lt, 1, { p: [.
 PS('A22', L(22), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); put(DET(), HALL, { p: [-.6, .3, -3.9], ry: 160, ex: 'suspicious' }); holdIt(DET(), BOOK, [-60, 0, 0], { off: [0, .05, .05] }); crowd(lt, 'suspicious'); MIND = 0;
   camK(HALL, [{ at: 0, pos: [-1.9, 2.1, -2.4], look: [-.2, 1.7, -5.3], fov: 42 }, { at: 2.0, glide: 60, pos: [-.4, 1.95, -3.0], look: [0, 1.85, -5.35], fov: 40 }], lt, t); });
 // 23-25 the expert: old photographs, UV light on the surface: repairs that do not match the original's history
-PS('A23', L(23), 'sweep', 'lab', (lt, t) => { LP.userData.set('fake'); put(EXPT(), LAB, { p: [-2.3, 0, -.4], ry: 180, ex: 'focused', ...MO(EXPT(), 'Interact', lt % 1.6) }); put(DET(), LAB, live(lt, 1, { p: [-.9, 0, .4], ry: 210, ex: 'calm' }, .6)); MIND = 0;
+PS('A23', L(23), 'dis', 'lab', (lt, t) => { LP.userData.set('fake'); put(EXPT(), LAB, { p: [-2.3, 0, -.4], ry: 180, ex: 'focused', ...MO(EXPT(), 'Interact', lt % 1.6) }); put(DET(), LAB, live(lt, 1, { p: [-.9, 0, .4], ry: 210, ex: 'calm' }, .6)); MIND = 0;
   camK(LAB, [{ at: 0, pos: [-.2, 1.7, 2.2], look: [-2.3, 1.1, -1.0], fov: 46 }, { at: .1, glide: 60, pos: [-.6, 1.6, 1.6], look: [-2.3, 1.1, -1.1], fov: 44 }], lt, t); });
 PS('A24', L(24), 'dis', 'lab', (lt, t) => { UVON = 1; LP.userData.set(lt > 1.0 ? 'uv' : 'fake'); put(EXPT(), LAB, { p: [-.7, 0, -1.2], ry: 160, ex: 'focused' }); holdIt(EXPT(), UVT, [-70, 0, 0]); put(DET(), LAB, live(lt, 1, { p: [.9, 0, -.6], ry: 200, ex: 'focused' }, .6)); MIND = 0;
   camK(LAB, [{ at: 0, pos: [1.8, 1.6, 1.4], look: [0, 1.4, -2.45], fov: 46 }, { at: .1, glide: 60, pos: [1.2, 1.6, .8], look: [0, 1.45, -2.45], fov: 44 }], lt, t); });
-PS('A25', L(25), 'push', 'lab', (lt, t) => { UVON = 1; LP.userData.set('uv'); put(EXPT(), LAB, { p: [-.7, 0, -1.2], ry: 160, ex: 'surprised' }); holdIt(EXPT(), UVT, [-70, 0, 0]); put(DET(), LAB, live(lt, 1, { p: [.9, 0, -.6], ry: 200, ex: 'realize' }, .6)); MIND = 0;
+PS('A25', L(25), 'dis', 'lab', (lt, t) => { UVON = 1; LP.userData.set('uv'); put(EXPT(), LAB, { p: [-.7, 0, -1.2], ry: 160, ex: 'surprised' }); holdIt(EXPT(), UVT, [-70, 0, 0]); put(DET(), LAB, live(lt, 1, { p: [.9, 0, -.6], ry: 200, ex: 'realize' }, .6)); MIND = 0;
   camK(LAB, [{ at: 0, pos: [0, 1.6, -1.0], look: [0, 1.55, -2.45], fov: 42 }, { at: 2.6, glide: 60, pos: [1.6, 1.55, .6], look: [.4, 1.4, -1.6], fov: 46 }], lt, t); });
 // 26-29 back to the papers: the day before, the owner approved taking the original to storage; no proof it ever came back
-PS('A26', L(26), 'sweep', 'records', (lt, t) => { RDOOR.userData.set(clamp(lt / .6) * (1 - clamp((lt - 2.2) / .5))); MIND = 0;
+PS('A26', L(26), 'dis', 'records', (lt, t) => { RDOOR.userData.set(clamp(lt / .6) * (1 - clamp((lt - 2.2) / .5))); MIND = 0;
   const pull = V9.smoother((lt - 2.3) / .8); CHR.userData.pose({ p: [lerp(RCH0[0], RCH1[0] + .08, pull), lerp(RCH0[1], RCH1[1], pull)], ry: 180 + 25 * Math.sin(Math.PI * pull) });
   if (lt < 2.3) put(DET(), REC, { ry: 160, ex: 'focused', ...detW(t, L(26) + .25, [-2.3, 3.2], [-.75, -1.0], 2.0) });
   else put(DET(), REC, { p: [-.75, 0, -1.0], ry: 120, ex: 'focused', ...MO(DET(), 'Interact', clamp(lt - 2.3, 0, 1.2)) });
   camK(REC, [{ at: 0, pos: [1.9, 1.7, -2.6], look: [-1.6, 1.3, 2.6], fov: 50 }, { at: .1, glide: 40, pos: [2.2, 1.7, -2.2], look: [-.6, 1.2, .2], fov: 48 }], lt, t); });
-PS('A27', L(27), 'push', 'records', (lt, t) => { MIND = 0; CHR.userData.pose({ p: RCH1, ry: 180 }); const sp = V9.seatPut(RCH1, 180, DET().spec.s), st = V9.smoother(lt / .35);
+PS('A27', L(27), 'dis', 'records', (lt, t) => { MIND = 0; CHR.userData.pose({ p: RCH1, ry: 180 }); const sp = V9.seatPut(RCH1, 180, DET().spec.s), st = V9.smoother(lt / .35);
   put(DET(), REC, { p: [lerp(-.75, sp.p[0], st), 0, lerp(-1.0, sp.p[2], st)], ry: lerp(120, 180, st), ex: 'focused', ...sitMove(lt, .4, 1.1, 'down', { seat: CHR.userData.seatH }) });
   camK(REC, [{ at: 0, pos: [2.1, 1.6, 1.0], look: [0, 1.0, -1.5], fov: 46 }, { at: .1, glide: 40, pos: [1.7, 1.5, .4], look: [0, .95, -1.6], fov: 44 }], lt, t); });
 PS('A28', L(28), 'dis', 'records', (lt, t) => { MIND = 0; seatDet(lt, 180, lt > 2.2 ? 'realize' : 'focused', { head: [.12, 0, 0] });
@@ -261,16 +273,16 @@ PS('A28', L(28), 'dis', 'records', (lt, t) => { MIND = 0; seatDet(lt, 180, lt > 
 PS('A29', L(29), 'dis', 'records', (lt, t) => { RETURN_HI.material.opacity = .35 + .25 * Math.sin(lt * 6); MIND = 0; const sw = V9.smoother((lt - 1.3) / .9); seatDet(lt, lerp(180, 305, sw), lt > 1.6 ? 'suspicious' : 'focused');
   camK(REC, [{ at: 0, pos: [.05, 1.25, -1.75], look: [0, .81, -2.1], fov: 40 }, { at: 1.2, glide: 40, pos: [-1.6, 1.5, .4], look: [-.1, 1.1, -1.2], fov: 44 }], lt, t, { near: true }); });
 // 30-31 the storage room: the original painting hidden behind the equipment cabinet (the owner bursts in)
-PS('A30', L(30), 'sweep', 'storage', (lt, t) => { SDOOR.userData.set(clamp(lt / .55)); SPO.visible = true; SHEET.visible = true; SHEET.userData.set(0); put(DET(), STO, { ry: 180, ex: 'focused', ...detW(t, L(30) + .2, [0, 4.75], [.5, -.6], 2.4) }); holdIt(DET(), TORCH, [-80, 0, 0]); MIND = 0;
+PS('A30', L(30), 'dis', 'storage', (lt, t) => { SDOOR.userData.set(clamp(lt / .55)); SPO.visible = true; SHEET.visible = true; SHEET.userData.set(0); put(DET(), STO, { ry: 180, ex: 'focused', ...detW(t, L(30) + .2, [0, 4.75], [.5, -.6], 2.4) }); holdIt(DET(), TORCH, [-80, 0, 0]); MIND = 0;
   camK(STO, lt < .8 ? [{ at: 0, pos: [-.6, 1.4, 1.2], look: [0, 1.3, 4.6], fov: 48 }] : trackK(DET(), [-.7, 1.5, -2.9], { lz: .8, fov: 48 }), lt, t, { noDrift: true }); }, { split: false });
-PS('A31', L(31), 'push', 'storage', (lt, t) => { SPO.visible = true; SHEET.visible = true; SHEET.userData.set(clamp((lt - .35) * 30, 0, 59)); FOUND = clamp((lt - 1.3) / .5);
+PS('A31', L(31), 'dis', 'storage', (lt, t) => { SPO.visible = true; SHEET.visible = true; SHEET.userData.set(clamp((lt - .35) * 30, 0, 59)); FOUND = clamp((lt - 1.3) / .5);
   put(DET(), STO, { p: [1.35, 0, -3.55], ry: 128, ex: lt > 1.25 ? 'surprised' : 'focused', ...(lt < 1.7 ? MO(DET(), 'Interact', lt * .9) : {}) });
   SDOOR.userData.set(clamp((lt - 1.55) / .22)); put(OWN(), STO, { ry: 180, ex: 'dread', ...detW(t, L(31) + 1.7, [0, 4.75], [0, 3.0], 1.0, 'owner') }); MIND = 0;
   camK(STO, [{ at: 0, pos: [3.9, 1.5, -1.5], look: [1.9, .8, -4.1], fov: 48 }, { at: 1.8, glide: 40, pos: [-1.6, 1.6, -2.4], look: [.8, 1.2, 1.2], fov: 50 }], lt, t, { kick: [[1.0, .5]] }); });
 // 32-37 the truth: the painting on the wall was never the original; the owner hid the real one, mounted a copy, staged the blackout
 PS('A32', L(32), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); crowd(lt, 'suspicious', { face: 180 }); put(DET(), HALL, live(lt, 1, { p: [0, .3, -4.2], ry: 0, ex: 'focused' }, .6)); ownerAt(lt, { ex: 'anxious' }); put(GRD(), HALL, live(lt, 20, { p: [-2.2, .3, -4.9], ry: 30, ex: 'calm' }, .7)); MIND = 0;
   camK(HALL, [{ at: 0, pos: [0, 2.6, 4.0], look: [0, 1.6, -4.4], fov: 48 }, { at: .1, glide: 60, pos: [0, 2.2, 2.4], look: [0, 1.6, -4.4], fov: 46 }], lt, t); });
-PS('A33', L(33), 'push', 'hall', (lt, t) => { PT.userData.set('fake'); PT.position.x = -.65; PB2.visible = true; PB2.userData.set('real'); PB2.position.x = .7; put(DET(), HALL, live(lt, 1, { p: [1.9, .3, -4.3], ry: 300, ex: 'focused' }, .6)); MIND = 0;
+PS('A33', L(33), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); PT.position.x = -.65; PB2.visible = true; PB2.userData.set('real'); PB2.position.x = .7; put(DET(), HALL, live(lt, 1, { p: [1.9, .3, -4.3], ry: 300, ex: 'focused' }, .6)); MIND = 0;
   camK(HALL, [{ at: 0, pos: [0, 1.9, -1.8], look: [0, 1.86, -5.35], fov: 46 }, { at: .1, glide: 50, pos: [0, 1.9, -2.4], look: [0, 1.86, -5.35], fov: 44 }], lt, t); });
 PS('A34', L(34), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); ownerAt(lt, { ex: 'dread', ry: 30 }); crowd(lt, 'surprised', { face: 150 }); MIND = 1.4;
   camK(HALL, [{ at: 0, pos: [-1.6, 1.7, -2.4], look: [-3.2, 1.75, -4.7], fov: 42 }, { at: .1, glide: 40, pos: [-1.8, 1.72, -2.8], look: [-3.2, 1.77, -4.7], fov: 40 }], lt, t); });
@@ -281,7 +293,7 @@ PS('A36', L(36), 'dis', 'hall', (lt, t) => { overlay('flash', t); DARK = clamp((
 PS('A37', L(37), 'dis', 'hall', (lt, t) => { overlay('flash', t, .8); DARK = .7; PT.userData.set('empty'); crowd(lt, 'surprised'); MIND = 0;
   camK(HALL, [{ at: 0, pos: [-7.6, 4.6, 6.6], look: [0, 1.0, -2], fov: 52 }, { at: .1, glide: 60, pos: [-6.8, 4.0, 5.2], look: [0, 1.0, -2.4], fov: 50 }], lt, t, { noPunch: true }); });
 // 38-40 but he forgot one thing: a copy can look identical, its history cannot change with it (the guards take the owner)
-PS('A38', L(38), 'whip', 'hall', (lt, t) => { PT.userData.set('fake'); PT.position.x = -.65; PB2.visible = true; PB2.position.x = .7; put(DET(), HALL, { p: [0, .3, -3.6], ry: 0, ex: 'mocking', ...MO(DET(), 'Idle_Talking_Loop', lt, { loop: true }) }); holdIt(DET(), MAG); crowd(lt, 'suspicious', { face: 180 }); MIND = 1.4;
+PS('A38', L(38), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); PT.position.x = -.65; PB2.visible = true; PB2.position.x = .7; put(DET(), HALL, { p: [0, .3, -3.6], ry: 0, ex: 'mocking', ...MO(DET(), 'Idle_Talking_Loop', lt, { loop: true }) }); holdIt(DET(), MAG); crowd(lt, 'suspicious', { face: 180 }); MIND = 1.4;
   camK(HALL, [{ at: 0, pos: [.7, 1.65, -1.2], look: [0, 1.6, -3.6], fov: 42 }, { at: .1, glide: 40, pos: [.6, 1.65, -1.5], look: [0, 1.62, -3.6], fov: 40 }], lt, t); });
 PS('A39', L(39), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); PT.position.x = -.65; PB2.visible = true; PB2.position.x = .7; MIND = 0; const a = -.5 + lt * .22;
   camK(HALL, [{ at: 0, pos: [Math.sin(a) * 2.6, 1.9, -5.35 + Math.cos(a) * 2.6], look: [0, 1.86, -5.35], fov: 42 }], lt, t, { push: .04 }); }, { split: false });
@@ -290,6 +302,6 @@ PS('A40', L(40), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); put(OWN(),
 // 41-42 and you? would you have noticed before the detective? (he turns to us)
 PS('A41', L(41), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); put(DET(), HALL, live(lt, 1, { p: [0, .3, -3.4], ry: lt < .5 ? 200 : 0, ex: 'calm' }, .6)); crowd(lt, 'calm', { face: 180 }); MIND = 1.4;
   camK(HALL, [{ at: 0, pos: [0, 1.9, .6], look: [0, 1.5, -3.4], fov: 46 }, { at: .1, glide: 50, pos: [0, 1.75, -.4], look: [0, 1.55, -3.4], fov: 44 }], lt, t); });
-PS('A42', L(42), 'push', 'hall', (lt, t) => { PT.userData.set('fake'); put(DET(), HALL, { p: [0, .3, -3.4], ry: 0, ex: 'mocking', talk: 0, ...MO(DET(), 'Idle_Talking_Loop', lt, { loop: true }) }); holdIt(DET(), MAG, [0, 0, 0]); crowd(lt, 'calm', { face: 180 }); MIND = 1.4;
+PS('A42', L(42), 'dis', 'hall', (lt, t) => { PT.userData.set('fake'); put(DET(), HALL, { p: [0, .3, -3.4], ry: 0, ex: 'mocking', talk: 0, ...MO(DET(), 'Idle_Talking_Loop', lt, { loop: true }) }); holdIt(DET(), MAG, [0, 0, 0]); crowd(lt, 'calm', { face: 180 }); MIND = 1.4;
   camK(HALL, [{ at: 0, pos: [0, 1.65, -1.4], look: [0, 1.62, -3.4], fov: 42 }, { at: .1, glide: 60, pos: [0, 1.65, -1.7], look: [0, 1.63, -3.4], fov: 40 }], lt, t); });
 SHOTS.sort((a, b) => a.t0 - b.t0);
