@@ -174,6 +174,7 @@ splGeo.setAttribute('position', new THREE.BufferAttribute(splPos, 3)); splGeo.se
 const splMesh = new THREE.LineSegments(splGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
 splMesh.userData.outlineParameters = { visible: false, keepAlive: true }; splMesh.frustumCulled = false; splMesh.userData.noInk = true; splMesh.renderOrder = 7; splMesh.visible = false; postScene.add(splMesh);
 const _rf = new THREE.Vector3(), _rc = new THREE.Vector3(), _rs = new THREE.Vector3();
+let RAINX = [];   // v9.1 rain keep-outs [x, z, r, top] (world): no drops on or through characters and umbrellas (user 2026-11-25)
 function rain3d(set, t, k) {
   rainMesh.visible = splMesh.visible = k > .01; if (!rainMesh.visible) return;
   const cam = camera.position, g = set.position.y + .12, R = 9, H = 12, WX = .13, VEL = 9.5;
@@ -187,7 +188,7 @@ function rain3d(set, t, k) {
     const px = cx + md(a * 2 * R + WX * s - cx + R, 2 * R) - R, pz = cz + md(b * 2 * R - cz + R, 2 * R) - R, y = cy + md(c * H - s - cy + H / 2, H) - H / 2;
     if (y < g) continue;
     if (RG.k > .01) { const r = Math.hypot(px - gx, pz - gz); if (r < gR + .04 && y < (r < .17 * RG.k ? gH + .03 : 1.45) * RG.k + g) continue; }
-    const dx = px - cam.x, dy = y - cam.y, dz = pz - cam.z, dist = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dist < .35) continue;
+    const dx = px - cam.x, dy = y - cam.y, dz = pz - cam.z, dist = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dist < 2.4) continue; let inX = false; for (const e of RAINX) { if (y < e[3] && (px - e[0]) ** 2 + (pz - e[1]) ** 2 < e[2] * e[2]) { inX = true; break; } } if (inX) continue;
     const len = .42 * (v / VEL), w = .0006 * dist + .0021;
     // streak axis = fall direction (down, leaning with the wind); side = axis x view ray
     const ax = -WX, ay = -1, az = 0, ex = ay * dz - az * dy, ey = az * dx - ax * dz, ez = ax * dy - ay * dx, el = Math.hypot(ex, ey, ez) || 1, sx = ex / el * w, sy = ey / el * w, sz = ez / el * w;

@@ -61,6 +61,7 @@ function trails(alpha) { // v4 smear trails behind fast hands/feet (positions fr
 function overlays(t, alpha) { // gloom lines + sparkles requested by poses/shots this frame
   trails(alpha);
   for (const o of OVL) { X.save(); X.globalAlpha = alpha * Math.min(1, o.k);
+    if (o.kind === 'draw2d') { o.fn(X, alpha); X.restore(); continue; }   // v9.1 sharp 2D overlays drawn after post (HUD cards, clocks): no lens blur, no rain over text
     if (o.kind === 'redeyes') { const B = headBall(o.C); if (!B || B.view === 'B') { X.restore(); continue; } const q0 = scr(B.c), qr = scr(B.c.clone().addScaledVector(B.right, B.r)); if (!q0 || !qr) { X.restore(); continue; }
       const r = Math.hypot(qr[0] - q0[0], qr[1] - q0[1]); X.globalCompositeOperation = 'lighter';   /* PM: the eyes light up red exactly where drawFace puts them */
       for (const sd of [-1, 1]) { const a = sd * .247 + B.phi; if (Math.cos(a) < .25) continue; const q = scr(B.c.clone().addScaledVector(B.right, B.r * Math.sin(a) * B.sgn).addScaledVector(B.up, -B.faceY * B.r)); if (!q) continue;

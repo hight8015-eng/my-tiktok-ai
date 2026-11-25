@@ -5,6 +5,7 @@
 // Flip clock idea from Ricks-clips-motion (MIT, FlipCounter); all code here is our own.
 import { THREE, mesh, group, rbox, toon, basic, clamp } from './engine.js';
 import { rng32 } from './v9.js';
+import { OVL } from './chars.js';
 const M_ = (c, o) => toon(c, o);
 function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
@@ -78,26 +79,23 @@ export function policeCar(parent, o = {}) {
     red.material.color.set('#ff2a3a').multiplyScalar(.3 + 1.4 * a); blue.material.color.set('#2a6aff').multiplyScalar(.3 + 1.4 * b); G.userData.r = a; G.userData.b = b; };
   return G;
 }
-export function makeHUD(camera) {
-  const W = 540, Hh = 960, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const x = cv.getContext('2d'), tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
-  m.userData.noInk = true; m.renderOrder = 30; m.frustumCulled = false; camera.add(m); let key = '';
+// HUD v2 (user 2026-11-25: "the text that pops up is not clear"): drawn on the final 2D frame (OVL 'draw2d'), after the lens blur and bloom,
+// at full output resolution; v1 was a 540 px plane inside the 3D scene (blurred by the DOF, crossed by rain).
+export function makeHUD() {
   const back = (k) => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
-  return { frame(t, s = {}) {
-    const d = .4, hh = 2 * d * Math.tan(camera.fov * Math.PI / 360), ww = hh * camera.aspect; m.position.set(0, 0, -d); m.scale.set(ww, hh, 1);
-    const cards = (s.cards || []).filter(c => t >= c[1] - .05 && t < c[2] + .3), clk = s.clock && t >= s.clock[1] && t < s.clock[2] + .3 ? s.clock : null, tint = s.tint || '';
-    m.visible = !!(cards.length || clk || tint); if (!m.visible) return;
-    const k2 = Math.round(t * 30); if (k2 + '|' + tint === key) return; key = k2 + '|' + tint; x.clearRect(0, 0, W, Hh);
-    if (tint === 'flash') { x.fillStyle = 'rgba(90,40,140,.30)'; x.fillRect(0, 0, W, Hh); const g = x.createRadialGradient(W / 2, Hh / 2, 220, W / 2, Hh / 2, 640); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(30,10,50,.8)'); x.fillStyle = g; x.fillRect(0, 0, W, Hh); }
-    if (tint === 'rec') { x.fillStyle = (k2 % 30) < 15 ? '#ff3344' : 'rgba(0,0,0,0)'; x.beginPath(); x.arc(40, 60, 11, 0, 7); x.fill(); x.fillStyle = '#ffffff'; x.font = 'bold 24px Tahoma'; x.fillText('REC', 58, 69); }
-    cards.forEach(([txt, t0, t1], i) => { const kin = clamp((t - t0) / .28), kout = clamp((t - t1) / .25), sc = kin < 1 ? back(kin) : 1, y = 92 + i * 64, xo = -kout * 420;
-      x.save(); x.translate(26 + xo, y); x.scale(sc, sc); x.font = 'bold 30px Tahoma'; const tw = x.measureText(txt).width + 30;
-      x.fillStyle = '#1a1410'; x.fillRect(4, 4, tw, 50); x.fillStyle = '#ffd95a'; x.fillRect(0, 0, tw, 50); x.strokeStyle = '#1a1410'; x.lineWidth = 3; x.strokeRect(0, 0, tw, 50); x.fillStyle = '#1a1410'; x.fillText(txt, 15, 36); x.restore(); });
-    if (clk) { const [val, t0, t1] = clk, kin = clamp((t - t0) / .3), kout = clamp((t - t1) / .25), y = 170 - kout * 300, dig = val.replace(':', ''), prev = (clk[3] || val).replace(':', ''), fl = clamp((t - t0 - .25) / .35);
-      x.save(); x.globalAlpha = kin * (1 - kout); x.translate(W / 2 - 170, y);
+  const draw = (x, t, s, alpha) => { const S = x.canvas.width / 540, W = 540, Hh = x.canvas.height / S; x.save(); x.scale(S, S);
+    const cards = (s.cards || []).filter(c => t >= c[1] - .05 && t < c[2] + .3), clk = s.clock && t >= s.clock[1] && t < s.clock[2] + .3 ? s.clock : null, tint = s.tint || '', k2 = Math.round(t * 30);
+    if (tint === 'flash') { x.fillStyle = 'rgba(90,40,140,.28)'; x.fillRect(0, 0, W, Hh); const g = x.createRadialGradient(W / 2, Hh / 2, 220, W / 2, Hh / 2, 640); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(30,10,50,.75)'); x.fillStyle = g; x.fillRect(0, 0, W, Hh); }
+    if (tint === 'rec') { x.fillStyle = (k2 % 30) < 15 ? '#ff3344' : 'rgba(0,0,0,0)'; x.beginPath(); x.arc(40, 60, 11, 0, 7); x.fill(); x.fillStyle = '#ffffff'; x.font = 'bold 24px Kanit, Tahoma'; x.fillText('REC', 58, 69); }
+    cards.forEach(([txt, t0, t1], i) => { const kin = clamp((t - t0) / .28), kout = clamp((t - t1) / .25), sc = kin < 1 ? back(kin) : 1, y = 92 + i * 70, xo = -kout * 460;
+      x.save(); x.translate(24 + xo, y); x.scale(sc, sc); x.font = 'bold 34px Kanit, Tahoma'; const tw = x.measureText(txt).width + 34;
+      x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(5, 6, tw, 56); x.fillStyle = '#ffd95a'; x.fillRect(0, 0, tw, 56); x.lineWidth = 3.5; x.strokeStyle = '#1a1410'; x.strokeRect(0, 0, tw, 56); x.fillStyle = '#1a1410'; x.fillText(txt, 17, 40); x.restore(); });
+    if (clk) { const [val, t0, t1] = clk, kin = clamp((t - t0) / .3), kout = clamp((t - t1) / .25), y = 175 - kout * 300, dig = val.replace(':', ''), prev = (clk[3] || val).replace(':', ''), fl = clamp((t - t0 - .25) / .35);
+      x.save(); x.globalAlpha = alpha * kin * (1 - kout); x.translate(W / 2 - 170, y);
       for (let i = 0; i < 4; i++) { const cx2 = i * 82 + (i > 1 ? 24 : 0), ch = fl < 1 && dig[i] !== prev[i] ? (fl < .5 ? prev[i] : dig[i]) : dig[i], sy = fl < 1 && dig[i] !== prev[i] ? Math.abs(Math.cos(fl * Math.PI)) : 1;
-        x.fillStyle = '#16161c'; x.fillRect(cx2, 0, 72, 104); x.save(); x.translate(cx2 + 36, 52); x.scale(1, sy); x.fillStyle = '#f4efe2'; x.font = 'bold 76px Tahoma'; x.textAlign = 'center'; x.fillText(ch, 0, 27); x.restore();
+        x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(cx2 + 4, 5, 72, 104); x.fillStyle = '#16161c'; x.fillRect(cx2, 0, 72, 104); x.save(); x.translate(cx2 + 36, 52); x.scale(1, sy); x.fillStyle = '#f4efe2'; x.font = 'bold 76px Kanit, Tahoma'; x.textAlign = 'center'; x.fillText(ch, 0, 27); x.restore();
         x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(cx2, 50, 72, 3); }
       x.fillStyle = '#f4efe2'; x.beginPath(); x.arc(170, 36, 7, 0, 7); x.arc(170, 70, 7, 0, 7); x.fill(); x.restore(); }
-    tex.needsUpdate = true; } };
+    x.restore(); };
+  return { frame(t, s = {}) { if (!(s.cards?.length || s.clock || s.tint)) return; OVL.push({ kind: 'draw2d', k: 1, fn: (x, alpha) => draw(x, t, s, alpha) }); } };
 }

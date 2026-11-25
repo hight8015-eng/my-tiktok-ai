@@ -176,6 +176,7 @@ splGeo.setAttribute('position', new THREE.BufferAttribute(splPos, 3)); splGeo.se
 const splMesh = new THREE.LineSegments(splGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
 splMesh.userData.outlineParameters = { visible: false, keepAlive: true }; splMesh.frustumCulled = false; splMesh.userData.noInk = true; splMesh.renderOrder = 7; splMesh.visible = false; postScene.add(splMesh);
 const _rf = new THREE.Vector3(), _rc = new THREE.Vector3(), _rs = new THREE.Vector3();
+let RAINX = [];   // v9.1 rain keep-outs [x, z, r, top] (world): no drops on or through characters and umbrellas (user 2026-11-25)
 function rain3d(set, t, k) {
   rainMesh.visible = splMesh.visible = k > .01; if (!rainMesh.visible) return;
   const cam = camera.position, g = set.position.y + .12, R = 9, H = 12, WX = .13, VEL = 9.5;
@@ -189,7 +190,7 @@ function rain3d(set, t, k) {
     const px = cx + md(a * 2 * R + WX * s - cx + R, 2 * R) - R, pz = cz + md(b * 2 * R - cz + R, 2 * R) - R, y = cy + md(c * H - s - cy + H / 2, H) - H / 2;
     if (y < g) continue;
     if (RG.k > .01) { const r = Math.hypot(px - gx, pz - gz); if (r < gR + .04 && y < (r < .17 * RG.k ? gH + .03 : 1.45) * RG.k + g) continue; }
-    const dx = px - cam.x, dy = y - cam.y, dz = pz - cam.z, dist = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dist < .35) continue;
+    const dx = px - cam.x, dy = y - cam.y, dz = pz - cam.z, dist = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dist < 2.4) continue; let inX = false; for (const e of RAINX) { if (y < e[3] && (px - e[0]) ** 2 + (pz - e[1]) ** 2 < e[2] * e[2]) { inX = true; break; } } if (inX) continue;
     const len = .42 * (v / VEL), w = .0006 * dist + .0021;
     // streak axis = fall direction (down, leaning with the wind); side = axis x view ray
     const ax = -WX, ay = -1, az = 0, ex = ay * dz - az * dy, ey = az * dx - ax * dz, ez = ax * dy - ay * dx, el = Math.hypot(ex, ey, ez) || 1, sx = ex / el * w, sy = ey / el * w, sz = ez / el * w;
@@ -333,7 +334,11 @@ const SETS = {}; for (const [k, u, p] of [['manor', 'sets/ls_manor.glb', [3000, 
 const MAN = SETS.manor.root, BED = SETS.bedroom.root, INT = SETS.interro.root, LAB = SETS.lab.root;
 Object.assign(ROOMB, { manor: [-12, .35, -5.8, 12, 16, 18], bedroom: [-3.75, .35, -2.75, 3.75, 3.0, 2.75], interro: [-2.75, .35, -2.25, 2.75, 2.8, 2.25], lab: [-3.75, .35, -2.75, 3.75, 3.0, 2.75] });
 const hideName = (root, re) => root.traverse(o => { if (o.isMesh && re.test(o.name)) o.visible = false; });
-hideName(BED, /^win_emit/);
+hideName(BED, /^win_emit/); hideName(INT, /^(office_notepads|clipboard|small_L4)/);   // their scale came out table-sized
+// a baked texture that fails to decode leaves its surface plain white (the lab floor did): repaint any such floor with painted planks
+const plankTex = () => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); for (let i = 0; i < 8; i++) { x.fillStyle = ['#5a3c28', '#62422c', '#553824', '#5e3e2a'][i % 4]; x.fillRect(0, i * 64, 512, 64); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, i * 64, 512, 3); x.fillRect((i * 173) % 512, i * 64, 3, 64); }
+  for (let k = 0; k < 300; k++) { x.fillStyle = 'rgba(30,18,10,.12)'; x.fillRect(Math.random() * 512, Math.random() * 512, 30 + Math.random() * 60, 1); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; };
+for (const k of Object.keys(SETS)) SETS[k].root.traverse(o => { if (o.isMesh && /^floor/.test(o.name) && !(o.material.map && o.material.map.image)) { o.material = new THREE.MeshLambertMaterial({ map: plankTex() }); console.log('repaired floor in', k); } });
 const CULL = {}; for (const k of Object.keys(SETS)) CULL[k] = V9.makeCuller(SETS[k].root);
 const RIGP = {
   manor: { dir: [-.4, .7, .6], cel: .56, base: .95, key: ['#9fb4ff', .36], keySide: -1, fill: ['#2a3a7a', .28], top: ['#b8c8ff', .12], rim: ['#ffb060', .45], rimDir: [1, .3], rim2: ['#ff3a4a', .35], shadow: .2, rimW: .007 },
@@ -347,7 +352,7 @@ function setLight(key) {
   setRig(key === 'bedroom' && FLASH > .5 ? RIGP.flash : RIGP[key]);
   if (key === 'manor') { nightCity({ top: '#04081a', mid: '#0c1636', hor: '#1e2c5a', glow: '#3a4a8a', glowAmt: .1, cloud: '#141c3a', hemiI: 1.5, sunI: .2, fog: '#10182e', fogN: 18, fogF: 75, stars: .1, moon: .5 });
     neonPt(0, W(0, 3.4, -7.6), '#ffd9a0', 6, 10); const a = POL.userData.r ?? .5; neonPt(1, W(6.4, 2.2, 8.8), '#ff2a3a', 4 * a, 12); neonPt(2, W(5.8, 2.2, 9.2), '#2a6aff', 4 * (1 - a), 12); }
-  else if (key === 'bedroom') { nightCity({ hemiI: FLASH > .5 ? 1.1 : 1.3, sunI: .1, fog: '#0c0e18', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(-1.45, 1.2, -2.6), '#ffcf90', 4.5, 6); neonPt(1, W(-3.6, 2.0, -.6), '#7a9aff', 3, 7); neonPt(2, W(1.45, .9, -2.4), '#ff3344', 2.5 * (DECK.userData.play ? 1 : 0), 3); }
+  else if (key === 'bedroom') { nightCity({ hemiI: FLASH > .5 ? 1.1 : 1.3, sunI: .1, fog: '#0c0e18', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(-1.45, 1.2, -2.6), '#ffcf90', 4.5, 6); neonPt(1, W(-3.6, 2.0, -.6), '#7a9aff', 3, 7); neonPt(2, W(1.45, .9, -2.4), '#ffcf90', 0, 3); }
   else if (key === 'interro') { nightCity({ hemiI: 1.3, sunI: .1, fog: '#0c0e14', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .2 }); neonPt(0, W(0, 2.2, -.4), '#fff0d0', 9, 6); neonPt(1, W(0, 1.6, -2.3), '#7a9aff', 1.5, 5); }
   else { nightCity({ hemiI: 1.3, sunI: .1, fog: '#0a0c14', fogN: 10, fogF: 40, stars: 0, moon: 0, glowAmt: .25 }); neonPt(0, W(0, 1.75, -2.6), '#7fb8ff', 6, 7); neonPt(1, W(1.5, 1.4, -2.0), '#ffcf90', 3, 5); }
   Wd.setShadowFocus(R.position.x, 1, R.position.z, 10); }
@@ -380,7 +385,8 @@ const SHEET = (() => { const g = new THREE.PlaneGeometry(1.0, 1.9, 30, 56); g.ro
 // interrogation: three chairs, the evidence on the table
 const CHI = [V9.makeChair(INT, { style: 'wood' }), V9.makeChair(INT, { style: 'wood' }), V9.makeChair(INT, { style: 'wood' })];
 CHI[0].userData.pose({ p: [-.5, -1.25], ry: 0 }); CHI[1].userData.pose({ p: [.5, -1.25], ry: 0 }); CHI[2].userData.pose({ p: [0, .55], ry: 180 });
-const EV = group({ parent: INT, p: [0, .8, -.35] }); mesh(rbox(.32, .02, .22), toon('#c8b890'), { p: [-.3, 0, 0], r: [0, 12, 0], parent: EV }); mesh(rbox(.1, .015, .065), toon('#e8e2d4'), { p: [.25, .01, .05], r: [0, -20, 0], parent: EV });
+mesh(rbox(1.84, .012, 1.04), toon('#74747c'), { p: [0, .795, -.4], parent: INT });   // a clean steel top over the baked paper shadows
+const EV = group({ parent: INT, p: [0, .8, -.35] }); mesh(rbox(.34, .015, .25), toon('#e8e0c8'), { p: [.1, .005, .02], r: [0, -6, 0], parent: EV }); mesh(rbox(.3, .02, .03), toon('#c0283a'), { p: [.1, .015, -.05], r: [0, -6, 0], parent: EV }); mesh(rbox(.32, .02, .22), toon('#c8b890'), { p: [-.3, 0, 0], r: [0, 12, 0], parent: EV }); mesh(rbox(.1, .015, .065), toon('#e8e2d4'), { p: [.25, .01, .05], r: [0, -20, 0], parent: EV });
 // audio lab: the wall display with the waveform, a tape deck on the desk, an evidence board with the timeline, the tech's chair
 const WAVE = V9P.waveScreen(LAB, { p: [0, 1.85, -2.93], w: 1.8, h: 1.0 }); let WAVEHI = 0; TICK.lab.push(t => WAVE.userData.update(t, WAVEHI));
 mesh(rbox(1.9, 1.1, .05), toon('#1a1a20'), { p: [0, 1.85, -2.97], parent: LAB });
@@ -407,13 +413,13 @@ const HOLDQ = [];   // put() resets a character's grip, so grips are queued here
 const holdP = (C, obj, kind, x = {}) => { const g = GRIP[kind]; obj.visible = true; HOLDQ.push(() => { C._hold = { ...(C._hold || {}), R: { obj, off: g.off || [0, -.02, 0], rot: g.rot || [0, 0, 0], mass: g.mass ?? .25, dirT: g.dirT, edgeT: g.edgeT, hang: g.hang, ...x } }; }); return { hR: x.hand || g.hand }; };
 const flushHolds = () => { HOLDQ.forEach(f => f()); HOLDQ.length = 0; };
 // HUD: the storyboard's yellow time cards, the flip clock, the flashback tint
-const HUD = V9P.makeHUD(camera); let HS = {};
+const HUD = V9P.makeHUD(); let HS = {};
 const card = (txt, a, b) => (HS.cards = [...(HS.cards || []), [txt, a, b]]);
 function lsReset() { p4reset(); Object.values(SETS).forEach(s => { s.root.visible = false; }); HELD.forEach(o => { o.visible = false; }); for (const C of Object.values(CHARS)) C._hold = null;
   FLASH = 0; HS = {}; WAVEHI = 0; DECK.userData.play = 0; DECK.userData.cassette.visible = true; DECK2.userData.play = 0; PLUG.userData.on = 0; PLUG.userData.dial = undefined; BDOOR.userData.set(0); KEY.visible = true; RADIO.visible = false; SHEET.visible = true; }
 const STN = (t0, t1) => { const out = []; let last = t0; for (const tc of CAPT1) { if (tc < t0 + 1.6 || tc > t1 - 1.0 || tc - last < 1.6) continue; out.push(tc); last = tc; } return out; };
 const PS = (id, t0, tr, key, fn, o = {}) => { const li = L1S.indexOf(t0), t1 = li >= 0 ? LE(li) : t0 + 3, side = li % 2 ? -1 : 1, so = { push: 0, rain: key === 'manor' ? .75 : 0, ...o };
-  S(id, t0, tr, SETS[key].root, (lt0, t) => { lsReset(); CULL[key].reset(); CVON = o.split !== false; CVSIDE = side; CVEND = t1; SETS[key].root.visible = true; (TICK[key] || []).forEach(u => u(t)); fn(t - t0, t); flushHolds(); setLight(key); MOTES[key]?.(t); HUD.frame(t, HS); }, so); };
+  S(id, t0, tr, SETS[key].root, (lt0, t) => { lsReset(); CULL[key].reset(); CVON = o.split !== false; CVSIDE = side; CVEND = t1; SETS[key].root.visible = true; (TICK[key] || []).forEach(u => u(t)); fn(t - t0, t); flushHolds(); RAINX.length = 0; if (key === 'manor') for (const C of Object.values(CHARS)) { if (!(C.g && C.g.parent === MAN && C.g.visible)) continue; const w = C.g.getWorldPosition(V()), um = C._hold?.R && UMB.includes(C._hold.R.obj); RAINX.push([w.x, w.z, um ? .85 : .45, w.y + (um ? 2.6 : 2.0)]); } setLight(key); MOTES[key]?.(t); HUD.frame(t, HS); }, so); };
 const trackK = (C, off, o = {}) => { const p = C.g.position, y = o.y ?? 1.25; return [{ at: 0, pos: [p.x + off[0], off[1], p.z + off[2]], look: [p.x + (o.lx || 0), y, p.z + (o.lz || 0)], fov: o.fov ?? 46 }]; };
 const pp = (C, SET, lt, sd, p, ry, ex, x = {}) => put(C, SET, live(lt, sd, { p, ry, ex, ...x }, .7));
 const walkTo = (C, SET, t, t0, a, b, dur, ry, ex = 'calm', x = {}) => { const u = (q) => clamp((q - t0) / dur); put(C, SET, { p: [lerp(a[0], b[0], u(t)), 0, lerp(a[1], b[1], u(t))], ry, ex, ...walkAlong(t, (q) => [lerp(a[0], b[0], u(q)), lerp(a[1], b[1], u(q))], { stride: .21, LK, s: C.spec.s, t0, id: C.spec.id }), ...x }); };
