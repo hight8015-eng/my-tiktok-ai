@@ -1,0 +1,8 @@
+polyhaven:jacaranda_tree:1k
+source: polyhaven
+url: https://polyhaven.com/a/jacaranda_tree
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: 17dcf7befb71d514360ef1f43bc82bdff66d234677b33478afec09aebb23cb6f

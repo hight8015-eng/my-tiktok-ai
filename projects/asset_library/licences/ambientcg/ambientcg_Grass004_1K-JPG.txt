@@ -1,0 +1,8 @@
+ambientcg:Grass004:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/Grass004
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-25
+sha256: 4b63495f459db8481f4d5144e4e9069345c81cf898cc71f2216f5dd3bb344469

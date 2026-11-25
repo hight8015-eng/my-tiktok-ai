@@ -1,0 +1,8 @@
+polyhaven:tree_small_02:1k
+source: polyhaven
+url: https://polyhaven.com/a/tree_small_02
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: a533ec7946e6df9d16808f19547ac1a639dff29a5a5318cf10ed3150ad9f618a

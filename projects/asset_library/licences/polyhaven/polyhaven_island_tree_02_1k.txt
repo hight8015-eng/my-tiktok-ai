@@ -1,0 +1,8 @@
+polyhaven:island_tree_02:1k
+source: polyhaven
+url: https://polyhaven.com/a/island_tree_02
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: 68678e76fe34f1478fc725510a0fbfd71688abde00a610c3639c03172cdb0be4

@@ -1023,5 +1023,95 @@
   ],
   "materials": 3,
   "src": "street_lamp_02_1k.gltf"
+ },
+ "models/polyhaven/island_tree_02/1k/island_tree_02_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   4.111,
+   3.427,
+   4.067
+  ],
+  "materials": 3,
+  "src": "island_tree_02_1k.gltf"
+ },
+ "models/polyhaven/wild_rooibos_bush/1k/wild_rooibos_bush_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   2.278,
+   0.544,
+   0.843
+  ],
+  "materials": 3,
+  "src": "wild_rooibos_bush_1k.gltf"
+ },
+ "models/polyhaven/fern_02/1k/fern_02_1k.gltf": {
+  "surfaces": [],
+  "tris": 6232,
+  "size": [
+   1.973,
+   0.428,
+   1.724
+  ],
+  "materials": 1,
+  "src": "fern_02_1k.gltf"
+ },
+ "models/polyhaven/GothicBed_01/1k/GothicBed_01_1k.gltf": {
+  "surfaces": [
+   0.28,
+   0.29
+  ],
+  "tris": 8000,
+  "size": [
+   1.492,
+   1.535,
+   2.041
+  ],
+  "materials": 1,
+  "src": "GothicBed_01_1k.gltf"
+ },
+ "models/polyhaven/ClassicNightstand_01/1k/ClassicNightstand_01_1k.gltf": {
+  "surfaces": [
+   0.29,
+   0.31,
+   0.99,
+   1.0
+  ],
+  "tris": 2002,
+  "size": [
+   0.568,
+   0.7,
+   0.424
+  ],
+  "materials": 1,
+  "src": "ClassicNightstand_01_1k.gltf"
+ },
+ "models/polyhaven/painted_wooden_nightstand/1k/painted_wooden_nightstand_1k.gltf": {
+  "surfaces": [
+   0.76,
+   1.0
+  ],
+  "tris": 470,
+  "size": [
+   0.505,
+   0.616,
+   0.509
+  ],
+  "materials": 1,
+  "src": "painted_wooden_nightstand_1k.gltf"
+ },
+ "models/polyhaven/boombox/1k/boombox_1k.gltf": {
+  "surfaces": [
+   0.56
+  ],
+  "tris": 8000,
+  "size": [
+   0.724,
+   0.47,
+   0.186
+  ],
+  "materials": 2,
+  "src": "boombox_1k.gltf"
  }
 }

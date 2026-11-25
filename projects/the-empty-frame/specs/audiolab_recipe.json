@@ -1,0 +1,701 @@
+{
+ "name": "ls_audiolab",
+ "objects": [
+  {
+   "kind": "box",
+   "name": "floor",
+   "size": [
+    8,
+    0.1,
+    6
+   ],
+   "pos": [
+    0,
+    -0.05,
+    0.0
+   ],
+   "color": "#3a3d46",
+   "res": 2048,
+   "tex": {
+    "pbr": "WoodFloor064",
+    "tile": 2.5,
+    "tint": "#6a7088",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "ceiling",
+   "size": [
+    8,
+    0.2,
+    6
+   ],
+   "pos": [
+    0,
+    3.3000000000000003,
+    0.0
+   ],
+   "color": "#23262e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#6a7088",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_back",
+   "size": [
+    8,
+    3.2,
+    0.3
+   ],
+   "pos": [
+    0,
+    1.6,
+    -3.15
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#6a7088",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_front",
+   "size": [
+    8,
+    3.2,
+    0.3
+   ],
+   "pos": [
+    0,
+    1.6,
+    3.15
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#6a7088",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_l",
+   "size": [
+    0.3,
+    3.2,
+    6
+   ],
+   "pos": [
+    -4.15,
+    1.6,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#6a7088",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_r",
+   "size": [
+    0.3,
+    3.2,
+    6
+   ],
+   "pos": [
+    4.15,
+    1.6,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#6a7088",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "lab_desk",
+   "size": [
+    3.2,
+    0.06,
+    0.9
+   ],
+   "pos": [
+    0,
+    0.78,
+    -2.1
+   ],
+   "color": "#4a4a52",
+   "group": "ldesk"
+  },
+  {
+   "kind": "box",
+   "name": "lab_desk_b",
+   "size": [
+    3.0,
+    0.74,
+    0.8
+   ],
+   "pos": [
+    0,
+    0.38,
+    -2.1
+   ],
+   "color": "#2e2e36",
+   "group": "ldesk"
+  },
+  {
+   "kind": "box",
+   "name": "cable_a",
+   "size": [
+    2.6,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.02,
+    -1.6
+   ],
+   "color": "#101014"
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_1",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    -3.1,
+    0,
+    -2.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_2",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    3.1,
+    0,
+    -2.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "drawer_cabinet_3",
+   "file": "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf",
+   "pos": [
+    3.6,
+    0,
+    0.8
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_04_4",
+   "file": "models/polyhaven/potted_plant_04/1k/potted_plant_04_1k.gltf",
+   "pos": [
+    -3.4,
+    0,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.1,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "metal_trash_can_5",
+   "file": "models/polyhaven/metal_trash_can/1k/metal_trash_can_1k.gltf",
+   "pos": [
+    1.9,
+    0,
+    -1.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.45,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "television_02_6",
+   "file": "models/polyhaven/television_02/1k/television_02_1k.gltf",
+   "pos": [
+    -1.0,
+    0.81,
+    -2.3
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "height": 0.55,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "television_02_7",
+   "file": "models/polyhaven/television_02/1k/television_02_1k.gltf",
+   "pos": [
+    1.0,
+    0.81,
+    -2.3
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "height": 0.55,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "boombox_8",
+   "file": "models/polyhaven/boombox/1k/boombox_1k.gltf",
+   "pos": [
+    -2.3,
+    0,
+    1.6
+   ],
+   "rot": [
+    0,
+    40,
+    0
+   ],
+   "height": 0.35,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "box",
+   "name": "console",
+   "size": [
+    1.4,
+    0.08,
+    0.5
+   ],
+   "pos": [
+    0,
+    0.84,
+    -1.85
+   ],
+   "color": "#1a1a20",
+   "group": "console"
+  },
+  {
+   "kind": "box",
+   "name": "console_led_emit",
+   "size": [
+    1.2,
+    0.02,
+    0.3
+   ],
+   "pos": [
+    0,
+    0.885,
+    -1.85
+   ],
+   "color": "#3dff7a",
+   "emit": 0.7,
+   "albedo": "#061008",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "spk_l",
+   "size": [
+    0.35,
+    0.6,
+    0.35
+   ],
+   "pos": [
+    -1.5,
+    1.1,
+    -2.3
+   ],
+   "color": "#1a1a1e",
+   "group": "spk"
+  },
+  {
+   "kind": "box",
+   "name": "spk_r",
+   "size": [
+    0.35,
+    0.6,
+    0.35
+   ],
+   "pos": [
+    1.5,
+    1.1,
+    -2.3
+   ],
+   "color": "#1a1a1e",
+   "group": "spk"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_9",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -3.380764170040486,
+    0.9,
+    -2.6
+   ],
+   "rot": [
+    0,
+    2.0781235234688307,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_1",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_10",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.998571745946385,
+    0.9,
+    -2.6
+   ],
+   "rot": [
+    0,
+    0.6190961372428561,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_1",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_11",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -3.380764170040486,
+    1.72,
+    -2.6
+   ],
+   "rot": [
+    0,
+    -6.989361279064285,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_1",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_12",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -3.0743041551523924,
+    1.72,
+    -2.6
+   ],
+   "rot": [
+    0,
+    -2.779306359227764,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_1",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_13",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -3.380764170040486,
+    2.0,
+    -2.6
+   ],
+   "rot": [
+    0,
+    2.5991925102458904,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_1",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_14",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8192358299595144,
+    0.36,
+    -2.6
+   ],
+   "rot": [
+    0,
+    -4.325345574273511,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_15",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    3.1510345615330397,
+    0.36,
+    -2.6
+   ],
+   "rot": [
+    0,
+    -6.275150317360923,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_16",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8192358299595144,
+    0.64,
+    -2.6
+   ],
+   "rot": [
+    0,
+    -4.644521364326222,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_17",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8192358299595144,
+    1.72,
+    -2.6
+   ],
+   "rot": [
+    0,
+    2.7985467040271264,
+    0
+   ],
+   "height": 0.25,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "desk_lamp_arm_01_18",
+   "file": "models/polyhaven/desk_lamp_arm_01/1k/desk_lamp_arm_01_1k.gltf",
+   "pos": [
+    1.5,
+    0.81,
+    -2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.5,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_radio_transceiver_19",
+   "file": "models/polyhaven/vintage_radio_transceiver/1k/vintage_radio_transceiver_1k.gltf",
+   "pos": [
+    2.4,
+    0.78,
+    -2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.25,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "cyl",
+   "name": "mug_a",
+   "r": 0.045,
+   "h": 0.1,
+   "pos": [
+    0.75,
+    0.86,
+    -1.75
+   ],
+   "color": "#c0283a",
+   "seg": 10
+  }
+ ],
+ "style": {
+  "bevel": 0.02
+ },
+ "lowres": [
+  "screens_emit",
+  "bezels"
+ ],
+ "_spec": {
+  "brief": "police forensic audio lab: a long desk with monitors (waveform on screen), a mixing console, speakers, shelves of tapes and files, an evidence board",
+  "genre": "detective mystery",
+  "style": "toon_ink storybook",
+  "era": "modern",
+  "time": "night",
+  "mood": "dark room, blue monitor glow",
+  "density": "high"
+ },
+ "world": {
+  "color": "#0a0c14",
+  "strength": 0.12
+ },
+ "_room": [
+  -4.0,
+  -3,
+  4.0,
+  3,
+  3.2
+ ],
+ "_lanes": [
+  [
+   -0.8,
+   -1.2,
+   0.8,
+   2.8
+  ]
+ ],
+ "lights": [
+  {
+   "name": "light_p0",
+   "type": "point",
+   "pos": [
+    0,
+    1.4,
+    -2.4
+   ],
+   "color": "#7fb8ff",
+   "power": 60,
+   "engine_power": 1.5
+  },
+  {
+   "name": "light_p1",
+   "type": "point",
+   "pos": [
+    1.5,
+    1.4,
+    -2.0
+   ],
+   "color": "#ffcf90",
+   "power": 40,
+   "engine_power": 1.2
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.6,
+    2.8
+   ],
+   "look": [
+    0,
+    1.0,
+    -2.5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "name": "ls_interro",
+ "project": "the-empty-frame",
+ "type": "interior",
+ "brief": "police interrogation room: steel table, two chairs, a hanging lamp, a one-way mirror, a filing cabinet, a wall clock",
+ "genre": "detective mystery",
+ "style": "toon_ink storybook",
+ "era": "modern",
+ "time": "night",
+ "weather": "none",
+ "mood": "hard top light, cold grey walls",
+ "density": "medium",
+ "room": {
+  "size": [
+   6,
+   3,
+   5
+  ],
+  "z0": -2.5,
+  "floor": "Concrete048",
+  "walls": "Concrete046",
+  "ceiling": "Plaster007",
+  "tint": "#7a8090",
+  "tex_tile": 2.5
+ },
+ "world": {
+  "color": "#0c0e14",
+  "strength": 0.12
+ },
+ "lanes": [
+  [
+   -0.6,
+   0.6,
+   0.6,
+   2.3
+  ]
+ ],
+ "layers": [
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "int_table",
+   "size": [
+    1.8,
+    0.06,
+    1.0
+   ],
+   "pos": [
+    0,
+    0.76,
+    -0.4
+   ],
+   "color": "#7a7a82",
+   "group": "itable"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "int_tleg",
+   "size": [
+    1.6,
+    0.72,
+    0.8
+   ],
+   "pos": [
+    0,
+    0.37,
+    -0.4
+   ],
+   "color": "#4a4a52",
+   "group": "itable"
+  },
+  {
+   "layer": 1,
+   "kind": "box",
+   "name": "mirror_glass",
+   "size": [
+    2.6,
+    1.3,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.6,
+    -2.47
+   ],
+   "color": "#1a2230",
+   "rough": 0.15
+  },
+  {
+   "layer": 1,
+   "kind": "box",
+   "name": "mirror_frame",
+   "size": [
+    2.8,
+    1.5,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.6,
+    -2.49
+   ],
+   "color": "#3a3a42"
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "hanging_industrial_lamp",
+   "at": [
+    [
+     0,
+     2.35,
+     -0.4
+    ]
+   ],
+   "height": 0.5
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "drawer_cabinet",
+   "at": [
+    [
+     2.55,
+     0,
+     -2.0
+    ]
+   ],
+   "ry": -90,
+   "height": 1.4
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "wall_clock",
+   "at": [
+    [
+     -2.97,
+     2.3,
+     -0.8
+    ]
+   ],
+   "ry": 90,
+   "height": 0.4,
+   "mount": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "metal_trash_can",
+   "at": [
+    [
+     2.6,
+     0,
+     1.4
+    ]
+   ],
+   "height": 0.5
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "cardboard_box_01",
+   "at": [
+    [
+     -2.5,
+     0,
+     1.6
+    ],
+    [
+     -2.4,
+     0.3,
+     1.6
+    ]
+   ],
+   "height": 0.3
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "clipboard",
+   "at": [
+    [
+     0.35,
+     0.79,
+     -0.3
+    ]
+   ],
+   "ry": 10,
+   "height": 0.03,
+   "on": true
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "office_notepads",
+   "at": [
+    [
+     -0.4,
+     0.79,
+     -0.5
+    ]
+   ],
+   "height": 0.05,
+   "on": true
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pipe_v",
+   "size": [
+    0.08,
+    3,
+    0.08
+   ],
+   "pos": [
+    2.9,
+    1.5,
+    -2.4
+   ],
+   "color": "#5a5a62"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "exit_emit",
+   "size": [
+    0.6,
+    0.22,
+    0.05
+   ],
+   "pos": [
+    0,
+    2.75,
+    2.47
+   ],
+   "color": "#3dff7a",
+   "emit": 1.0,
+   "albedo": "#0a1a0e",
+   "nobevel": true
+  }
+ ],
+ "practicals": [
+  {
+   "pos": [
+    0,
+    2.0,
+    -0.4
+   ],
+   "color": "#fff0d0",
+   "power": 90,
+   "engine_power": 1.6
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.6,
+    2.2
+   ],
+   "look": [
+    0,
+    1.0,
+    -2
+   ]
+  }
+ ]
+}

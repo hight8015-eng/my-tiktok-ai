@@ -1767,6 +1767,251 @@
     "Tina": "All"
    },
    "date": "2026-11-24"
+  },
+  "polyhaven:GothicBed_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/GothicBed_01",
+   "file_url": "https://api.polyhaven.com/files/GothicBed_01",
+   "path": "models/polyhaven/GothicBed_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "abc6cbacaa441af6e66fb2a040a801d5700d07b03af0b0e88e6e608bd23e2f51",
+   "size_mb": 1.155213,
+   "authors": {
+    "Kirill Sannikov": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:ClassicNightstand_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/ClassicNightstand_01",
+   "file_url": "https://api.polyhaven.com/files/ClassicNightstand_01",
+   "path": "models/polyhaven/ClassicNightstand_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "007c171769ef37103b6e86c79fe8f5f9a53d9b9a4984b59bcd3f499b231bd047",
+   "size_mb": 0.44494,
+   "authors": {
+    "Kirill Sannikov": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:painted_wooden_nightstand:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/painted_wooden_nightstand",
+   "file_url": "https://api.polyhaven.com/files/painted_wooden_nightstand",
+   "path": "models/polyhaven/painted_wooden_nightstand",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "79650d0967280901672e1ab02d8e40724e8f6a62f312652c81917f6d38301eb2",
+   "size_mb": 2.151507,
+   "authors": {
+    "Kirill Sannikov": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:boombox:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/boombox",
+   "file_url": "https://api.polyhaven.com/files/boombox",
+   "path": "models/polyhaven/boombox",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "29e6e5155f64d688920a000a053785a243de018f938fd6c583afa12acdcfa920",
+   "size_mb": 3.068296,
+   "authors": {
+    "Thomas Paul Mouilleron": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:island_tree_02:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/island_tree_02",
+   "file_url": "https://api.polyhaven.com/files/island_tree_02",
+   "path": "models/polyhaven/island_tree_02",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "68678e76fe34f1478fc725510a0fbfd71688abde00a610c3639c03172cdb0be4",
+   "size_mb": 46.172406,
+   "authors": {
+    "Rob Tuytel": "scanning, processing",
+    "Rico Cilliers": "cleanup, processing"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:tree_small_02:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/tree_small_02",
+   "file_url": "https://api.polyhaven.com/files/tree_small_02",
+   "path": "models/polyhaven/tree_small_02",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "a533ec7946e6df9d16808f19547ac1a639dff29a5a5318cf10ed3150ad9f618a",
+   "size_mb": 100.974143,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:wild_rooibos_bush:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/wild_rooibos_bush",
+   "file_url": "https://api.polyhaven.com/files/wild_rooibos_bush",
+   "path": "models/polyhaven/wild_rooibos_bush",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "14036bd78cf7f6fdf27909b64a7c4ca1383cc5b09077ffdceb7efe4a3b73446b",
+   "size_mb": 2.464496,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "photography"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:Sofa_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/Sofa_01",
+   "file_url": "https://api.polyhaven.com/files/Sofa_01",
+   "path": "models/polyhaven/Sofa_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "acef9148f17f5c07107d48f20f8a06432a264cb257536fd1236c547e47ba4ed3",
+   "size_mb": 0.517935,
+   "authors": {
+    "Kirill Sannikov": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:WoodenTable_01:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/WoodenTable_01",
+   "file_url": "https://api.polyhaven.com/files/WoodenTable_01",
+   "path": "models/polyhaven/WoodenTable_01",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "ce31b3f31b612879a4dfc078dd3218d4a30c79bc7a384f94cc8d16a5d3a6389c",
+   "size_mb": 0.554348,
+   "authors": {
+    "Ethan Place": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:chinese_armchair:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/chinese_armchair",
+   "file_url": "https://api.polyhaven.com/files/chinese_armchair",
+   "path": "models/polyhaven/chinese_armchair",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "9fde1dfd7f317fad931e7a007b9c80e8b994af933f5d66f72a4bde8a627551d8",
+   "size_mb": 1.703306,
+   "authors": {
+    "Kirill Sannikov": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:fern_02:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/fern_02",
+   "file_url": "https://api.polyhaven.com/files/fern_02",
+   "path": "models/polyhaven/fern_02",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "481b235d73bef510dafd9c80f9b1504e585deb626025f7925d821f35cebd6621",
+   "size_mb": 1.146361,
+   "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+   },
+   "date": "2026-11-25"
+  },
+  "polyhaven:jacaranda_tree:1k": {
+   "source": "polyhaven",
+   "kind": "model",
+   "url": "https://polyhaven.com/a/jacaranda_tree",
+   "file_url": "https://api.polyhaven.com/files/jacaranda_tree",
+   "path": "models/polyhaven/jacaranda_tree",
+   "formats": [
+    "gltf"
+   ],
+   "licence": "CC0-1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "evidence": "All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.",
+   "sha256": "17dcf7befb71d514360ef1f43bc82bdff66d234677b33478afec09aebb23cb6f",
+   "size_mb": 214.609299,
+   "authors": {
+    "Rob Tuytel": "guidance",
+    "Rico Cilliers": "All"
+   },
+   "date": "2026-11-25"
+  },
+  "ambientcg:Grass004:1K-JPG": {
+   "source": "ambientcg",
+   "kind": "material",
+   "url": "https://ambientcg.com/a/Grass004",
+   "file_url": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip",
+   "path": "materials/ambientcg/Grass004/1K-JPG",
+   "licence": "CC0-1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "evidence": "All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.",
+   "sha256": "4b63495f459db8481f4d5144e4e9069345c81cf898cc71f2216f5dd3bb344469",
+   "size_mb": 11.003149,
+   "date": "2026-11-25"
   }
  }
 }

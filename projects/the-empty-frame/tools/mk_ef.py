@@ -65,10 +65,49 @@ def fascinator(col, feather):                      # a bun + a small tilted pill
         poly(d, cr([(CX + 70, 330), (CX + 200, 300), (CX + 220, 345), (CX + 90, 375)], 4), hexc('#1a1a22'))
         line(d, [(CX + 150, 320), (CX + 190, 240), (CX + 260, 200), (CX + 300, 215)], lw=14 * K, col=hexc(feather)); line(d, [(CX + 150, 320), (CX + 190, 240), (CX + 260, 200), (CX + 300, 215)], lw=5 * K, col=shade(hexc(feather), .7))
     return f
+def bob(col):                                       # chin-length bob: the skull cap flows down both sides to the jaw (joined to the head)
+    def f(d, view='F'):
+        c = hexc(col)
+        if view == 'B': back_cap(d, c, 700); return
+        skull_cap(d, c, 465)
+        for sg in (-1, 1):
+            if view == 'S' and sg > 0: continue
+            poly(d, cr([(CX + sg * 236, 540), (CX + sg * 250, 640), (CX + sg * 232, 720), (CX + sg * 190, 728), (CX + sg * 196, 640), (CX + sg * 205, 548)], 5), c)
+        poly(d, cr([(CX - 150, 500), (CX - 40, 470), (CX + 60, 520), (CX - 60, 540)], 4), shade(c, 1.15))      # a side-swept fringe
+    return f
+def tonsure(col):                                   # bald crown, a band of grey hair round the sides and back (attached at the temples)
+    def f(d, view='F'):
+        c = hexc(col)
+        if view == 'B': poly(d, cr([(CX - 236, 520), (CX - 226, 640), (CX, 700), (CX + 226, 640), (CX + 236, 520), (CX + 200, 600), (CX, 640), (CX - 200, 600)], 5), c); return
+        for sg in (-1, 1):
+            if view == 'S' and sg > 0: continue
+            poly(d, cr([(CX + sg * 238, 520), (CX + sg * 250, 600), (CX + sg * 236, 660), (CX + sg * 205, 640), (CX + sg * 214, 560)], 5), c)
+    return f
+def receding(col):
+    def f(d, view='F'):
+        c = hexc(col)
+        if view == 'B': back_cap(d, c, 690); return
+        skull_cap(d, c, 500)
+    return f
+def curlers(col):                                   # a hair cap with three curlers (a neighbour woken by the scream)
+    def f(d, view='F'):
+        c = hexc(col); skull_cap(d, c, 470) if view != 'B' else back_cap(d, c, 720)
+        for i, x in enumerate((-110, 0, 110)): ell(d, CX + x, 360 + abs(x) * .25, 42, 30, hexc('#e8a0b8'), lw=6 * K)
+    return f
+def headphones(col):
+    def f(d, view='F'):
+        c = hexc(col); skull_cap(d, c, 480) if view != 'B' else back_cap(d, c, 720)
+        line(d, arc(CX, 600, 262, 258, 200, 340, 24), lw=22 * K, col=hexc('#2a2a30'))
+        for sg in (-1, 1):
+            if view == 'S' and sg > 0: continue
+            ell(d, CX + sg * 258, 600, 46, 64, hexc('#2a2a30')); ell(d, CX + sg * 258, 600, 26, 40, hexc('#c0283a'))
+    return f
 CH = {'C21': (deerstalker, '#b08a52'), 'C22': (tophat('#16141a', '#8a1e2a'), '#5a3a28'), 'C23': (flatcap('#6a5a48'), '#5a6068'),
       'C24': (bun('#b8b8c0'), '#e8e8ec'), 'C25': (bun('#e9c46a'), '#3a5a9a'), 'C26': (fascinator('#7a4a2a', '#f2e6c8'), '#a8242e'),
       'C27': (tophat('#16141a', '#2a2a30'), '#1a1a20'), 'C28': (bald, '#1a1a20'), 'C29': (guardcap, '#1f2c4a'),
-      'C30': (bun('#9a9aa4'), '#2e6a4a'), 'C31': (tophat('#4a3424', '#c8a050'), '#3a2a22'), 'C32': (fascinator('#e9c46a', '#b04a9a'), '#5a2a7a'), 'C33': (bald, '#2a2a34')}
+      'C30': (bun('#9a9aa4'), '#2e6a4a'), 'C31': (tophat('#4a3424', '#c8a050'), '#3a2a22'), 'C32': (fascinator('#e9c46a', '#b04a9a'), '#5a2a7a'), 'C33': (bald, '#2a2a34'),
+      'C34': (bob('#6a3a22'), '#a8243a'), 'C35': (tonsure('#b8b8bc'), '#16141a'), 'C36': (receding('#c8c8cc'), '#c8a040'), 'C37': (bald, '#6a4a2a'),
+      'C38': (curlers('#8a6a4a'), '#7a5a9a'), 'C39': (guardcap, '#1f2c4a'), 'C40': (headphones('#2a1a10'), '#3a5a7a')}
 out = sys.argv[1]; ONLY = os.environ.get('ONLY')
 for cid, (hat, col) in CH.items():
     if ONLY and cid not in ONLY.split(','): continue

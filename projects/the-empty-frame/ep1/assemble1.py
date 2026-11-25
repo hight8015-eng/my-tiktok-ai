@@ -1,6 +1,6 @@
 # builds ep7/shots.js: ep4 engine-side prefix (world, props, helpers, p4reset) + LT (line starts from timing.json) + block7.js + a cover.
 import json
-SRC = r'E:/Claude Animate/projects/the-puppet-master/ep4/shots.js'; OUT = r'E:/Claude Animate/projects/the-empty-frame/ep1/shots.js'
+SRC = r'E:/Claude Animate/projects/the-empty-frame/lib/prefix_shots.js'; OUT = r'E:/Claude Animate/projects/the-empty-frame/ep1/shots.js'
 s = open(SRC, encoding='utf-8').read(); blk = open(r'E:/Claude Animate/projects/the-empty-frame/ep1/block1.js', encoding='utf-8').read()
 T = json.load(open(r'E:/Claude Animate/projects/the-empty-frame/ep1/timing.json', encoding='utf-8'))
 LT = [round(i[0], 3) for i in T['islands']]

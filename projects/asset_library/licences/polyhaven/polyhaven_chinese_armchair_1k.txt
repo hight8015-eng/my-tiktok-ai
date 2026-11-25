@@ -1,0 +1,8 @@
+polyhaven:chinese_armchair:1k
+source: polyhaven
+url: https://polyhaven.com/a/chinese_armchair
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: 9fde1dfd7f317fad931e7a007b9c80e8b994af933f5d66f72a4bde8a627551d8
