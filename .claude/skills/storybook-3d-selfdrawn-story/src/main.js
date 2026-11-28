@@ -364,6 +364,7 @@ window.refsheet = (o = {}) => {
 };
 const LEGY = .95;
 window.SHOTLIST = SHOTS.map(s => [s.id, s.t0, s.t1]);
+window.__E = E; window.__headBall = headBall; window.__SPRG = SPRG;   // v9.6 tools/shot_checks.js (frame QC: heads cut / hidden / pops / props on faces / water / floor)
 // v7.5 footstep times without rendering: run every shot's pose code once per video frame and collect walkAlong heel strikes
 window.steps = (t0 = 0, t1 = timing.end) => { globalThis.STEPLOG = []; const out = [];
   for (let f = Math.round(t0 * 30); f <= Math.round(t1 * 30); f++) { const t = f / 30; let i = SHOTS.length - 1; for (let k = 0; k < SHOTS.length; k++) if (t < SHOTS[k].t1) { i = k; break; }

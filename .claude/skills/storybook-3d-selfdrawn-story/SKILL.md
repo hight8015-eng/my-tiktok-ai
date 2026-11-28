@@ -496,6 +496,21 @@ Research basis: Ekman FACS (action units), Ed Hooks 'Acting for Animators', Disn
   threat: leanIn -> menace; stays cool: handsBehind -> coldStare; figures it out: thinking -> realize -> point ...).
 - Contact sheets: output/ใบหน้าตามสถานการณ์.jpg, output/ท่าทางตามสถานการณ์.jpg (bench {act:[...], faceOnly, who, beats, lt}).
 
+## Ricks Clips V1.3 upgrade (v9.6, reference/ricksclips_kit/ADOPTION_V13.md)
+- Film gate on every render: `python tools/film_gate.py out/<clip>.mp4 --root .` (kit check_film.py in rk13/, measured Rick bands;
+  project.json `profile`: classic | comedy | mystery | epic | calm moves only the style bands; `light`: day | morning | golden | dusk | night | story).
+- Camera grammar (supersedes "picture change every 1.3 s"): rests 2-3.5 per 10 s, travel p90 2-6 s, one flowing 4-5 s follow move per 10 s, roll < 1.1 deg/f.
+- Ending: stop 0.15-0.65 s after the last word, no fade, last 0.5 s within 11 dB of the voice.
+- Staging level asked once (Simple / Standard / Epic); simplify a shot BEFORE building it; round cap: same check fails twice -> simplify.
+- Five stops: story, script + voice, storyboard, moving preview, final. Daylight is the default light; check the storyboard for a colour cast.
+- One pose line per character per shot (how the camera sees them + the pose for that view); sitting/riding/lying/steep angles get their own pose.
+- Sound: `python tools/sound_index.py` then `python tools/sound_index.py find door slam [--music]`; only cc0/own/licensed files by default.
+  The CB Sound Pack is `unverified` (Epidemic / Artlist / a commercial song): the user must hold the licence before using it.
+- Shot checks (kit's 7 auto checks, ported): `GPU=1 node src/shot_checks.js out/shot_checks.json 2` (HEAD_CUT, HEAD_HIDDEN, POP, HAND_JUMP,
+  FACE_PROP, IN_WATER, FOOT_IN_FLOOR). Staging budget: `python tools/staging.py <episode> --level standard`. Moving preview: `STEP=2` render.
+- Vendored kit tools in rk13/tools: jobs.py (job deadlines), image_assets.py (backdrops/decals/textures with licence records),
+  collect_references.py, elevenlabs_tts.py / fish_tts.py (keys only in %USERPROFILE% files).
+
 ## Hybrid Elastic Cartoon 3D (v9.3, src/elastic.js; user's motion MASTER PROMPT, full map: reference/MOTION_STANDARD.md)
 - House standard for every new project: exaggerate the movement, keep identity, every action readable; all deformation
   returns to 1.0. Project dial project.json `motion: { elastic: 0..1 }` (0 = v9.2 look; fables 1, PM .6, detective .35).

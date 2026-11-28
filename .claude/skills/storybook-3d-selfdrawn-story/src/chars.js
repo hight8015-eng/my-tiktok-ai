@@ -897,7 +897,7 @@ export function updateSprites(cam) {
     const [x0, y0, x1, y1] = M.body; const lx = ((x0 + x1) / 2 - C.cx) * K2 * (mir ? -1 : 1), ly = .91 - ((y0 + y1) / 2 - M.gap[1]) * K2;
     const cb = C.torso.localToWorld(new THREE.Vector3(0, ly, 0)).addScaledVector(s_r, lx * s * Math.cos(rollB)).addScaledVector(s_v, (ST_.capsule ? .08 + ((C.spec.long || 1) - 1) * .3 : -.14) * s); // v4.12: capsule body sits in front of the leg tops
     const BK = C.bodyK || { w: 1, h: 1, head: 1 }, sq = clamp(C.sq || 0, -.45, .6), bh0 = (y1 - y0) * K2 * s, bh = bh0 * BK.h; cb.y += -(bh0 - bh) / 2 + bh / 2 * sq; const LG = C.spec.long || 1; // v4.20 long dress/robe: same top, hem reaches lower
-    const bhL = bh * LG; cb.y -= (bhL - bh) / 2; // v4 squash/stretch, feet stay planted; v4.7 shorter torso keeps its hem
+    const bhL = bh * LG + (LG > 1.05 && C.BD ? Math.max(0, C.BD.legL - 1) * LEG * s * .92 : 0); cb.y -= (bhL - bh) / 2;   // v9.5 long coats reach as far down on longer legs // v4 squash/stretch, feet stay planted; v4.7 shorter torso keeps its hem
     place(C.sb, cb, yaw, rollB, (x1 - x0) * K2 * s * BK.w * (1 - (C.br || 0) * .5) * (1 - sq * .5) * turnW, bhL * (1 + (C.br || 0)) * (1 + sq), mir);
     { const bd = C.bend || 0, sc = C.sCurve || 0, rp = C.ripple || 0, gB = C.sb.geometry, PB = gB.attributes.position;   // v9.4 body: C-bend / S-curve / ripple (bottom stays planted)
       if (bd || sc || rp || gB.userData.bent) { const bx = gB.userData.bx || (gB.userData.bx = Float32Array.from({ length: PB.count }, (_, i) => PB.getX(i))), tt = ANIM.t || 0, sg = mir ? -1 : 1;

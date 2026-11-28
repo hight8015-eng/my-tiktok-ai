@@ -39,7 +39,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int', '-c:v', 'libx264', '-preset', 'medium', '-crf', process.env.PCRF || '12', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     await p.evaluate(q => { window.JQ = q; }, +(process.env.JQ || .97));   // v8.4: near-lossless JPEG frames (was .92) + BT.709 limited-range tags + crf 12 parts
     let T = Date.now();
-    for (let f = a; f < z; f++) { const d = await p.evaluate(([t, n]) => frame(t, { nocap: n }), [f / 30, nocap]); if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); if ((f - a) % 30 === 29) console.log(out, f, ((Date.now() - T) / (f - a + 1) | 0) + 'ms/f'); }
+    const STEP = Math.max(1, +(process.env.STEP || 1));   // v9.6 moving preview: STEP=2 renders every 2nd frame and holds it (2x faster), STEP=3 3x
+    for (let f = a; f < z; f += STEP) { const d = await p.evaluate(([t, n]) => frame(t, { nocap: n }), [f / 30, nocap]); const buf = Buffer.from(d.split(',')[1], 'base64'); for (let k = 0; k < Math.min(STEP, z - f); k++) if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); if ((f - a) % 30 === 29) console.log(out, f, ((Date.now() - T) / (f - a + 1) | 0) + 'ms/f'); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
   }
   await b.close(); srv.close();

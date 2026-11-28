@@ -9,7 +9,11 @@ P = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'src/project.json', enc
 cast = P.get('cast', []); warn = []
 def bt(c): b = c.get('build'); return (b if isinstance(b, str) else (b or {}).get('type')) or 'standard'
 def ft(c): f = c.get('face'); return (f if isinstance(f, str) else (f or {}).get('type')) or 'plain'
-rows = [(c['id'], bt(c), ft(c), c.get('s', .6) * BUILD_H.get(bt(c), 1)) for c in cast]
+seen = set(); uniq = []                                   # costume variants of one person (aaren_s1 next to aaren) count once
+for c in cast:
+    base = c['id'].split('_')[0]
+    if base not in seen: seen.add(base); uniq.append(c)
+rows = [(c['id'], bt(c), ft(c), c.get('s', .6) * BUILD_H.get(bt(c), 1)) for c in uniq]
 for r in rows: print(f'{r[0]:12s} build={r[1]:10s} face={r[2]:8s} height~{r[3]:.2f}')
 nb = len({r[1] for r in rows})
 if len(rows) >= 4 and nb < 3: warn.append(f'only {nb} body type(s) in a cast of {len(rows)}: give the cast at least 3 silhouettes')

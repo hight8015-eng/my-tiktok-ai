@@ -1,0 +1,16 @@
+rick01=references/video/An Unstoppable Spear vs an Unbreakable Shield - Ricks Clips (1080p
+rick02=references/video/Every Memory Has a Price - Ricks Clips (1080p, h264)/Every Memory 
+rick03=references/video/He Could Spot Winning Tickets Just by Looking - Ricks Clips (1080p
+rick04=references/video/How Mine Salting Worked - Ricks Clips (1080p, h264)/How Mine Salti
+rick05=references/video/How One Cart Stopped an Entire Army - Ricks Clips (1080p, h264)/Ho
+rick06=references/video/How Painkillers Actually Work - Ricks Clips (1080p, h264)/How Pain
+rick07=references/video/How a Mirror Rigged a Horse Race - Ricks Clips (1080p, h264)/How a
+rick08=references/video/Levels of Pirate Cannonballs - Ricks Clips (1080p, h264)/Levels of
+rick09=references/video/The Instinct That Makes You Crash - Ricks Clips (1080p, h264)/The 
+rick10=references/video/The Job Nobody Wants in Japan - Ricks Clips (1080p, h264)/The Job 
+rick11=references/video/The Pink Prison Cell Experiment - Ricks Clips (1080p, h264)/The Pi
+rick12=references/video/The Science Behind Slot Machines - Ricks Clips (1080p, h264)/The S
+ours_baboon=episodes/baboon-signalman/baboon_signalman_v1.mp4
+ours_roller=episodes/roller-coaster/roller_coaster_FINAL.mp4
+ours_firecracker_v1=episodes/firecracker/final/firecracker_v1.mp4
+oddheads=~/AppData/Local/Temp/claude/81b2d4a03694082b/af327428-0a31-47ab-b37b

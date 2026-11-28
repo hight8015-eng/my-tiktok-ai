@@ -79,7 +79,7 @@ for c in cast:
     meta[cid] = dict(sprite=sid, scale=c.get('s'), hair=hair_of.get(sid, '?'), outfit=outfit_of.get(sid, '?'), head_heights=hb, palette=palette(sid), faces=faces, qa=qa, issues=issues)
     # ---- 3. the sheet
     W, H = 2400, 1720; S = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(S)
-    d.text((40, 24), f'{cid}  ·  {sid}', font=font(56), fill=FG); d.text((40, 96), 'Character Approval Studio · THE PUPPET MASTER', font=font(26), fill=MU)
+    d.text((40, 24), f'{cid}  ·  {sid}', font=font(56), fill=FG); d.text((40, 96), 'Character Approval Studio · ' + str(P.get('title') or R.name), font=font(26), fill=MU)
     x = 40
     for v, lab in (('F', 'Front'), ('Q', 'Quarter'), ('S', 'Side'), ('B', 'Back'), ('night', 'Front · night')):
         im = Image.open(RAW / f'{cid}_{v}.png').convert('RGB'); im = im.crop((im.width * .14, 0, im.width * .86, im.height)).resize((300, 690)); S.paste(im, (x, 150)); d.text((x, 846), lab, font=font(24), fill=MU); x += 316

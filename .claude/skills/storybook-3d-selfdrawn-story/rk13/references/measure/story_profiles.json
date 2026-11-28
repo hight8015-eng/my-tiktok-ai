@@ -1,0 +1,1053 @@
+{
+ "_about": "STORY PROFILES (CB 2026-11-20 'yes', CB_RULES 11t). Rick is the STRUCTURE, not an average: the style bands follow the story. Every check tool reads its bands through tools/profile.py: base gate file -> the film's profile overlay -> the film's story_overrides. CLASSIC RICK has no overlay, so it gives exactly today's gates. Each non-classic band is cut INSIDE Rick's own film-to-film range (per-film numbers stored in gates_film.json metrics (24 Shorts), gates_scene.json _film_level, gates_detail.json rick_film_medians, gates_head.json, gates_cine.json films (railroads, coasters, drivers, pink_prison, storm_oil), gates_mood.json); 'rick' says where in his range the band sits. Craft floors are in 'locked' and never move. python tools/profile.py sanity proves every band edge sits inside Rick's range and every Rick film passes under at least one profile.",
+ "default": "classic",
+ "order": [
+  "classic",
+  "comedy",
+  "mystery",
+  "epic",
+  "calm"
+ ],
+ "locked": {
+  "_about": "CRAFT FLOORS: the same for every story; a story_overrides entry on any of these is refused (tools/profile.py prints OVERRIDE REFUSED).",
+  "list": [
+   "body in a mesh / through a body, heads cut by edges or objects, half heads (11d, 7)",
+   "clipped highlights <= 0.5 % (gates_cine clip), sharpness, flicker and one-frame flashes (7)",
+   "camera speed p90 and peak caps, roll rate, tilt while resting (gates_film p90, roll_rate_p99; plan p90 15-27.4, peak 60, window p90 22 / peak 26)",
+   "the camera floor: never parked (gates_camera_floor.json, dead still <= 21 % plan / 28.8 % render, camera_floor.py)",
+   "at most 1 hard cut in any 10 s and picture changes over 1.0 per 10 s (11f FAIL line)",
+   "words never clipped, voice speed 1.0 (pace only by tags and sentence length), captions off faces (caption band <= 3 %)",
+   "the dead tail 11r1 (end 0.15-0.65 s after the last word), an event by 1.5 s 11r2, first face <= 1.5 s, no fade-out",
+   "an ambience bed every second; every action has its sound",
+   "the detail FLOOR (gates_detail band lows, per-frame floor), faces readable (head p90 FAIL under 13 %), real poses, moves on their word",
+   "every named thing shown on its word (shows list), line 1 = the act, the proof ending"
+  ],
+  "keys": [
+   "gates_film.json:gate.p90",
+   "gates_film.json:gate.roll_rate_p99",
+   "gates_film.json:gate.pct_hold03",
+   "gates_camera_floor.json",
+   "gates_cine.json:gate.clip",
+   "gates_cine.json:gate.sharp",
+   "gates_cine.json:gate.spec",
+   "gates_look.json",
+   "gates_detail.json:per_frame_floor"
+  ]
+ },
+ "style_keys": {
+  "_about": "Only these keys move with a profile or a story_overrides entry (band [lo, hi], null = open). 'floor_locked': the low edge is a craft floor and stays at the base value.",
+  "gates_film.json:gate.pct_settled": "render: camera at rest, % (classic >= 30)",
+  "gates_film.json:gate.holds_10s": "render: rests per 10 s (classic 2.2-3.8)",
+  "gates_film.json:gate.hold_p50": "render: rest length median s (classic >= 0.53)",
+  "gates_film.json:gate.travel_p90": "render: travel length p90 s (classic 2.1-6.3)",
+  "gates_film.json:gate.p50": "render: camera speed median px/f (classic 2.0-6.1)",
+  "gates_film.json:gate.cuts_10s": "render: jumps per 10 s, jump detector (classic <= 0.9)",
+  "gates_film.json:gate.whips_min": "render: whips per minute (classic <= 10.4)",
+  "gates_film.json:gate.settled_at_longword": "render: at rest on long words % (classic >= 22)",
+  "gates_film.json:gate.words_per_s": "render: voice words per second (classic 3.36-4.5)",
+  "check.picture_changes_10s": "render: picture changes per 10 s (classic <= 0.65, WARN to 1.0; over 1.0 FAILS for every profile)",
+  "plan.pct_settled": "plan: at rest % (classic >= 30)",
+  "plan.rests_10s": "plan: rests per 10 s (classic 2.2-4.5; the plan reads about 1 higher than the picture)",
+  "plan.rest_p50": "plan: rest length median s (classic >= 0.6)",
+  "plan.longest_travel": "plan: longest travel s (classic 3-7)",
+  "plan.speed_p50": "plan: camera speed median px/f (classic 2.0-6.1)",
+  "plan.cuts_10s": "plan: hard cuts per 10 s (classic <= 0.65; over 1.0 FAILS for every profile)",
+  "plan.face_pct": "plan: frames with a face % (classic 45-68)",
+  "plan.world_led": "plan: world-led frames % (classic 22-45)",
+  "plan.closeups_min": "plan: close-up moments per minute (classic >= 2.5)",
+  "plan.head_p90": "plan: biggest head p90 % of height (classic >= 18; under 13 FAILS for every profile)",
+  "plan.pose_changes_10s": "plan: pose or face changes per 10 s on screen (classic >= 4)",
+  "plan.mood_changes_min": "plan: light / colour changes per minute (classic >= 10)",
+  "camera.high_pct": "plan + angle_mix: HIGH angle % (classic >= 15)",
+  "camera.low_pct": "plan + angle_mix: LOW angle % (classic >= 7)",
+  "gates_scene.json:_film_level.base_chroma_max": "scene_look: base chroma ceiling (classic 33)",
+  "gates_scene.json:_film_level.cool_share_min": "scene_look: cool share floor (classic 0.12)",
+  "gates_scene.json:_film_level.hue_families_min": "scene_look: colour families (classic 3)",
+  "gates_cine.json:gate.litC": "cine_look: lit colour strength, accent (classic <= 31)",
+  "gates_cine.json:gate.haze": "cine_look: haze lift of the distance (classic >= 5)",
+  "gates_cine.json:gate.dark_p90": "cine_look: deep shade p90 of the whole film (classic >= 0.40)",
+  "gates_cine.json:gate.Ymean": "cine_look: brightness, untagged stretch (classic 0.38-0.52)",
+  "gates_cine.json:gate.hf": "cine_look: fine detail, ceiling only (classic 0.20-0.58)",
+  "gates_mood.json:dark.deep": "cine_look: deep shade of a DARK stretch (classic >= 0.33)",
+  "gates_mood.json:mid.Ymean": "cine_look: brightness of an untagged stretch (classic 0.38-0.52)",
+  "gates_detail.json:band_scene.regions": {
+   "text": "density_check: shapes per frame, scene (classic 420-1260)",
+   "floor_locked": true
+  },
+  "gates_detail.json:band_scene.hf": {
+   "text": "density_check: fine detail, scene (classic 0.20-0.63)",
+   "floor_locked": true
+  },
+  "gates_detail.json:band_film.regions": {
+   "text": "density_check: shapes per frame, film (classic 450-1100)",
+   "floor_locked": true
+  },
+  "gates_detail.json:band_film.hf": {
+   "text": "density_check: fine detail, film (classic 0.20-0.58)",
+   "floor_locked": true
+  },
+  "gates_head.json:gate.film_head_p90": {
+   "text": "head_size: biggest head p90 (classic pass 18, warn 13; under 13 FAILS for every profile)",
+   "floor_locked": true
+  },
+  "gates_head.json:gate.film_closeups_per_min": "head_size: close-up moments per minute (classic 2.5)",
+  "voice.words_per_s": "script_stats: voice pace words/s (classic 3.45-3.90, WARN 3.30-4.05)",
+  "sound.hits_min": "sound_check: loud hits per minute (classic <= 32, FAIL over 36)",
+  "sound.gap_hits_min": "sound_check: loud hits in the voice gaps per minute (classic <= 3.2, FAIL over 4.5)"
+ },
+ "devices": {
+  "_about": "Rick's story devices as a MENU (11t3). CLASSIC keeps today's fixed counts (each device FAILS on its own in script_stats.py). Other profiles: the 'required' devices FAIL when missing, the rest are a menu and the film needs at least 'min_of_menu' of them. The hook act (line 1 = the act) and the proof ending are always required.",
+  "always_required": [
+   "hook_act",
+   "proof_ending"
+  ],
+  "menu": {
+   "you_see": "'You see' x2 (stakes 8-25 %, science 55-85 %) or one with ONE YOU SEE (11k2)",
+   "mechanism": "a MECHANISM shot on the reveal (11k1)",
+   "mock_props": "the mocker with two MOCK PROPs (11k3)",
+   "time_objects": "a TIME: object per time word (11k4)",
+   "dark_stretch": "one DARK stretch (11k5)",
+   "extreme_gags": "GAG rows: the word made extreme (11g)",
+   "power_moments": "POWER rows: drawn power moments (11f)",
+   "comparison": "COMPARISON row: the everyday comparison insert (11k6)"
+  }
+ },
+ "profiles": {
+  "classic": {
+   "label": "CLASSIC RICK",
+   "button": "Classic Rick (default): today's measured bands",
+   "fits": "a true story told straight: strange act, stakes, science, proof",
+   "devices": {
+    "classic": true
+   },
+   "bands": {}
+  },
+  "comedy": {
+   "label": "COMEDY / CHAOS",
+   "button": "Comedy / chaos: more rests and whips, faster words, more gags",
+   "fits": "a silly, escalating story: a ban, a prank, a contest, a disaster that keeps getting bigger",
+   "devices": {
+    "required": [
+     "hook_act",
+     "proof_ending",
+     "extreme_gags"
+    ],
+    "min_of_menu": 5
+   },
+   "bands": {
+    "gates_film.json:gate.holds_10s": {
+     "pass": [
+      3.0,
+      4.3
+     ],
+     "warn": [
+      2.2,
+      4.8
+     ],
+     "rick": "his busy half: median 3.1 to p90 4.27 (max 4.74) of 24 films"
+    },
+    "gates_film.json:gate.hold_p50": {
+     "pass": [
+      0.45,
+      null
+     ],
+     "warn": [
+      0.37,
+      null
+     ],
+     "rick": "his short-rest films: p10 0.47, min 0.37"
+    },
+    "gates_film.json:gate.travel_p90": {
+     "pass": [
+      1.73,
+      4.8
+     ],
+     "warn": [
+      1.73,
+      6.3
+     ],
+     "rick": "short hops: min 1.73 to p75 4.81"
+    },
+    "gates_film.json:gate.whips_min": {
+     "pass": [
+      null,
+      11.77
+     ],
+     "warn": [
+      null,
+      11.77
+     ],
+     "rick": "up to his max 11.8 a minute"
+    },
+    "gates_film.json:gate.cuts_10s": {
+     "pass": [
+      null,
+      1.66
+     ],
+     "warn": [
+      null,
+      2.5
+     ],
+     "rick": "jump detector p90 1.66, max 2.5 (samurai, mirror horse race bursts)"
+    },
+    "gates_film.json:gate.words_per_s": {
+     "pass": [
+      3.6,
+      4.06
+     ],
+     "warn": [
+      3.36,
+      4.5
+     ],
+     "rick": "his fast tellers: p25 3.61 to max 4.06"
+    },
+    "plan.rests_10s": {
+     "pass": [
+      3.0,
+      5.3
+     ],
+     "warn": [
+      0.9,
+      null
+     ],
+     "rick": "picture 3.0-4.3 + about 1 plan offset"
+    },
+    "plan.rest_p50": {
+     "pass": [
+      0.47,
+      null
+     ],
+     "warn": [
+      0.4,
+      null
+     ],
+     "rick": "p10 0.47"
+    },
+    "plan.longest_travel": {
+     "pass": [
+      2.0,
+      7.0
+     ],
+     "warn": [
+      0.0,
+      9.5
+     ],
+     "rick": "short hops allowed: travel p90 min 1.73"
+    },
+    "plan.pose_changes_10s": {
+     "pass": [
+      5.0,
+      null
+     ],
+     "warn": [
+      4.0,
+      null
+     ],
+     "rick": "Rick 3-7 on one figure: the busy end"
+    },
+    "plan.closeups_min": {
+     "pass": [
+      3.0,
+      null
+     ],
+     "warn": [
+      2.0,
+      null
+     ],
+     "rick": "cashiers 4.1, idea zone 4.6, second draw 4.3"
+    },
+    "gates_cine.json:gate.litC": {
+     "pass": [
+      null,
+      38.0
+     ],
+     "warn": [
+      null,
+      44.0
+     ],
+     "rick": "brighter accent: storm oil 43.4, railroads 30.1"
+    },
+    "gates_mood.json:mid.Ymean": {
+     "pass": [
+      0.4,
+      0.56
+     ],
+     "warn": [
+      0.33,
+      0.6
+     ],
+     "rick": "Rick's films 0.40-0.51; DAY frames to 0.66"
+    },
+    "gates_cine.json:gate.Ymean": {
+     "pass": [
+      0.4,
+      0.56
+     ],
+     "warn": [
+      0.33,
+      0.6
+     ],
+     "rick": "pink prison 0.505; DAY frames to 0.66"
+    },
+    "voice.words_per_s": {
+     "pass": [
+      3.65,
+      4.06
+     ],
+     "warn": [
+      3.45,
+      4.06
+     ],
+     "rick": "upper half: median 3.71 to max 4.06"
+    },
+    "sound.hits_min": {
+     "pass": [
+      22.0,
+      32.0
+     ],
+     "warn": [
+      16.0,
+      36.0
+     ],
+     "rick": "median 22 to max 31"
+    },
+    "gates_film.json:gate.pct_settled": {
+     "pass": [
+      21,
+      null
+     ],
+     "warn": [
+      15,
+      null
+     ],
+     "rick": "his restless films: p10 15.5 to median 32.5"
+    },
+    "gates_film.json:gate.settled_at_longword": {
+     "pass": [
+      22,
+      null
+     ],
+     "warn": [
+      13.7,
+      null
+     ],
+     "rick": "p10 13.8 to median 33"
+    },
+    "gates_film.json:gate.p50": {
+     "pass": [
+      2.5,
+      8.1
+     ],
+     "warn": [
+      1.55,
+      8.2
+     ],
+     "rick": "his quick films: p25 2.5 to p90 8.13"
+    },
+    "plan.pct_settled": {
+     "pass": [
+      24,
+      null
+     ],
+     "warn": [
+      15,
+      null
+     ],
+     "rick": "p10 15.5 to median 32.5"
+    }
+   }
+  },
+  "mystery": {
+   "label": "MYSTERY / DARK",
+   "button": "Mystery / dark: longer rests, more LOW, darker, slower words",
+   "fits": "a crime, a secret, a curse, a night or underground story, a slow reveal",
+   "devices": {
+    "required": [
+     "hook_act",
+     "proof_ending",
+     "dark_stretch",
+     "mechanism"
+    ],
+    "min_of_menu": 4
+   },
+   "bands": {
+    "gates_film.json:gate.pct_settled": {
+     "pass": [
+      33,
+      null
+     ],
+     "warn": [
+      21,
+      null
+     ],
+     "rick": "his calm half: median 32.5 to p90 49.7"
+    },
+    "gates_film.json:gate.holds_10s": {
+     "pass": [
+      2.0,
+      3.2
+     ],
+     "warn": [
+      0.9,
+      4.0
+     ],
+     "rick": "p10 2.05 to median 3.13 (Railroads 2.5, Roller Coasters 2.7)"
+    },
+    "gates_film.json:gate.hold_p50": {
+     "pass": [
+      0.62,
+      null
+     ],
+     "warn": [
+      0.5,
+      null
+     ],
+     "rick": "median 0.62 to p90 0.86"
+    },
+    "gates_film.json:gate.travel_p90": {
+     "pass": [
+      2.4,
+      6.3
+     ],
+     "warn": [
+      1.7,
+      9.6
+     ],
+     "rick": "p25 2.43 to p90 6.26"
+    },
+    "gates_film.json:gate.p50": {
+     "pass": [
+      2.0,
+      4.2
+     ],
+     "warn": [
+      1.55,
+      6.1
+     ],
+     "rick": "slow half: p10 2.03 to median 4.14"
+    },
+    "gates_film.json:gate.whips_min": {
+     "pass": [
+      null,
+      5.8
+     ],
+     "warn": [
+      null,
+      10.4
+     ],
+     "rick": "median 5.8 and under"
+    },
+    "gates_film.json:gate.cuts_10s": {
+     "pass": [
+      null,
+      0.4
+     ],
+     "warn": [
+      null,
+      0.9
+     ],
+     "rick": "median 0.4 and under"
+    },
+    "gates_film.json:gate.settled_at_longword": {
+     "pass": [
+      33,
+      null
+     ],
+     "warn": [
+      22,
+      null
+     ],
+     "rick": "median 33 to max 53"
+    },
+    "gates_film.json:gate.words_per_s": {
+     "pass": [
+      3.36,
+      3.9
+     ],
+     "warn": [
+      3.0,
+      4.5
+     ],
+     "rick": "min 3.36 to p90 3.90"
+    },
+    "check.picture_changes_10s": {
+     "pass": [
+      null,
+      0.4
+     ],
+     "warn": [
+      null,
+      1.0
+     ],
+     "rick": "8 newest 0-0.62, median 0.18"
+    },
+    "plan.pct_settled": {
+     "pass": [
+      33,
+      null
+     ],
+     "warn": [
+      21,
+      null
+     ],
+     "rick": "median 32.5 to p90 49.7"
+    },
+    "plan.rests_10s": {
+     "pass": [
+      2.0,
+      4.0
+     ],
+     "warn": [
+      0.9,
+      null
+     ],
+     "rick": "picture 2.0-3.2 + plan offset"
+    },
+    "plan.rest_p50": {
+     "pass": [
+      0.7,
+      null
+     ],
+     "warn": [
+      0.5,
+      null
+     ],
+     "rick": "median 0.62 to p90 0.86"
+    },
+    "plan.longest_travel": {
+     "pass": [
+      3.5,
+      7.0
+     ],
+     "warn": [
+      0.0,
+      9.5
+     ],
+     "rick": "long creeping travels: p75 4.8 to 9.5"
+    },
+    "plan.speed_p50": {
+     "pass": [
+      2.0,
+      4.2
+     ],
+     "warn": [
+      1.55,
+      8.1
+     ],
+     "rick": "p10 2.03 to median 4.14"
+    },
+    "plan.cuts_10s": {
+     "pass": [
+      null,
+      0.4
+     ],
+     "warn": [
+      null,
+      1.0
+     ],
+     "rick": "median 0.18"
+    },
+    "camera.low_pct": {
+     "pass": [
+      15,
+      null
+     ],
+     "warn": [
+      7,
+      null
+     ],
+     "rick": "LOW 7-51 %, all films 22 %"
+    },
+    "gates_scene.json:_film_level.cool_share_min": {
+     "pass": [
+      0.25,
+      null
+     ],
+     "rick": "cool films 0.28-0.72 (6 of 8 films)"
+    },
+    "gates_scene.json:_film_level.base_chroma_max": {
+     "pass": [
+      null,
+      28.0
+     ],
+     "rick": "7 of 8 films 12.7-27.0"
+    },
+    "gates_cine.json:gate.dark_p90": {
+     "pass": [
+      0.5,
+      null
+     ],
+     "warn": [
+      0.4,
+      null
+     ],
+     "rick": "coasters 0.53, drivers 0.55 (8 newest to 0.69)"
+    },
+    "gates_mood.json:dark.deep": {
+     "pass": [
+      0.45,
+      null
+     ],
+     "warn": [
+      0.33,
+      null
+     ],
+     "rick": "DARK frames p10 .33, median .56, p90 .73"
+    },
+    "voice.words_per_s": {
+     "pass": [
+      3.4,
+      3.75
+     ],
+     "warn": [
+      3.3,
+      3.9
+     ],
+     "rick": "min 3.36 to median 3.71"
+    },
+    "sound.hits_min": {
+     "pass": [
+      null,
+      24.0
+     ],
+     "warn": [
+      null,
+      31.0
+     ],
+     "rick": "16 to median 22"
+    },
+    "sound.gap_hits_min": {
+     "pass": [
+      null,
+      2.0
+     ],
+     "warn": [
+      null,
+      3.2
+     ],
+     "rick": "0 to median 1.0"
+    }
+   }
+  },
+  "epic": {
+   "label": "EPIC / ADVENTURE",
+   "button": "Epic / adventure: wider, more HIGH, longer flights, more haze",
+   "fits": "a journey, a race, a giant build, a war or rescue, a place bigger than the people",
+   "devices": {
+    "required": [
+     "hook_act",
+     "proof_ending",
+     "power_moments"
+    ],
+    "min_of_menu": 4
+   },
+   "bands": {
+    "gates_film.json:gate.travel_p90": {
+     "pass": [
+      3.0,
+      6.3
+     ],
+     "warn": [
+      2.1,
+      9.6
+     ],
+     "rick": "Railroads and Roller Coasters 4.7: median 2.96 to p90 6.26"
+    },
+    "gates_film.json:gate.holds_10s": {
+     "pass": [
+      2.0,
+      3.5
+     ],
+     "warn": [
+      0.9,
+      4.8
+     ],
+     "rick": "p10 2.05 to p75 3.70"
+    },
+    "plan.longest_travel": {
+     "pass": [
+      4.0,
+      7.0
+     ],
+     "warn": [
+      0.0,
+      9.5
+     ],
+     "rick": "upper quarter 4.8-9.5"
+    },
+    "plan.rests_10s": {
+     "pass": [
+      2.0,
+      4.3
+     ],
+     "warn": [
+      0.9,
+      null
+     ],
+     "rick": "picture 2.0-3.5 + plan offset"
+    },
+    "plan.world_led": {
+     "pass": [
+      30,
+      50
+     ],
+     "warn": [
+      22,
+      55
+     ],
+     "rick": "his 3D films about half world-led by eye"
+    },
+    "plan.face_pct": {
+     "pass": [
+      35,
+      62
+     ],
+     "warn": [
+      23,
+      null
+     ],
+     "rick": "range 23-66, median 55"
+    },
+    "plan.head_p90": {
+     "pass": [
+      14,
+      null
+     ],
+     "warn": [
+      13,
+      null
+     ],
+     "rick": "spear shield 13.9, town button 13.9"
+    },
+    "plan.closeups_min": {
+     "pass": [
+      1.3,
+      null
+     ],
+     "warn": [
+      1.0,
+      null
+     ],
+     "rick": "spear shield 1.3, town button 0"
+    },
+    "camera.high_pct": {
+     "pass": [
+      25,
+      null
+     ],
+     "warn": [
+      15,
+      null
+     ],
+     "rick": "HIGH 16-38 %, all films 28 %"
+    },
+    "gates_head.json:gate.film_head_p90": {
+     "pass": 14,
+     "warn": 13,
+     "rick": "spear shield 13.9, town button 13.9"
+    },
+    "gates_head.json:gate.film_closeups_per_min": {
+     "pass": 1.3,
+     "rick": "spear shield 1.3"
+    },
+    "gates_cine.json:gate.haze": {
+     "pass": [
+      7.0,
+      null
+     ],
+     "warn": [
+      5.0,
+      null
+     ],
+     "rick": "pink prison 7.0, railroads 8.2, coasters 10.3, drivers 14.2"
+    },
+    "gates_cine.json:gate.hf": {
+     "pass": [
+      0.2,
+      0.58
+     ],
+     "warn": [
+      0.15,
+      0.66
+     ],
+     "rick": "drivers 0.65: the busiest Rick world (a giant road network)"
+    }
+   }
+  },
+  "calm": {
+   "label": "CALM / EMOTIONAL",
+   "button": "Calm / emotional: more face close-ups, fewer gags and hits, softer colour",
+   "fits": "a kind act, a loss, a quiet invention, a story carried by one person's feeling",
+   "devices": {
+    "required": [
+     "hook_act",
+     "proof_ending"
+    ],
+    "min_of_menu": 3
+   },
+   "bands": {
+    "gates_film.json:gate.pct_settled": {
+     "pass": [
+      33,
+      null
+     ],
+     "warn": [
+      21,
+      null
+     ],
+     "rick": "median 32.5 to p90 49.7"
+    },
+    "gates_film.json:gate.holds_10s": {
+     "pass": [
+      2.0,
+      3.4
+     ],
+     "warn": [
+      0.9,
+      4.0
+     ],
+     "rick": "p10 2.05 to p75 3.70"
+    },
+    "gates_film.json:gate.hold_p50": {
+     "pass": [
+      0.62,
+      null
+     ],
+     "warn": [
+      0.5,
+      null
+     ],
+     "rick": "median 0.62 to p90 0.86"
+    },
+    "gates_film.json:gate.whips_min": {
+     "pass": [
+      null,
+      3.6
+     ],
+     "warn": [
+      null,
+      10.4
+     ],
+     "rick": "p25 3.58 and under"
+    },
+    "gates_film.json:gate.cuts_10s": {
+     "pass": [
+      null,
+      0.4
+     ],
+     "warn": [
+      null,
+      0.9
+     ],
+     "rick": "median 0.4 and under"
+    },
+    "gates_film.json:gate.words_per_s": {
+     "pass": [
+      3.36,
+      3.75
+     ],
+     "warn": [
+      3.0,
+      4.5
+     ],
+     "rick": "min 3.36 to median 3.71"
+    },
+    "check.picture_changes_10s": {
+     "pass": [
+      null,
+      0.4
+     ],
+     "warn": [
+      null,
+      1.0
+     ],
+     "rick": "8 newest median 0.18"
+    },
+    "plan.pct_settled": {
+     "pass": [
+      33,
+      null
+     ],
+     "warn": [
+      21,
+      null
+     ],
+     "rick": "median 32.5 to p90 49.7"
+    },
+    "plan.rests_10s": {
+     "pass": [
+      2.0,
+      4.2
+     ],
+     "warn": [
+      0.9,
+      null
+     ],
+     "rick": "picture 2.0-3.4 + plan offset"
+    },
+    "plan.rest_p50": {
+     "pass": [
+      0.7,
+      null
+     ],
+     "warn": [
+      0.5,
+      null
+     ],
+     "rick": "median 0.62 to p90 0.86"
+    },
+    "plan.cuts_10s": {
+     "pass": [
+      null,
+      0.4
+     ],
+     "warn": [
+      null,
+      1.0
+     ],
+     "rick": "median 0.18"
+    },
+    "plan.face_pct": {
+     "pass": [
+      50,
+      68
+     ],
+     "warn": [
+      23,
+      null
+     ],
+     "rick": "median 55, range 23-66"
+    },
+    "plan.closeups_min": {
+     "pass": [
+      3.5,
+      null
+     ],
+     "warn": [
+      2.5,
+      null
+     ],
+     "rick": "median 3.5 to max 4.6 (idea zone)"
+    },
+    "plan.head_p90": {
+     "pass": [
+      21,
+      null
+     ],
+     "warn": [
+      13,
+      null
+     ],
+     "rick": "median 21.3 to max 24.0 (cashiers)"
+    },
+    "plan.pose_changes_10s": {
+     "pass": [
+      3.5,
+      null
+     ],
+     "warn": [
+      3.0,
+      null
+     ],
+     "rick": "Rick 3-7: fewer, bigger faces"
+    },
+    "plan.mood_changes_min": {
+     "pass": [
+      6,
+      null
+     ],
+     "warn": [
+      4,
+      null
+     ],
+     "rick": "range 3.9-15.5"
+    },
+    "gates_head.json:gate.film_head_p90": {
+     "pass": 21,
+     "warn": 13,
+     "rick": "median 21.3 to max 24.0"
+    },
+    "gates_head.json:gate.film_closeups_per_min": {
+     "pass": 3.5,
+     "rick": "median 3.5 to max 4.6"
+    },
+    "gates_scene.json:_film_level.base_chroma_max": {
+     "pass": [
+      null,
+      27.0
+     ],
+     "rick": "6 of 8 films 12.7-27.0"
+    },
+    "gates_cine.json:gate.litC": {
+     "pass": [
+      null,
+      27.0
+     ],
+     "warn": [
+      null,
+      31.0
+     ],
+     "rick": "coasters 26.0, drivers 19.1, pink prison 15.6"
+    },
+    "gates_cine.json:gate.hf": {
+     "pass": [
+      0.2,
+      0.52
+     ],
+     "warn": [
+      0.15,
+      0.58
+     ],
+     "rick": "film medians 0.23-0.53, median 0.35"
+    },
+    "gates_detail.json:band_film.regions": {
+     "pass": [
+      450,
+      1000
+     ],
+     "rick": "film medians 466-1035, median 690"
+    },
+    "gates_detail.json:band_film.hf": {
+     "pass": [
+      0.2,
+      0.52
+     ],
+     "rick": "film medians 0.23-0.53"
+    },
+    "voice.words_per_s": {
+     "pass": [
+      3.37,
+      3.72
+     ],
+     "warn": [
+      3.3,
+      3.9
+     ],
+     "rick": "min 3.36 to median 3.71"
+    },
+    "sound.hits_min": {
+     "pass": [
+      null,
+      24.0
+     ],
+     "warn": [
+      null,
+      31.0
+     ],
+     "rick": "16 to median 22"
+    },
+    "sound.gap_hits_min": {
+     "pass": [
+      null,
+      2.0
+     ],
+     "warn": [
+      null,
+      3.2
+     ],
+     "rick": "0 to median 1.0"
+    }
+   }
+  }
+ }
+}

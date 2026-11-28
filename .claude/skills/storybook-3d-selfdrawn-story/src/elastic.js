@@ -115,7 +115,7 @@ export function jumpE(lt, t0, o = {}) { const k = o.k ?? 1, sp = o.speed ?? 1, h
 //   torso stretches back, small elastic recoil, then a frozen beat, then release. o = { k, hold, ex }
 export function surpriseE(lt, t0, o = {}) { const k = o.k ?? 1, u = lt - t0, H = o.hold ?? .9; if (u < -.12) return {};
   if (u < 0) { const a = sm((u + .12) / .12); return { squash: -.06 * k * a, head: [7 * a, 0, 0], hipY: -.02 * a }; }   // anticipation dip
-  const snap = backOut(u / .12, 2.4), rec = wob(u - .12, 13, 7), rel = sm((u - .12 - H) / .4), on = (1 - rel);
+  const snap = backOut(u / .17, 2.4), rec = wob(u - .17, 13, 7), rel = sm((u - .17 - H) / .4), on = (1 - rel);   // v9.6 .17 s: a 5-frame snap (V1.3: no one-frame jumps)
   const amt = (snap * .85 + .15 * rec) * on, fr = u > .4 && rel === 0 ? Math.sin(lt * 40) * .004 : 0;      // frozen pose keeps a micro tremble
   return { ex: rel < .5 ? (o.ex || 'shocked') : undefined, pop: .22 * k * amt, headSq: .16 * k * amt, squash: (.18 * k + fr * 6) * amt, lean: -12 * k * amt, hipY: .03 * amt,
     head: [-10 * amt, 0, 0], hL: lerpA(REST_L, [-.46, 1.36, .14], amt), hR: lerpA(REST_R, [.46, 1.36, .14], amt), pL: [-1, -.3, -.4], pR: [1, -.3, -.4],

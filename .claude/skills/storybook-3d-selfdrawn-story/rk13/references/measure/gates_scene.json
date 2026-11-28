@@ -1,0 +1,88 @@
+{
+ "_source": "387 Rick frames from 08_RICK.f1, 09_RICK.f1, 10_RICK.f1, 11_RICK.f1, 12_RICK.f1, 13_RICK.f1, 14_RICK.f1",
+ "n": 387,
+ "base_chroma": {
+  "p10": 12.251,
+  "p50": 22.528,
+  "p90": 45.214
+ },
+ "accent": {
+  "p10": 34.034,
+  "p50": 55.722,
+  "p90": 76.254
+ },
+ "hue_families": {
+  "p10": 2.0,
+  "p50": 3.0,
+  "p90": 5.0
+ },
+ "cool_share": {
+  "p10": 0.058,
+  "p50": 0.416,
+  "p90": 0.891
+ },
+ "haze_lift": {
+  "p10": -20.269,
+  "p50": 1.362,
+  "p90": 18.129
+ },
+ "far_contrast": {
+  "p10": 0.833,
+  "p50": 2.202,
+  "p90": 7.042
+ },
+ "depth_temp": {
+  "p10": -31.298,
+  "p50": -7.852,
+  "p90": 20.71
+ },
+ "_film_level": {
+  "_source": "medians of 8 whole Rick films (dragon jar + 7 newest) measured 2026-11-19; a stretch is judged on the median of its frames against these",
+  "base_chroma_max": 33.0,
+  "hue_families_min": 3,
+  "cool_share_min": 0.12,
+  "rick_films": {
+   "base_chroma": [
+    24.6,
+    15.9,
+    27.0,
+    26.0,
+    32.8,
+    12.7,
+    22.3,
+    23.9
+   ],
+   "hue_families": [
+    4,
+    3,
+    4,
+    4,
+    3,
+    3,
+    4,
+    4
+   ],
+   "cool_share": [
+    0.2,
+    0.72,
+    0.41,
+    0.28,
+    0.61,
+    0.13,
+    0.42,
+    0.43
+   ]
+  },
+  "ours_2026_11_19": {
+   "firecracker_lab": {
+    "base_chroma": 41.8,
+    "hue_families": 3,
+    "cool_share": 0.13
+   },
+   "firelight": 26.8,
+   "traffic": 27.1,
+   "braking": 24.6,
+   "elevator": 27.9
+  }
+ }
+}
