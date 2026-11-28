@@ -88,6 +88,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf
         const hd = (P, Q, k) => P && Q && P.f[id] && Q.f[id] ? Math.hypot(Q.f[id].hands[k] - P.f[id].hands[k], Q.f[id].hands[k + 1] - P.f[id].hands[k + 1], Q.f[id].hands[k + 2] - P.f[id].hands[k + 2]) : 0;
         for (const k of [0, 3]) { const dh = hd(A, B, k) - d, before = hd(res[i - 2], A, k), after = hd(B, res[i + 1], k);   // a teleport, not a fast snap: the neighbours do not move with it
           if (dh > .5 * step / 2 && before < dh * .25 && after < dh * .25) add('HAND_JUMP', id, B.shot, A.t, B.t, `${k ? 'right' : 'left'} hand teleports ${dh.toFixed(2)} m`); } } } }
+  fs.mkdirSync(path.dirname(path.resolve(outF)), { recursive: true });
   fs.writeFileSync(outF, JSON.stringify({ step, samples: res.length, flags }, null, 1));
   const by = {}; for (const f of flags) by[f.kind] = (by[f.kind] || 0) + 1;
   console.log(`shot checks: ${res.length} samples, ${flags.length} flags ${JSON.stringify(by)}`);
