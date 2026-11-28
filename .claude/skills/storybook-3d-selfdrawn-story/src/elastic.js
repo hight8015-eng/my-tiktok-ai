@@ -22,6 +22,7 @@
 // (limbs stretch toward far targets, squash/stretch from vertical speed). 0 = the v9.2 look, unchanged.
 import { ELASTIC, LEG } from './chars.js';
 import { MOODS, moodOf, planLine } from './director.js';
+import { moveOfBuild } from './bodies.js';
 export { MOODS, moodOf, planLine };
 
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -61,7 +62,7 @@ export function layer(base, ...L) { const o = { ...base };
 
 // ---------------- 6. DIRECTOR (PDF §13): mood -> techniques, exaggeration level, timing ----------------
 // movement personality (project.json cast[].move): exag (how far), speed (how fast), bounce (springiness), weight (heavier = later, smaller overshoot)
-export const profileOf = (C) => ({ exag: 1, speed: 1, bounce: 1, weight: 1, ...((C && C.spec && C.spec.move) || {}) });
+export const profileOf = (C) => ({ exag: 1, speed: 1, bounce: 1, weight: 1, ...moveOfBuild(C && C.spec), ...((C && C.spec && C.spec.move) || {}) });   // v9.5 the body type brings defaults
 export function direct(mood = 'calm', C = null) { const M = MOODS[mood] || MOODS.calm, P = profileOf(C);
   return { mood, ...M, k: M.k * P.exag, speed: M.speed * P.speed / Math.sqrt(P.weight), bounce: P.bounce / P.weight }; }
 // sustained body language for a mood (a layer for the whole beat): sad droops and compresses, comedy bounces, romance sways softly

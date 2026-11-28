@@ -506,6 +506,12 @@ Research basis: Ekman FACS (action units), Ed Hooks 'Acting for Animators', Disn
 - v9.4: `hose`/`spiral` limbs, `fingers`, body `sCurve`/`bend`/`ripple`, faces puffed/shout/gulp (EX puff, jaw), wobbleE shyE puffE shoutE,
   `dangle(C, obj)`, auto director `autoAct()` + `node tools/direct_plan.mjs`, `cast[].move` personalities.
 
+## Character shapes (v9.5, src/bodies.js; reference/CHARACTER_SHAPES.md)
+- `cast[].build`: standard tall stocky heavy slim strong lanky big round child elder hourglass pear (or { type, legL, w, ... }):
+  silhouette (shoulders / hips / belly / dome), limb length + thickness, hand/foot size, head size, hunch; brings move defaults.
+- `cast[].face`: plain kind tough sharp goofy elder kid beauty long square (nose, brows, chin, stubble, wrinkles, freckles, lashes, head shape).
+- Check variety: `python tools/cast_check.py src/project.json` (>= 3 silhouettes, no clones, height range >= 15 %).
+
 ## Body mechanics kit (v6.7, src/motion.js; research: 12 principles, follow-through/overlap, Eiserloh camera trauma)
 - turn(lt, t0, dur, fromDeg, toDeg): successive breaking of joints - eyes dart first, head .06, chest .12, hips .2 of
   dur later, each overshoots and settles; a small head dip mid-turn. Use for every look-around / turn to camera.
