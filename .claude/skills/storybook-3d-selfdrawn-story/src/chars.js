@@ -73,6 +73,9 @@ const EX = {
   confused: { eyes: 'open', bl: 12, br: -16, byL: 6, byR: -10, mouth: 'wavy', mx: 6, drop: 1 },
   exhausted: { eyes: 'half', lid: .2, lidT: 8, bl: 10, br: -10, by: 6, mouth: 'open', drop: 1 },
   pain: { eyes: 'x', bl: 22, br: -22, by: 2, mouth: 'grimace', drop: 1 },
+  puffed: { eyes: 'open', lid: .3, low: .3, bl: -24, br: 24, by: 8, mouth: 'pout', puff: 1, vein: 1 },             // v9.4 angry: cheeks blown up (PDF 2.5 cheeks)
+  shout: { eyes: 'wide', pup: .8, bl: -18, br: 18, by: 6, mouth: 'open', mw: 1.75, jaw: 1 },                       // v9.4 mouth stretched wider than the face, jaw dropped
+  gulp: { eyes: 'wide', pup: .75, bl: 16, br: -16, by: -8, mouth: 'tight', puff: .45, drop: 1 },                   // v9.4 nervous swallow: cheeks a little full
   hurtX: { eyes: 'x', bl: 18, br: -18, by: -2, mouth: 'cry', drop: 1 },                                  // hit hard
   ko: { eyes: 'x', bl: 8, br: -8, by: -4, mouth: 'wavy' },                                               // knocked out
   dead: { eyes: 'x', bl: 0, br: 0, by: 2, mouth: 'gasp', mw: .9 },                                       // cartoon death: X eyes, open mouth
@@ -82,7 +85,7 @@ const EX = {
   determinedHard: { eyes: 'open', low: .35, lidT: -6, bl: -18, br: 18, by: 6, mouth: 'tight' },
   veiled: { eyes: 'none', nobrow: true, dark: .94, bl: 0, br: 0, by: 0, mouth: 'smirk', mw: .8 },             // v7.4 face hidden in shadow, only a thin smile (the man in the black cloak)
 };
-const EXK = ['bl', 'br', 'by', 'byL', 'byR', 'arch', 'lid', 'lidT', 'low', 'pup', 'mx', 'mw', 'mr', 'sh', 'blush', 'vein', 'drop', 'spark', 'wet'];
+const EXK = ['bl', 'br', 'by', 'byL', 'byR', 'arch', 'lid', 'lidT', 'low', 'pup', 'mx', 'mw', 'mr', 'sh', 'blush', 'vein', 'drop', 'spark', 'wet', 'puff', 'jaw'];   // v9.4 puff = cheeks blown up 0..1, jaw = jaw drop 0..1
 const EXD = { pup: 1, mw: 1 };
 // exOf('a') or a blend 'a>b@0.4' (eyes/mouth switch at the half way point: hide that frame under a blink, see exShift)
 export function exOf(n) { if (EX[n]) return EX[n]; const m = /^(\w+)>(\w+)@([\d.]+)$/.exec(n || ''); if (!m) return EX.neutral;
@@ -93,7 +96,8 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   const S = 512; x.clearRect(0, 0, S, S);
   const BIG = !!spec.bigEyes, EK = BIG ? 2.45 : 1; // v4.8 hybrid: pirate-ref dot eyes by default (spec.bigEyes = sheet eyes everywhere) // v4.6 sheet face: eyes ~1/4 head wide, nearly touching; bigger mouth
   const ey = S * (spec.eyeY ?? .5), ex = S * (BIG ? .152 : .13), ink = '#22223a'; // v4.11 refs: dark navy ink, thin face lines
-  x.fillStyle = spec.cheek || 'rgba(255,128,140,.38)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(S / 2 + s * S * (BIG ? .37 : .2), ey + (BIG ? 128 : 62), 30, 17, 0, 0, 7); x.fill(); }
+  const pf = e.puff || 0; x.fillStyle = spec.cheek || 'rgba(255,128,140,.38)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(S / 2 + s * S * ((BIG ? .37 : .2) + .035 * pf), ey + (BIG ? 128 : 62) + 8 * pf, 30 + 34 * pf, 17 + 24 * pf, 0, 0, 7); x.fill(); }
+  if (pf > 0) { x.strokeStyle = `rgba(34,34,58,${.75 * pf})`; x.lineWidth = 6; for (const s of [-1, 1]) { x.beginPath(); x.arc(S / 2 + s * S * ((BIG ? .37 : .2) + .035 * pf), ey + (BIG ? 128 : 62) + 8 * pf, 44 + 18 * pf, s > 0 ? -.9 : Math.PI - .4, s > 0 ? .4 : Math.PI + .9); x.stroke(); } }   // v9.4 puffed cheek outline
   const eyes = blink ? 'closed' : e.eyes; const lx = (look?.[0] || 0) * 9, ly = (look?.[1] || 0) * 7;
   x.lineCap = 'round'; x.lineJoin = 'round';
   if (e.sh > 0) { // v6.8 dread/menace: a shadow band falls over the brow and eyes (manga 'kao ni kage'), eyes stay crisp on top
@@ -150,7 +154,9 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   let m = e.mouth; const mood = /smile|grin|laugh|teeth/.test(e.mouth) ? 1 : /frown|cry|wavy|grimace|clench|pout/.test(e.mouth) ? -1 : 0;
   if (typeof talk === 'string') { if (talk !== 'X') m = 'v' + talk; } // v6.9 viseme lip sync (tools/lipsync.py): X rest, M pressed, a/A open, E wide, O round, S teeth
   else if (talk > 0) m = talk > .66 ? 'open' : talk > .33 ? 'talk' : (m === 'o' || m === 'yawn' ? m : 'flat');
-  x.strokeStyle = e.dark ? '#e8dcf0' : ink; x.fillStyle = '#3a1a24'; x.lineWidth = 10; const cx = S / 2; x.save(); { x.translate(cx + (e.mx || 0) * (BIG ? 1.9 : 1.3), my); x.rotate((e.mr || 0) * D2R); x.scale((BIG ? 1.9 : 1.3) * (e.mw ?? 1) * (e.mflip && !talk ? -1 : 1), BIG ? 1.9 : 1.3); x.translate(-cx, -my); }
+  x.strokeStyle = e.dark ? '#e8dcf0' : ink; x.fillStyle = '#3a1a24'; x.lineWidth = 10; const cx = S / 2; x.save(); { x.translate(cx + (e.mx || 0) * (BIG ? 1.9 : 1.3), my); x.rotate((e.mr || 0) * D2R); x.scale((BIG ? 1.9 : 1.3) * (e.mw ?? 1) * (e.mflip && !talk ? -1 : 1), BIG ? 1.9 : 1.3);
+    { const jw = Math.min(1.4, (e.jaw || 0) + (ELASTIC.k > 0 && (talk === 1 || talk === 'A' || talk === 'O') ? .3 * ELASTIC.k : 0)); x.translate(0, jw * 14); x.scale(1 + jw * .12, 1 + jw * .85); }   // v9.4 jaw drop (and on open vowels when elastic)
+    x.translate(-cx, -my); }
   if (m === 'smile') { const W = BIG ? 44 : 24, D = BIG ? 30 : 16; x.beginPath(); x.moveTo(cx - W, my - 10); x.quadraticCurveTo(cx, my + D, cx + W, my - 10); x.stroke(); } // v4.6 wide sheet smile
   else if (m === 'flat') { x.beginPath(); x.moveTo(cx - 18, my + 4); x.lineTo(cx + 18, my + 4); x.stroke(); }
   else if (m === 'smirk') { x.beginPath(); x.moveTo(cx - 22, my + 6); x.quadraticCurveTo(cx + 6, my + 12, cx + 28, my - 6); x.stroke(); }
@@ -252,8 +258,9 @@ export function makeChar(spec) { // v2: stick figure: white ball head, bean tors
       if (spec.cuff) mesh(new THREE.CylinderGeometry(.04, .036, .03, 14), gloveM, { p: [0, .052, 0], parent: hand }); }
     let open = null; if (!CL) { open = group({ p: [0, -AL - .02, 0], parent: fo }); open.visible = false; // v4.3 open hand: palm + 4 spread fingers + thumb
       mesh(new THREE.SphereGeometry(.05, 14, 10), gloveM, { s: [1.05, 1, .6], parent: open }); if (spec.cuff) mesh(new THREE.CylinderGeometry(.04, .036, .03, 14), gloveM, { p: [0, .05, 0], parent: open });
-      for (let i = 0; i < 4; i++) { const a = (-.5 + i / 3) * 1.05; mesh(new THREE.CapsuleGeometry(.014, .05, 3, 8), gloveM, { p: [Math.sin(a) * .06, -.055 - Math.cos(a) * .02, 0], r: [0, 0, a * 57], parent: open }); }
-      mesh(new THREE.CapsuleGeometry(.015, .04, 3, 8), gloveM, { p: [s * -.06, -.005, .01], r: [0, 0, s * 70], parent: open }); }
+      open.userData.fingers = []; for (let i = 0; i < 4; i++) { const a = (-.5 + i / 3) * 1.05, kn = group({ p: [Math.sin(a) * .021, -.055 + Math.cos(a) * .019, 0], r: [0, 0, a * 57], parent: open });   // v9.4 knuckle pivot (same rest look)
+        mesh(new THREE.CapsuleGeometry(.014, .05, 3, 8), gloveM, { p: [0, -.039, 0], parent: kn }); kn.userData.a = a; open.userData.fingers.push(kn); }
+      open.userData.thumb = mesh(new THREE.CapsuleGeometry(.015, .04, 3, 8), gloveM, { p: [s * -.06, -.005, .01], r: [0, 0, s * 70], parent: open }); }
     return { up, fo, hand, open, S: new THREE.Vector3(s * .22, .72, 0) }; };
   const leg = (s) => { const up = group({ parent: hips }), fo = group({ parent: hips }); if (pnM) { if ((spec.long || 1) < 1.3) { tube(LL, WR.legR || .05, up, pnM); tube(LL, (WR.legR || .05) * .94, fo, btM); } } else { tube(LL, rL, up); tube(LL, rL, fo); } // long gown/robe: legs stay hidden, only the shoes peek out; v4.19 even-width legs (a tapered shin read as a pointy stake)
     let shoe; if (CL) shoe = mesh(new THREE.SphereGeometry(.045, 12, 8), inkM, { p: [0, -LL, .04], s: [.85, .55, 1.6], parent: fo });
@@ -271,16 +278,53 @@ export function makeChar(spec) { // v2: stick figure: white ball head, bean tors
 export const STYLE = (globalThis.CHAR_STYLE || 'pirate');
 const ST_ = { pirate: { LEG: .96, AL: .36, LL: .5, body: { w: 1.0, h: 1.4, top: 1.0, bottom: 1.0, head: 1.0, flat: true }, capsule: { w: .64, bottom: .8 }, sh: [.2, .98], rest: .26, limbW: .58, handR: .03, footK: .9, limbNoOutline: true },
   chibi: { LEG: .42, AL: .28, LL: .225, body: { w: .86, h: .9, top: .7, bottom: 1.1, head: 1.14 }, sh: [.17, .7], rest: .32 } }[STYLE] || {};
-export const LEG = ST_.LEG ?? .6, AL = ST_.AL ?? .34, LL = ST_.LL ?? .32, LK = Math.max(1, LEG / .6) * .85; // v3: longer but hair-thin limbs // v2: short chubby figures like the ref (about 3 heads tall)
+export const LEG = ST_.LEG ?? .6, AL = ST_.AL ?? .34, LL = ST_.LL ?? .32, LK = Math.max(1, LEG / .6) * .85;
+// v9.3 HYBRID ELASTIC CARTOON (src/elastic.js, reference/MOTION_STANDARD.md): ELASTIC.k = project dial 0..1 (project.json motion.elastic;
+// 0 = the v9.2 look, unchanged). It lets limbs stretch toward far targets (rubber hose, up to ELASTIC.reach x the limb) and adds
+// squash/stretch from vertical speed. Pose fields handS / footS / headSq / stretch work at any dial (explicit = always on).
+export const ELASTIC = { k: 0, reach: .45, hose: 0 };   // v9.4 hose: rubber-hose limb curve 0..1 (project.json motion.hose; default 1 when elastic > 0)
+// v9.4 dangle(C, obj, { mass, side }): ears / tails / bags / charms swing against the body's travel and settle (pure per frame)
+export function dangle(C, obj, o = {}) { (C._dg || (C._dg = [])).push({ obj, m: o.mass ?? 1, q0: obj.quaternion.clone(), side: o.side ?? 1 }); return obj; } // v3: longer but hair-thin limbs // v2: short chubby figures like the ref (about 3 heads tall)
 // ---- IK ----
+// v9.4 RUBBER-HOSE LIMB: one smooth tube from the shoulder/hip through the IK elbow/knee to the hand/foot (no corner), thinner
+// as it stretches, optional corkscrew (limb.spiral = turns). limb.hoseK 0..1 = how far the curve bends through the elbow (0 = two
+// straight bones as before). Built lazily from the limb's own upper tube (same material + radius); limbs without tubes skip it.
+const HSEG = 18, HRAD = 8, _hv = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+function hoseOf(limb) { if (limb.hose !== undefined) return limb.hose; const ut = limb.up.children[0];
+  if (!ut || !ut.geometry || !ut.geometry.parameters || ut.geometry.parameters.radius == null) return (limb.hose = null);
+  const g = new THREE.BufferGeometry(), n = (HSEG + 1) * (HRAD + 1), idx = [];
+  for (let i = 0; i < HSEG; i++) for (let j = 0; j < HRAD; j++) { const a = i * (HRAD + 1) + j, b = a + HRAD + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  g.setIndex(idx); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  const m = new THREE.Mesh(g, ut.material); m.frustumCulled = false; m.visible = false; m.castShadow = ut.castShadow; m.receiveShadow = ut.receiveShadow; m.userData = { ...ut.userData };
+  limb.up.parent.add(m); limb.tubes = [ut, limb.fo.children[0]].filter(t => t && t.geometry && t.geometry.type === 'CapsuleGeometry'); limb.hr = ut.geometry.parameters.radius; return (limb.hose = m); }
+function bendHose(limb, S, E, T, k) { const h = limb.hoseK || 0; if (!h && !limb.hose) return; const m = hoseOf(limb); if (!m) return;
+  m.visible = h > 0; for (const t of limb.tubes) t.visible = !(h > 0); if (!(h > 0)) return;
+  const [mid, Q, C, Tg, N, B] = _hv; mid.copy(S).add(T).multiplyScalar(.5); Q.copy(E).multiplyScalar(2).sub(mid).sub(mid).multiplyScalar(h).add(mid);   // control: through the elbow at h = 1
+  const r = limb.hr / Math.sqrt(k), sp = limb.spiral || 0, L = S.distanceTo(T), P = m.geometry.attributes.position.array, NA = m.geometry.attributes.normal.array;
+  let has = false;
+  for (let i = 0; i <= HSEG; i++) { const u = i / HSEG, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
+    C.set(a * S.x + b * Q.x + c * T.x, a * S.y + b * Q.y + c * T.y, a * S.z + b * Q.z + c * T.z);
+    Tg.set(2 * (1 - u) * (Q.x - S.x) + 2 * u * (T.x - Q.x), 2 * (1 - u) * (Q.y - S.y) + 2 * u * (T.y - Q.y), 2 * (1 - u) * (Q.z - S.z) + 2 * u * (T.z - Q.z)).normalize();
+    if (!has) { N.set(Math.abs(Tg.x) < .9 ? 1 : 0, Math.abs(Tg.x) < .9 ? 0 : 1, 0); has = true; }
+    N.addScaledVector(Tg, -N.dot(Tg)).normalize(); B.crossVectors(Tg, N);                                         // parallel transport: no twisting of the rings
+    if (sp) { const am = L * .09 * Math.sin(Math.PI * u), ph = 2 * Math.PI * sp * u; C.addScaledVector(N, Math.cos(ph) * am).addScaledVector(B, Math.sin(ph) * am); }
+    for (let j = 0; j <= HRAD; j++) { const an = 2 * Math.PI * j / HRAD, cx = Math.cos(an), sx = Math.sin(an), o = (i * (HRAD + 1) + j) * 3;
+      const nx = N.x * cx + B.x * sx, ny = N.y * cx + B.y * sx, nz = N.z * cx + B.z * sx; NA[o] = nx; NA[o + 1] = ny; NA[o + 2] = nz; P[o] = C.x + nx * r; P[o + 1] = C.y + ny * r; P[o + 2] = C.z + nz * r; } }
+  m.geometry.attributes.position.needsUpdate = true; m.geometry.attributes.normal.needsUpdate = true; m.geometry.computeBoundingSphere(); }
+
 const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), DOWN = new THREE.Vector3(0, -1, 0);
-function ik(limb, T, L1, L2, pole) {
-  const S = limb.S; const d = _v.copy(T).sub(S); let len = d.length(); const dir = d.clone().normalize(); len = clamp(len, .02, L1 + L2 - .002);
+function ik(limb, T, L1, L2, pole, sx = 0) {
+  const S = limb.S; const d = _v.copy(T).sub(S); let len = d.length(); const dir = d.clone().normalize();
+  const rr = len / (L1 + L2 - .002), k = sx > 0 && rr > 1.05 ? clamp(1 + (rr - 1.05), 1, 1 + sx) : 1; L1 *= k; L2 *= k; limb.k = k;   // 5 % dead zone: a straight resting arm never stretches len = clamp(len, .02, L1 + L2 - .002);   // v9.3 rubber hose: a target past reach stretches the limb
   const a = (L1 * L1 - L2 * L2 + len * len) / (2 * len), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
   const p = new THREE.Vector3(...pole); p.sub(dir.clone().multiplyScalar(p.dot(dir))).normalize();
   const E = S.clone().addScaledVector(dir, a).addScaledVector(p, h); const Tc = S.clone().addScaledVector(dir, len);
   limb.up.position.copy(S); limb.up.quaternion.setFromUnitVectors(DOWN, E.clone().sub(S).normalize());
   limb.fo.position.copy(E); limb.fo.quaternion.setFromUnitVectors(DOWN, Tc.clone().sub(E).normalize());
+  bendHose(limb, S, E, Tc, k);
+  const t = 1 / Math.sqrt(k), es = limb.es ?? 1, ex = es[0] ?? es, ey = es[1] ?? es, ez = es[2] ?? es; limb.up.scale.set(t, k, t); limb.fo.scale.set(t, k, t);   // v9.3 thinner as it stretches (volume kept)
+  for (const e of [limb.hand, limb.open, limb.shoe]) if (e) { const b = e.userData.s0 ?? (e.userData.s0 = e.scale.x); e.scale.set(b * ex / t, b * ey / k, b * ez / t); }   // hand / shoe keep their shape x P.handS / P.footS
   return Tc;
 }
 export function toTorso(C, wv) { let r = C.g; while (r.parent) r = r.parent; r.updateMatrixWorld(); return C.torso.worldToLocal(wv.clone()); }
@@ -343,7 +387,12 @@ export function pose(C, P = {}) {
       const fz = (u) => { u = ((u % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return u < Math.PI ? Math.cos(u) : -1 + 2 * (u - Math.PI) / Math.PI; };
       fL = [-.12, -hy + .03 + lift(Math.sin(w.ph)), -fz(w.ph) * st]; fR = [.12, -hy + .03 + lift(-Math.sin(w.ph)), -fz(w.ph + Math.PI) * st]; } // v7.5 sign fix: +z is forward, the lifted foot now swings FORWARD (it used to moonwalk)
     else { fL = [-.13, -hy + .03, .03]; fR = [.13, -hy + .03, .03]; } }
-  ik(C.lL, new THREE.Vector3(...fL), LL, LL, [0, 0, 1]); ik(C.lR, new THREE.Vector3(...fR), LL, LL, [0, 0, 1]);
+  { const E_ = ELASTIC.k * (C.spec.move?.exag ?? 1), es = (v, i) => v == null ? 1 : typeof v === 'number' ? v : v.length === 2 ? v[i] : v;   // v9.3 elastic state for this frame
+    C._sx = ELASTIC.reach * clamp(P.stretch ?? E_, 0, 1.5); C.aL.es = es(P.handS, 0); C.aR.es = es(P.handS, 1); C.lL.es = es(P.footS, 0); C.lR.es = es(P.footS, 1); C.hsq = clamp((P.headSq || 0) + (E_ > 0 && typeof P.talk === 'number' && P.talk > .66 ? .025 * E_ : 0), -.4, .5);
+    const hk = P.hose ?? ELASTIC.hose, spv = P.spiral, sp4 = spv == null ? [0, 0, 0, 0] : typeof spv === 'number' ? [spv, spv, 0, 0] : spv;   // v9.4 rubber-hose curve + corkscrew [armL, armR, legL, legR]
+    [C.aL, C.aR, C.lL, C.lR].forEach((L_, i) => { L_.hoseK = hk; L_.spiral = sp4[i] || 0; });
+    C.bend = P.bend || 0; C.sCurve = P.sCurve || 0; C.ripple = P.ripple || 0; }   // v9.4 body sprite: C-bend, S-curve, ripple
+  ik(C.lL, new THREE.Vector3(...fL), LL, LL, [0, 0, 1], C._sx); ik(C.lR, new THREE.Vector3(...fR), LL, LL, [0, 0, 1], C._sx);
   const sw = w ? -Math.cos(w.ph - .35) * .16 * Math.min(1.4, (w.stride ?? .22) / .22) : 0; // arms trail the legs slightly
   const live = ANIM.on && !P.still && (P.visible ?? true), t = ANIM.t, sd = seedOf(C), tk = P.talk || 0, A = ANIM.k;
   let gR = [0, 0, 0], gL = [0, 0, 0], hd2 = [0, 0, 0];
@@ -361,7 +410,7 @@ export function pose(C, P = {}) {
   if (live) { const k = (P.hR || P.hL) ? .45 : 1; hR.x += gR[0] * k; hR.y += gR[1] * k; hR.z += gR[2] * k; hL.x += gL[0] * k; hL.y += gL[1] * k; hL.z += gL[2] * k;
     const dr = .012 * A; hR.y += dr * Math.sin(t * 2.3 + sd + .6); hL.y += dr * Math.sin(t * 2.3 + sd + 1.1);
     if (!P.hR && !w) hR.z += .018 * A * Math.sin(t * 1.15 + sd); if (!P.hL && !w) hL.z += .018 * A * Math.sin(t * 1.15 + sd + 2.1); } // v4.22 resting arms sway a little, never frozen
-  C.handL = ik(C.aL, hL, AL, AL, P.pL || [-.3, -.45, -.85]); C.handR = ik(C.aR, hR, AL, AL, P.pR || [.3, -.45, -.85]); // v4.19 elbows bend down/back like a real arm, not out sideways
+  C.handL = ik(C.aL, hL, AL, AL, P.pL || [-.3, -.45, -.85], C._sx); C.handR = ik(C.aR, hR, AL, AL, P.pR || [.3, -.45, -.85], C._sx); // v4.19 elbows bend down/back like a real arm, not out sideways
   { // v7.5 turn blink (animation rule: a character blinks as a fast head/body turn starts; it also hides the view swap)
     const T_ = ANIM.t || 0, yw = (P.ry || 0) * D2R + C.torso.rotation.y + C.head.rotation.y, dt_ = T_ - (C._hyT ?? -9);
     if (dt_ > 0 && dt_ < .1 && Math.abs(yw - C._hy) / dt_ > 3 && T_ > (C._tbEnd ?? -9) + .35) C._tbEnd = T_ + .1;
@@ -370,7 +419,10 @@ export function pose(C, P = {}) {
   C.walkPh = w && !P.still ? w.ph * Math.min(1, (w.stride ?? .22) / .22) : null;
   if (C.is2D) C.f2 = [P.ex || 'neutral', !!bl, P.talk || 0, P.look, P.eyeC || ''];
   else { const tex = faceTexFor(C.spec, P.ex || 'neutral', !!P.blink, P.talk || 0, P.look); if (C.faceM.map !== tex) { C.faceM.map = tex; C.faceM.needsUpdate = true; } }
-  for (const [L_, k] of [[C.aL, 'L'], [C.aR, 'R']]) if (L_.open) { const o = P.open === true || P.open === k; L_.open.visible = o; L_.hand.visible = !o; }
+  for (const [L_, k] of [[C.aL, 'L'], [C.aR, 'R']]) if (L_.open) { const o = P.open === true || P.open === k; L_.open.visible = o; L_.hand.visible = !o;
+    const F = P.fingers ? (P.fingers[k] || P.fingers) : null, fu = L_.open.userData;   // v9.4 fingers { curl 0..1, spread 0..1, len (1 = normal) } or { L: {...}, R: {...} }
+    if (fu.fingers && (F || fu.bent)) { const cu = F ? F.curl || 0 : 0, spd = F ? F.spread || 0 : 0, ln = F ? F.len ?? 1 : 1;
+      fu.fingers.forEach((kn, i) => { kn.rotation.set(-cu * 1.5 * (1 + .12 * i), 0, kn.userData.a * (1 + spd * .7)); kn.scale.set(1, ln, 1); }); if (fu.thumb) fu.thumb.scale.set(1, 1 + (ln - 1) * .6, 1); fu.bent = !!F; } }
   { const bl = g.userData.blob; if (bl) { const lift = P.groundY !== undefined && P.p ? (P.p[1] - P.groundY) / s : 0; bl.position.y = .006 - lift; const k = Math.max(.35, 1 - lift * .9); bl.scale.set(k, .62 * k, 1); bl.visible = !P.noShadow; } }
   C._hold = P.hold || null; // v4.4 { R: { obj, off: [x,y,z], rot: [deg x,y,z] }, L: {...} } -> attached to the (smoothed) hand after posing
   C.sweat.visible = !!P.sweat; C.pop = P.pop || 0; C.sq = (P.squash || 0) + (w && w.heavy ? -.09 * w.heavy * Math.pow(Math.max(0, Math.cos(2 * w.ph)), 6) : 0); C.smear = P.smear || null;
@@ -392,7 +444,7 @@ function recPose(C, fL, fR, hL, hR, P) {
   C._acc.vis = P.visible ?? true;
 }
 export function applySmooth(C) {
-  C.hw = 0; C.hb = 0; const A = C._acc; C._acc = null; if (!A || A.w <= 1.01 * ANIM.wFinal || !C.g.visible || A.P.fast) { C._roots = []; return; } const v = A.v.map(x => x / A.w), P = A.P; // P.fast: snappy actions skip smoothing (hands stay on props)
+  C.hw = 0; C.hb = 0; for (const d of (C._dg || [])) d.obj.quaternion.copy(d.q0); const A = C._acc; C._acc = null; if (!A || A.w <= 1.01 * ANIM.wFinal || !C.g.visible || A.P.fast) { C._roots = []; return; } const v = A.v.map(x => x / A.w), P = A.P; // P.fast: snappy actions skip smoothing (hands stay on props)
   C.head.rotation.set(v[12], v[13], v[14], 'YXZ'); C.torso.rotation.set(v[15], v[16], v[17], 'YXZ'); C.hips.position.y = v[18];
   const R = C._roots || []; C._roots = [];
   if (R.length >= 4 && !P.still && ANIM.on) { // v4.1 momentum: lean into the travel direction, head + body lag on starts/stops (follow-through)
@@ -401,9 +453,11 @@ export function applySmooth(C) {
     const lv = vel.applyQuaternion(inv).divideScalar(sc), la = acc.applyQuaternion(inv).divideScalar(sc);
     if (lv.length() < 40) { const fwd = clamp(lv.z, -6, 6), side = clamp(lv.x, -6, 6), af = clamp(la.z, -60, 60), as = clamp(la.x, -60, 60);
       C.torso.rotation.x += .035 * fwd - .0035 * af; C.torso.rotation.z -= .03 * side - .003 * as; C.head.rotation.x -= .005 * af; C.head.rotation.z += .004 * as;
-      C.hw = clamp(-.0045 * as - .02 * side, -.3, .3); C.hb = clamp(-.0012 * la.y, -.08, .08); } } // v4.13 head (+ hat/headband) lags and wobbles on starts/stops/turns
-  ik(C.lL, new THREE.Vector3(v[0], v[1], v[2]), LL, LL, [0, 0, 1]); ik(C.lR, new THREE.Vector3(v[3], v[4], v[5]), LL, LL, [0, 0, 1]);
-  C.handL = ik(C.aL, new THREE.Vector3(v[6], v[7], v[8]), AL, AL, P.pL || [-.6, -.3, -.7]); C.handR = ik(C.aR, new THREE.Vector3(v[9], v[10], v[11]), AL, AL, P.pR || [.6, -.3, -.7]);
+      C.hw = clamp(-.0045 * as - .02 * side, -.3, .3); C.hb = clamp(-.0012 * la.y, -.08, .08);
+      const E_ = ELASTIC.k * (C.spec.move?.exag ?? 1); if (E_ > 0) C.sq = (C.sq || 0) + E_ * (1 - Math.min(1, Math.abs(P.squash || 0) / .15)) * (Math.min(.2, .05 * Math.abs(lv.y)) - Math.min(.22, .0022 * Math.max(0, la.y)));   // a module's own squash wins (no double count)
+      for (const d of (C._dg || [])) { const sw = (v, a) => clamp(-(.09 * v + .006 * a) * d.m, -.9, .9); d.obj.quaternion.copy(d.q0).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(sw(fwd, af), 0, -sw(side, as) * d.side))); } } }   // v9.4 danglers   // v9.3 cartoon physics: stretch along fast vertical travel, squash when a fall is stopped // v4.13 head (+ hat/headband) lags and wobbles on starts/stops/turns
+  ik(C.lL, new THREE.Vector3(v[0], v[1], v[2]), LL, LL, [0, 0, 1], C._sx); ik(C.lR, new THREE.Vector3(v[3], v[4], v[5]), LL, LL, [0, 0, 1], C._sx);
+  C.handL = ik(C.aL, new THREE.Vector3(v[6], v[7], v[8]), AL, AL, P.pL || [-.6, -.3, -.7], C._sx); C.handR = ik(C.aR, new THREE.Vector3(v[9], v[10], v[11]), AL, AL, P.pR || [.6, -.3, -.7], C._sx);
 }
 // ================= v4 ACTIONS: deterministic full-body moves with anticipation, follow-through, squash/stretch =================
 // each returns pose params to spread into put()/pose(): put(C, parent, { ...base, ...actJump(lt, {...}) })
@@ -805,6 +859,10 @@ export function updateSprites(cam) {
     const BK = C.bodyK || { w: 1, h: 1, head: 1 }, sq = clamp(C.sq || 0, -.45, .6), bh0 = (y1 - y0) * K2 * s, bh = bh0 * BK.h; cb.y += -(bh0 - bh) / 2 + bh / 2 * sq; const LG = C.spec.long || 1; // v4.20 long dress/robe: same top, hem reaches lower
     const bhL = bh * LG; cb.y -= (bhL - bh) / 2; // v4 squash/stretch, feet stay planted; v4.7 shorter torso keeps its hem
     place(C.sb, cb, yaw, rollB, (x1 - x0) * K2 * s * BK.w * (1 - (C.br || 0) * .5) * (1 - sq * .5) * turnW, bhL * (1 + (C.br || 0)) * (1 + sq), mir);
+    { const bd = C.bend || 0, sc = C.sCurve || 0, rp = C.ripple || 0, gB = C.sb.geometry, PB = gB.attributes.position;   // v9.4 body: C-bend / S-curve / ripple (bottom stays planted)
+      if (bd || sc || rp || gB.userData.bent) { const bx = gB.userData.bx || (gB.userData.bx = Float32Array.from({ length: PB.count }, (_, i) => PB.getX(i))), tt = ANIM.t || 0, sg = mir ? -1 : 1;
+        const off = (v) => bd * .22 * v * v + sc * .11 * Math.sin(2 * Math.PI * v) * v + rp * .05 * Math.sin(3 * Math.PI * v - tt * 9) * v;
+        for (let i = 0; i < PB.count; i++) PB.setX(i, bx[i] + sg * off(PB.getY(i) + .5)); PB.needsUpdate = true; gB.userData.bent = !!(bd || sc || rp); C._bendTop = off(1) * (x1 - x0) * K2 * s * BK.w; } else C._bendTop = 0; }
     C.sb.material.map !== SPR.body[key] && (C.sb.material.map = SPR.body[key], C.sb.material.emissiveMap = SPR.body[key], C.sb.material.needsUpdate = true);
     C.sb.userData.sprN.uniforms.map.value = SPR.body[key];
     // head. v7.5 the head (and its hair/hat, drawn on the head sprite) picks its OWN view from the head bone's yaw,
@@ -824,10 +882,10 @@ export function updateSprites(cam) {
     const upB = new THREE.Vector3(0, Math.cos(rollB), 0).addScaledVector(s_r, -Math.sin(rollB)), rtB = s_r.clone().multiplyScalar(Math.cos(rollB)).add(new THREE.Vector3(0, Math.sin(rollB), 0));
     const upH = new THREE.Vector3(0, Math.cos(rollH), 0).addScaledVector(s_r, -Math.sin(rollH)), rtH = s_r.clone().multiplyScalar(Math.cos(rollH)).add(new THREE.Vector3(0, Math.sin(rollH), 0));
     const nod = (C.head.rotation.x || 0); // looking down sinks the head a touch, looking up lifts it a touch
-    const neck = cb.clone().addScaledVector(upB, bhL / 2 * (1 + sq)).addScaledVector(rtB, (M.ball[0] - (x0 + x1) / 2) * K2 * s * (mir ? -1 : 1) * .5);
+    const neck = cb.clone().addScaledVector(upB, bhL / 2 * (1 + sq)).addScaledVector(rtB, C._bendTop || 0).addScaledVector(rtB, (M.ball[0] - (x0 + x1) / 2) * K2 * s * (mir ? -1 : 1) * .5);
     const hk = BK.head || 1, ballC = neck.addScaledVector(upH, (M.ball[2] * hk - (C.sink ?? 105) - 40 * Math.sin(nod)) * K2 * s).addScaledVector(rtH, (M.ball[0] - (x0 + x1) / 2) * K2 * s * (mir ? -1 : 1) * .5);
     const ch = ballC.addScaledVector(rtH, dx * s * hk).addScaledVector(upH, dy * s * hk).addScaledVector(s_v, .04 * s);
-    const pp = C.pop || 0, hq = sq * .45; place(C.sh, ch, yaw, rollH, (hx1 - hx0) * K2 * s * hk * (1 + pp * .6) * (1 - hq * .5) * turnWH, (hy1 - hy0) * K2 * s * hk * (1 + pp) * (1 + hq), mirH);
+    const pp = C.pop || 0, hq = sq * .45; place(C.sh, ch, yaw, rollH, (hx1 - hx0) * K2 * s * hk * (1 + pp * .6) * (1 - hq * .5) * (1 - (C.hsq || 0) * .5) * turnWH, (hy1 - hy0) * K2 * s * hk * (1 + pp) * (1 + hq) * (1 + (C.hsq || 0)), mirH);   // v9.3 C.hsq = P.headSq
     const ht = headTex(C, keyH, viewH); if (C.sh.material.map !== ht) { C.sh.material.map = ht; C.sh.material.emissiveMap = ht; C.sh.material.needsUpdate = true; }
     C.sh.userData.sprN.uniforms.map.value = ht;
     { const mu = C.sh.material.userData, im = SPR.headImg[keyH], [bx2, by2, br2] = MH.ballH; mu.uIsHead.value = 1; mu.uBall.value.set(bx2 / im.width, 1 - by2 / im.height, br2 / im.width, br2 / im.height);

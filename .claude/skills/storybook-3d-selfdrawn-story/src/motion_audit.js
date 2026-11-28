@@ -13,6 +13,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf
     const W = (o) => { o.updateWorldMatrix(true, false); const e = o.matrixWorld.elements; return [e[12], e[13], e[14]]; };
     for (let f = 0; f < end * 30; f += step) { const t = f / 30; window.frame(t, { nocap: true }); const sh = SL.find(s => t >= s[1] && t < s[2]) || SL[SL.length - 1];
       for (const [id, C] of Object.entries(window.__CHARS)) { let vis = true, r = C.g; while (r) { if (!r.visible) { vis = false; break; } r = r.parent; } if (!vis || !C.g.parent) continue;
-        S.push({ t, shot: sh[0], id, root: W(C.g), head: W(C.head), hl: W(C.aL.hand), hr: W(C.aR.hand) }); } }
+        const es = (L) => { const e = L.es ?? 1; return Math.max(Math.abs((e[0] ?? e) - 1), Math.abs((e[1] ?? e) - 1)); };   // v9.3 elastic state for tools/motion_score.py
+        S.push({ t, shot: sh[0], id, root: W(C.g), head: W(C.head), hl: W(C.aL.hand), hr: W(C.aR.hand), sq: +(C.sq || 0).toFixed(3), hsq: +(C.hsq || 0).toFixed(3), pop: +(C.pop || 0).toFixed(3),
+          lk: +Math.max(C.aL.k || 1, C.aR.k || 1, C.lL.k || 1, C.lR.k || 1).toFixed(3), es: +Math.max(es(C.aL), es(C.aR), es(C.lL), es(C.lR)).toFixed(3), ex: C.f2 ? C.f2[0] : null }); } }
     return S; }, [step]);
   fs.writeFileSync(process.argv[2], JSON.stringify(res)); console.log('samples', res.length); await b.close(); srv.close(); })();

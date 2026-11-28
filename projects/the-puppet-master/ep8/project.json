@@ -91,6 +91,12 @@
     "waistAt": 0.52,
     "belt": null,
     "buttons": 0
+   },
+   "move": {
+    "exag": 1.1,
+    "speed": 1.15,
+    "bounce": 1.1,
+    "weight": 0.95
    }
   },
   {
@@ -110,6 +116,12 @@
     "waistAt": 0.5,
     "belt": "#8a1e28",
     "buttons": 0
+   },
+   "move": {
+    "exag": 0.9,
+    "speed": 1.3,
+    "bounce": 0.7,
+    "weight": 1
    }
   },
   {
@@ -130,6 +142,12 @@
     "waistAt": 0.5,
     "belt": null,
     "buttons": 2
+   },
+   "move": {
+    "exag": 0.7,
+    "speed": 0.8,
+    "bounce": 0.6,
+    "weight": 1.2
    }
   },
   {
@@ -145,6 +163,12 @@
     "belt": "#14181f",
     "pants": "#161a22",
     "pantsAt": 0.55
+   },
+   "move": {
+    "exag": 1.2,
+    "speed": 1.05,
+    "bounce": 1.25,
+    "weight": 0.9
    }
   },
   {
@@ -163,7 +187,13 @@
     "buttons": 4,
     "buttonC": "#e0c070"
    },
-   "long": 1.15
+   "long": 1.15,
+   "move": {
+    "exag": 0.85,
+    "speed": 0.85,
+    "bounce": 0.7,
+    "weight": 1.5
+   }
   }
  ],
  "cover": {

@@ -74,6 +74,12 @@
     "scarf": "#6a2a2a",
     "pocket": "chest",
     "watch": "#d9a93a"
+   },
+   "move": {
+    "exag": 0.8,
+    "speed": 0.95,
+    "bounce": 0.8,
+    "weight": 1.1
    }
   },
   {
@@ -99,6 +105,12 @@
     "watch": "#e2b23c",
     "pocketSquare": "#f2ead8",
     "flower": "#c0283a"
+   },
+   "move": {
+    "exag": 1,
+    "speed": 0.95,
+    "bounce": 0.9,
+    "weight": 1.15
    }
   },
   {
@@ -118,6 +130,12 @@
     "pocket": "chest4",
     "idBadge": "#2a6ab0",
     "belt": "#2a2a2e"
+   },
+   "move": {
+    "exag": 1.1,
+    "speed": 1.1,
+    "bounce": 1.1,
+    "weight": 0.9
    }
   },
   {
@@ -141,6 +159,12 @@
     "pocket": "chest",
     "idBadge": "#7a3ab0",
     "collar": "vee"
+   },
+   "move": {
+    "exag": 0.85,
+    "speed": 0.9,
+    "bounce": 0.8,
+    "weight": 1.05
    }
   },
   {
@@ -159,6 +183,12 @@
     "skirt": "#34528e",
     "pearls": "#f4f1e8",
     "stole": "#f2ece0"
+   },
+   "move": {
+    "exag": 1.1,
+    "speed": 1,
+    "bounce": 1.1,
+    "weight": 0.9
    }
   },
   {
@@ -177,6 +207,12 @@
     "skirt": "#96202a",
     "pearls": "#f4f1e8",
     "sash": "#e2b23c"
+   },
+   "move": {
+    "exag": 1.1,
+    "speed": 1,
+    "bounce": 1.1,
+    "weight": 0.9
    }
   },
   {
@@ -199,6 +235,12 @@
     "bowtie": "#0e0e12",
     "pocketSquare": "#f2f2f2",
     "watch": "#d9a93a"
+   },
+   "move": {
+    "exag": 0.95,
+    "speed": 0.95,
+    "bounce": 0.9,
+    "weight": 1.1
    }
   },
   {
@@ -221,6 +263,12 @@
     "lapels": "#0e0e12",
     "bowtie": "#8a1e2a",
     "flower": "#f2f2f2"
+   },
+   "move": {
+    "exag": 0.95,
+    "speed": 0.95,
+    "bounce": 0.9,
+    "weight": 1.1
    }
   },
   {
@@ -240,6 +288,12 @@
     "base": "#2e6a4a",
     "skirt": "#285e42",
     "pearls": "#e2b23c"
+   },
+   "move": {
+    "exag": 1.1,
+    "speed": 1,
+    "bounce": 1.1,
+    "weight": 0.9
    }
   },
   {
@@ -262,6 +316,12 @@
     "vest": "#6a5a2a",
     "tie": "#2a4a6a",
     "watch": "#d9a93a"
+   },
+   "move": {
+    "exag": 0.95,
+    "speed": 0.95,
+    "bounce": 0.9,
+    "weight": 1.1
    }
   },
   {
@@ -280,6 +340,12 @@
     "skirt": "#50246e",
     "stole": "#e8dcc8",
     "pearls": "#f4f1e8"
+   },
+   "move": {
+    "exag": 1.1,
+    "speed": 1,
+    "bounce": 1.1,
+    "weight": 0.9
    }
   },
   {
@@ -301,6 +367,12 @@
     "lapels": "#16161c",
     "bowtie": "#2a4a8a",
     "pocketSquare": "#2a4a8a"
+   },
+   "move": {
+    "exag": 0.95,
+    "speed": 0.95,
+    "bounce": 0.9,
+    "weight": 1.1
    }
   },
   {
@@ -321,6 +393,12 @@
     "badge": "star",
     "radio": true,
     "pocket": "chest4"
+   },
+   "move": {
+    "exag": 0.7,
+    "speed": 0.9,
+    "bounce": 0.7,
+    "weight": 1.4
    }
   }
  ],

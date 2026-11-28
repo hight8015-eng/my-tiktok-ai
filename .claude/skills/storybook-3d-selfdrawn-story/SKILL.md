@@ -496,6 +496,16 @@ Research basis: Ekman FACS (action units), Ed Hooks 'Acting for Animators', Disn
   threat: leanIn -> menace; stays cool: handsBehind -> coldStare; figures it out: thinking -> realize -> point ...).
 - Contact sheets: output/ใบหน้าตามสถานการณ์.jpg, output/ท่าทางตามสถานการณ์.jpg (bench {act:[...], faceOnly, who, beats, lt}).
 
+## Hybrid Elastic Cartoon 3D (v9.3, src/elastic.js; user's motion MASTER PROMPT, full map: reference/MOTION_STANDARD.md)
+- House standard for every new project: exaggerate the movement, keep identity, every action readable; all deformation
+  returns to 1.0. Project dial project.json `motion: { elastic: 0..1 }` (0 = v9.2 look; fables 1, PM .6, detective .35).
+- New pose fields: `headSq`, `handS`, `footS`, `stretch` (rubber-hose limbs reach past their length, thinner as they stretch).
+- Modules A-H: walkE runE stopE jumpE surpriseE punchE talkE slipE grabE; stack on mocap/POSES with `layer(base, ...)`.
+- Director: `direct(mood, C)` (mood level x the character's `cast[].move` personality), `moodOf(line)`, `moodBody(mood, lt)`.
+- QC: `node src/motion_audit.js out/audit.json 3` then `python tools/motion_score.py out/audit.json` (100 points, PDF §10).
+- v9.4: `hose`/`spiral` limbs, `fingers`, body `sCurve`/`bend`/`ripple`, faces puffed/shout/gulp (EX puff, jaw), wobbleE shyE puffE shoutE,
+  `dangle(C, obj)`, auto director `autoAct()` + `node tools/direct_plan.mjs`, `cast[].move` personalities.
+
 ## Body mechanics kit (v6.7, src/motion.js; research: 12 principles, follow-through/overlap, Eiserloh camera trauma)
 - turn(lt, t0, dur, fromDeg, toDeg): successive breaking of joints - eyes dart first, head .06, chest .12, hips .2 of
   dur later, each overshoots and settles; a small head dip mid-turn. Use for every look-around / turn to camera.

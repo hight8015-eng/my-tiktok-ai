@@ -1,12 +1,13 @@
 // main.js: frame(t) -> JPEG data URL (1080x1920): shots + transitions + one-word captions
 import * as E from './engine.js';
 import * as Wd from './world.js';
-import { makeCast, makeChar, pose, CHARS, loadSprites, updateSprites, SPRG, ANIM, OVL, applySmooth, attachHeld, headBall } from './chars.js';
+import { makeCast, makeChar, pose, CHARS, loadSprites, updateSprites, SPRG, ANIM, OVL, applySmooth, attachHeld, headBall, ELASTIC } from './chars.js';
 import { SHOTS, initShots, runShot, COVER, BENCH } from './shots.js';
 import { bigWordsReset } from './text3d.js';
 import { POSES } from './acting.js';
 import { MOVES, moveAt, contactAt, moveLen, actionFromText } from './moves.js';
 const timing = await (await fetch('timing.json')).json(), project = await (await fetch('project.json')).json();
+if (project.motion) Object.assign(ELASTIC, { k: project.motion.elastic ?? 0, reach: project.motion.reach ?? ELASTIC.reach, hose: project.motion.hose ?? ((project.motion.elastic ?? 0) > 0 ? 1 : 0) }); window.ELASTIC = ELASTIC;   // v9.3 Hybrid Elastic dial
 await E.fontsReady; await loadSprites(project.cast); E.scene.add(SPRG); makeCast(project.cast); initShots(timing); Wd.redrawSign();
 const out = document.getElementById('out'), X = out.getContext('2d');
 const BL = document.createElement('canvas'); BL.width = 270; BL.height = 480; const BX = BL.getContext('2d');
@@ -386,7 +387,8 @@ window.charpose = (o = {}) => {
   if (!o.keep) for (const k of ['_vw', '_vf', '_vft', '_hvw', '_hvf', '_hvft', '_acc', '_trail', '_roots', '_hy', '_hyT', '_hold']) delete C[k];   // o.keep: a frame sequence keeps the view hysteresis like a shot
   ANIM.t = o.mt || 0;   // view hysteresis + smoothing caches: every sheet image stands alone
   C.g.visible = true; const P = { ...(o.pose ? POSES[o.pose] : {}), p: [0, 0, 0], ry: o.ry || 0, ex: o.ex || 'neutral', head: o.head || [0, 0, 0], noBlink: true };
-  if (o.move) { const mv = moveAt(o.move, o.mt || 0, 0, { dir: o.dir || 1 }); delete mv.phase; Object.assign(P, mv); }   // v8.2 move previews
+  if (o.move) { const mv = moveAt(o.move, o.mt || 0, 0, { dir: o.dir || 1 }); delete mv.phase; Object.assign(P, mv); }
+  if (o.P) Object.assign(P, o.P);   // v9.3 any extra pose fields (elastic previews: handS, headSq, stretch, hR ...)   // v8.2 move previews
   pose(C, P); E.scene.updateMatrixWorld(true);
   // frame from the real head: first a provisional camera so the sprites are placed, then aim at the head ball / whole figure
   E.camera.position.set(0, 1, 9); E.camera.fov = 20; E.camera.updateProjectionMatrix(); E.camera.up.set(0, 1, 0); E.camera.lookAt(0, 1, 0); E.camera.updateMatrixWorld(); updateSprites(E.camera);
