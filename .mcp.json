@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "codex": {
+      "type": "stdio",
+      "command": "D:/node.exe",
+      "args": [
+        "E:/Claude Animate/tools/codex-mcp-bridge.mjs"
+      ]
+    }
+  }
+}
