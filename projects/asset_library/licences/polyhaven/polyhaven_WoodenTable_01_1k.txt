@@ -1,0 +1,8 @@
+polyhaven:WoodenTable_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/WoodenTable_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: ce31b3f31b612879a4dfc078dd3218d4a30c79bc7a384f94cc8d16a5d3a6389c

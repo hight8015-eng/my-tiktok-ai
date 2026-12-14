@@ -1,0 +1,8 @@
+polyhaven:Sofa_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/Sofa_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: acef9148f17f5c07107d48f20f8a06432a264cb257536fd1236c547e47ba4ed3

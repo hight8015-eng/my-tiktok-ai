@@ -1,0 +1,8 @@
+polyhaven:wine_bottles_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/wine_bottles_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 86febae82f6a8e39f049322ce725a81ce0774dcfdf3f1b8396e70c993d2d432b

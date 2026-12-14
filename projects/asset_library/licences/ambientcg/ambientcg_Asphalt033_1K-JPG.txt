@@ -1,0 +1,8 @@
+ambientcg:Asphalt033:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/Asphalt033
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-24
+sha256: c71801b342dbea594dbdd0bd2ddc0a6d13f813c923fca408b9f5b9ee5e58aba2

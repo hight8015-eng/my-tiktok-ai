@@ -1,10 +1,13 @@
 // main.js: frame(t) -> JPEG data URL (1080x1920): shots + transitions + one-word captions
 import * as E from './engine.js';
 import * as Wd from './world.js';
-import { makeCast, makeChar, pose, CHARS, loadSprites, updateSprites, SPRG, ANIM, OVL, applySmooth, attachHeld, headBall } from './chars.js';
+import { makeCast, makeChar, pose, CHARS, loadSprites, updateSprites, SPRG, ANIM, OVL, applySmooth, attachHeld, headBall, ELASTIC } from './chars.js';
 import { SHOTS, initShots, runShot, COVER, BENCH } from './shots.js';
 import { bigWordsReset } from './text3d.js';
+import { POSES } from './acting.js';
+import { MOVES, moveAt, contactAt, moveLen, actionFromText } from './moves.js';
 const timing = await (await fetch('timing.json')).json(), project = await (await fetch('project.json')).json();
+if (project.motion) Object.assign(ELASTIC, { k: project.motion.elastic ?? 0, reach: project.motion.reach ?? ELASTIC.reach, hose: project.motion.hose ?? ((project.motion.elastic ?? 0) > 0 ? 1 : 0) }); window.ELASTIC = ELASTIC;   // v9.3 Hybrid Elastic dial
 await E.fontsReady; await loadSprites(project.cast); E.scene.add(SPRG); makeCast(project.cast); initShots(timing); Wd.redrawSign();
 const out = document.getElementById('out'), X = out.getContext('2d');
 const BL = document.createElement('canvas'); BL.width = 270; BL.height = 480; const BX = BL.getContext('2d');
@@ -28,7 +31,7 @@ let FX = null;
 let SPL = null;
 function camDrift(t) { const f = Math.min(1.6, Math.max(.4, (E.POST.focus || 3) / 4)); E.camera.translateX(E.noise1(t * .45 + 3) * .13 * f); E.camera.translateY(E.noise1(t * .38 + 21) * .05 * f); // v4.29 the camera always floats a little (refs: 90% of frames move)
   E.camera.rotateX(E.noise1(t * .33 + 11) * .0045); E.camera.rotateY(E.noise1(t * .27 + 47) * .006); E.camera.updateMatrixWorld(); }
-function draw(sh, t, alpha = 1, mb = 0, dir = 1) { OVL.length = 0; bigWordsReset(); E.POST.gseed = Math.floor(t * 30 + .5) % 97; /* v4.26 grain refreshes every frame (12 fps grain read as stutter) */ E.POST.dof = 0; E.POST.mblur = [mb * 90 * dir, mb * 14]; E.POST.leakPh = t * .6;
+function draw(sh, t, alpha = 1, mb = 0, dir = 1) { ANIM.shot = sh.id; OVL.length = 0; bigWordsReset(); E.POST.gseed = Math.floor(t * 30 + .5) % 97; /* v4.26 grain refreshes every frame (12 fps grain read as stutter) */ E.POST.dof = 0; E.POST.mblur = [mb * 90 * dir, mb * 14]; E.POST.leakPh = t * .6;
   // v4 motion smoothing: evaluate the shot 5..1 frames back (no render) and blend character poses -> no 1-frame snaps
   const SW = [.05, .08, .12, .17, .23], lt0 = t - sh.t0; Object.values(CHARS).forEach(C => { C._acc = null; C._trail = []; C._roots = []; });
   let prevCam = null;
@@ -59,6 +62,7 @@ function trails(alpha) { // v4 smear trails behind fast hands/feet (positions fr
 function overlays(t, alpha) { // gloom lines + sparkles requested by poses/shots this frame
   trails(alpha);
   for (const o of OVL) { X.save(); X.globalAlpha = alpha * Math.min(1, o.k);
+    if (o.kind === 'draw2d') { o.fn(X, alpha); X.restore(); continue; }   // v9.1 sharp 2D overlays drawn after post (HUD cards, clocks): no lens blur, no rain over text
     if (o.kind === 'redeyes') { const B = headBall(o.C); if (!B || B.view === 'B') { X.restore(); continue; } const q0 = scr(B.c), qr = scr(B.c.clone().addScaledVector(B.right, B.r)); if (!q0 || !qr) { X.restore(); continue; }
       const r = Math.hypot(qr[0] - q0[0], qr[1] - q0[1]); X.globalCompositeOperation = 'lighter';   /* PM: the eyes light up red exactly where drawFace puts them */
       for (const sd of [-1, 1]) { const a = sd * .247 + B.phi; if (Math.cos(a) < .25) continue; const q = scr(B.c.clone().addScaledVector(B.right, B.r * Math.sin(a) * B.sgn).addScaledVector(B.up, -B.faceY * B.r)); if (!q) continue;
@@ -320,11 +324,11 @@ let ACC = null, ACX = null;
 window.frame = (t, opts = {}) => {
   let i = SHOTS.length - 1; for (let k = 0; k < SHOTS.length; k++) if (t < SHOTS[k].t1) { i = k; break; }
   const n = opts.shutter ?? SHOTS[i].shutter ?? globalThis.SHUTTER ?? 1;
-  if (!(n > 1)) { frame1(t, opts); return out.toDataURL('image/jpeg', .92); }
+  if (!(n > 1)) { frame1(t, opts); return out.toDataURL('image/jpeg', window.JQ ?? .92); }
   if (!ACC) { ACC = document.createElement('canvas'); ACC.width = 1080; ACC.height = 1920; ACX = ACC.getContext('2d'); }
   const ang = (globalThis.SHUTTER_ANGLE ?? 180) / 360;
   for (let k = 0; k < n; k++) { frame1(t + (k / (n - 1) - .5) * ang / 30, opts); ACX.globalAlpha = 1 / (k + 1); ACX.drawImage(out, 0, 0); }
-  ACX.globalAlpha = 1; X.drawImage(ACC, 0, 0); return out.toDataURL('image/jpeg', .92);
+  ACX.globalAlpha = 1; X.drawImage(ACC, 0, 0); return out.toDataURL('image/jpeg', window.JQ ?? .92);
 };
 window.cover = (o = {}) => { reset0(); COVER.fn(0, 57.5, o); updateSprites(E.camera); Wd.updateSky(57.5); E.render(); X.drawImage(E.glc, 0, 0); bloom(); return out.toDataURL('image/jpeg', .95); };
 window.bench = (o = {}) => { reset0(); BENCH.fn(0, 20, o); updateSprites(E.camera); Wd.updateSky(20); E.render(); X.drawImage(E.glc, 0, 0); bloom(); return out.toDataURL('image/jpeg', .95); };
@@ -360,10 +364,70 @@ window.refsheet = (o = {}) => {
 };
 const LEGY = .95;
 window.SHOTLIST = SHOTS.map(s => [s.id, s.t0, s.t1]);
+window.__E = E; window.__headBall = headBall; window.__SPRG = SPRG;   // v9.6 tools/shot_checks.js (frame QC: heads cut / hidden / pops / props on faces / water / floor)
 // v7.5 footstep times without rendering: run every shot's pose code once per video frame and collect walkAlong heel strikes
 window.steps = (t0 = 0, t1 = timing.end) => { globalThis.STEPLOG = []; const out = [];
   for (let f = Math.round(t0 * 30); f <= Math.round(t1 * 30); f++) { const t = f / 30; let i = SHOTS.length - 1; for (let k = 0; k < SHOTS.length; k++) if (t < SHOTS[k].t1) { i = k; break; }
     const sh = SHOTS[i]; globalThis.FRAME_T = t; const n = globalThis.STEPLOG.length; try { sh.fn(t - sh.t0, t); } catch (e) { }
     for (const e of globalThis.STEPLOG.splice(n)) out.push({ ...e, t: +t.toFixed(3), shot: sh.id }); }
   globalThis.STEPLOG = null; return out; };
-window.ready = true;
+// v8.1 charpose (M3, Character Approval Studio): ONE cast member (project.json cast id) alone on a flat background, drawn by the same
+// sprite + rig code the shots use, so what is approved is what appears on screen. o = { id, ry: yaw deg (0 = facing camera),
+// ex: expression, pose: POSES name, frame: 'body' | 'head', bg: '#hex', light: 'studio' | 'night' }. Returns a PNG data URL.
+const CP_LIGHT = { studio: { top: '#3a3542', mid: '#3a3542', hor: '#3a3542', glowAmt: 0, sunDir: [-.6, .7, 1], sunC: '#fff3e2', sunI: 2.3, hemiS: '#ffffff', hemiG: '#d9cfc2', hemiI: 2.4, fogN: 900, fogF: 2500, stars: 0, moon: 0 },
+  night: { top: '#1a1424', mid: '#1a1424', hor: '#1a1424', glowAmt: 0, sunDir: [.5, .6, .8], sunC: '#b9a8ff', sunI: 1.2, hemiS: '#6b5a8a', hemiG: '#2a2030', hemiI: 1.4, fogN: 900, fogF: 2500, stars: 0, moon: 0 } };
+let cpHidden = null;
+window.charpose = (o = {}) => {
+  reset0();
+  E.scene.children.forEach(c => { if (!c.isLight && c !== Wd.sky && c !== SPRG && c.visible) { c.visible = false; (cpHidden ||= []).push(c); } }); SPRG.visible = true;
+  const bg = o.bg || '#3a3542', L = { ...(CP_LIGHT[o.light] || CP_LIGHT.studio), top: bg, mid: bg, hor: bg, fog: bg };
+  Wd.applyLight('dusk', L);
+  const C = CHARS[o.id]; if (!C) throw new Error('charpose: no cast id ' + o.id);
+  Object.values(CHARS).forEach(c => { c.g.visible = false; });
+  if (C.g.parent !== E.scene) E.scene.add(C.g);
+  if (!o.keep) for (const k of ['_vw', '_vf', '_vft', '_hvw', '_hvf', '_hvft', '_acc', '_trail', '_roots', '_hy', '_hyT', '_hold']) delete C[k];   // o.keep: a frame sequence keeps the view hysteresis like a shot
+  ANIM.t = o.mt || 0;   // view hysteresis + smoothing caches: every sheet image stands alone
+  C.g.visible = true; const P = { ...(o.pose ? POSES[o.pose] : {}), p: [0, 0, 0], ry: o.ry || 0, ex: o.ex || 'neutral', head: o.head || [0, 0, 0], noBlink: true };
+  if (o.move) { const mv = moveAt(o.move, o.mt || 0, 0, { dir: o.dir || 1 }); delete mv.phase; Object.assign(P, mv); }
+  if (o.P) Object.assign(P, o.P);   // v9.3 any extra pose fields (elastic previews: handS, headSq, stretch, hR ...)   // v8.2 move previews
+  pose(C, P); E.scene.updateMatrixWorld(true);
+  // frame from the real head: first a provisional camera so the sprites are placed, then aim at the head ball / whole figure
+  E.camera.position.set(0, 1, 9); E.camera.fov = 20; E.camera.updateProjectionMatrix(); E.camera.up.set(0, 1, 0); E.camera.lookAt(0, 1, 0); E.camera.updateMatrixWorld(); updateSprites(E.camera);
+  const B = headBall(C), hy = B ? B.c.y : 1.6, hr = B ? B.r : .3, top = hy + hr * 1.5, cy = o.span ? o.cy ?? o.span / 2 : o.frame === 'head' ? hy : top / 2, span = o.span || (o.frame === 'head' ? hr * 3.4 : top * 1.18);   // o.span (+ o.cy) = one fixed frame for a line-up
+  E.camera.position.set(0, cy, 9); E.camera.fov = 2 * Math.atan(span / 2 / 9) * 180 / Math.PI; E.camera.updateProjectionMatrix(); E.camera.lookAt(0, cy, 0);
+  E.camera.updateMatrixWorld(); updateSprites(E.camera); Wd.setShadowFocus(0, cy, 0, 3);
+  Object.assign(E.POST, { dof: 0, mblur: [0, 0], vig: 0, leak: 0, grain: 0, focus: 9 });
+  Wd.updateSky(0); E.render(); X.drawImage(E.glc, 0, 0); return out.toDataURL('image/png');
+};
+// v8.0 camdump (M2): the camera and the cast of every frame WITHOUT rendering (seconds for a whole episode), for tools/film_check.py.
+// Per frame: shot id + transition, camera position / forward / fov, screen speed of the picture in px per frame at 720x1280 (a 3x3 grid of
+// points at the focus distance, seen by the last frame's camera, projected through this frame's camera), and every visible character's
+// head on screen (x, y in 0..1, radius as a share of the width). Runs the same shot code + camera drift as draw(), no smoothing look-backs.
+window.camdump = (t0 = 0, t1 = timing.end) => { const out = [], V3 = E.THREE.Vector3; let prev = null, prevShot = null;
+  for (let f = Math.round(t0 * 30); f < Math.round(t1 * 30); f++) { const t = f / 30; let i = SHOTS.length - 1; for (let k = 0; k < SHOTS.length; k++) if (t < SHOTS[k].t1) { i = k; break; }
+    const sh = SHOTS[i]; globalThis.FRAME_T = t; ANIM.t = t; ZP = keyZoom(t); try { runShot(sh, t); } catch (e) { out.push({ f, err: String(e).slice(0, 120) }); continue; }
+    if (!window.NOAUTO) camDrift(t); const cam = E.camera; cam.updateMatrixWorld(); cam.updateProjectionMatrix(); E.scene.updateMatrixWorld(); updateSprites(cam);
+    const fwd = new V3(0, 0, -1).transformDirection(cam.matrixWorld), up = new V3(0, 1, 0).transformDirection(cam.matrixWorld), rt = new V3(1, 0, 0).transformDirection(cam.matrixWorld);
+    const focus = Math.max(.6, E.POST.focus || 4); let speed = null;
+    if (prev && prevShot === sh.id) { let s = 0; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) {
+        const w = prev.pos.clone().addScaledVector(prev.fwd, focus).addScaledVector(prev.rt, a * focus * .3).addScaledVector(prev.up, b * focus * .5);
+        const q0 = w.clone().applyMatrix4(prev.view).applyMatrix4(prev.proj), q1 = w.clone().project(cam); s += Math.hypot((q1.x - q0.x) * 360, (q1.y - q0.y) * 640); }
+      speed = +(s / 9).toFixed(2); }
+    const chars = []; for (const C of Object.values(CHARS)) { if (!C.g.visible || !C.sb || !C.sb.visible) continue; const B = headBall(C); if (!B) continue;
+      const c = B.c.clone().project(cam), e = B.c.clone().addScaledVector(B.right, B.r).project(cam); if (c.z > 1) continue;
+      chars.push({ id: C.spec.id, x: +((c.x + 1) / 2).toFixed(3), y: +((1 - c.y) / 2).toFixed(3), r: +(Math.hypot(e.x - c.x, (e.y - c.y) * 16 / 9) / 2).toFixed(3), d: +cam.position.distanceTo(B.c).toFixed(2) }); }
+    out.push({ f, shot: sh.id, tr: sh.tr, cam: cam.position.toArray().map(v => +v.toFixed(3)), fwd: fwd.toArray().map(v => +v.toFixed(3)), fov: +cam.fov.toFixed(2), speed, focus: +focus.toFixed(2), dof: +(E.POST.dof || 0).toFixed(2), chars });
+    prev = { pos: cam.position.clone(), fwd, up, rt, view: cam.matrixWorldInverse.clone(), proj: cam.projectionMatrix.clone() }; prevShot = sh.id; }
+  return out; };
+// v8.2 move tests (tools/moves_test.py via render.js movetest): timing, continuity, anticipation, settle, text picker
+window.movetest = () => { const out = {};
+  const F = ['lean', 'side', 'twist', 'hipY'], dist = (a, b) => Math.max(...F.map(f => Math.abs((a[f] || 0) - (b[f] || 0))), ...['hL', 'hR', 'head'].map(f => Math.max(...a[f].map((v, i) => Math.abs(v - b[f][i]) / (f === 'head' ? 60 : 1)))));
+  for (const name of Object.keys(MOVES)) { const L = moveLen(name), c = contactAt(name, 0), fr = [];
+    for (let f = 0; f <= Math.round(L * 30) + 10; f++) fr.push(moveAt(name, f / 30, 0));
+    let maxStep = 0, at = 0; for (let i = 1; i < fr.length; i++) { const d = dist(fr[i - 1], fr[i]); if (d > maxStep) { maxStep = d; at = i; } }
+    const ci = Math.round(c * 30), pre = fr[Math.max(0, ci - 3)], s0 = fr[0], s1 = fr[ci];
+    const tail = fr.slice(-6); const still = tail.every((x, i) => i === 0 || dist(tail[i - 1], x) < 1e-6);
+    out[name] = { len: +L.toFixed(2), contact: +c.toFixed(3), contactPhase: fr[ci].phase, maxStep: +maxStep.toFixed(3), maxStepAt: at, endsStill: still, ex: [s0.ex, s1.ex, tail[5].ex] }; }
+  out.picker = ['ผมเอียงคอแค่นิดเดียว', 'เขาชกเข้าที่โต๊ะ', 'ยื่นกระเป๋าให้', 'เขาหันขวับ', 'ทุกคนสะดุ้ง', 'เข่าอ่อนแล้วทรุดลง'].map(l => [l, actionFromText(l).map(a => a.move)]);
+  return out; };
+window.__CHARS = CHARS; window.ready = true;

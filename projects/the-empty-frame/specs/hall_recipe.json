@@ -1,0 +1,3783 @@
+{
+ "name": "ef_hall",
+ "objects": [
+  {
+   "kind": "box",
+   "name": "floor",
+   "size": [
+    18,
+    0.1,
+    16
+   ],
+   "pos": [
+    0,
+    -0.05,
+    0.0
+   ],
+   "color": "#3a3d46",
+   "res": 2048,
+   "tex": {
+    "pbr": "WoodFloor051",
+    "tile": 3,
+    "tint": "#e8d2a8",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "ceiling",
+   "size": [
+    18,
+    0.2,
+    16
+   ],
+   "pos": [
+    0,
+    7.1,
+    0.0
+   ],
+   "color": "#23262e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 3,
+    "tint": "#e8d2a8",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_back",
+   "size": [
+    18,
+    7,
+    0.3
+   ],
+   "pos": [
+    0,
+    3.5,
+    -8.15
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 3,
+    "tint": "#e8d2a8",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_front",
+   "size": [
+    18,
+    7,
+    0.3
+   ],
+   "pos": [
+    0,
+    3.5,
+    8.15
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 3,
+    "tint": "#e8d2a8",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_l",
+   "size": [
+    0.3,
+    7,
+    16
+   ],
+   "pos": [
+    -9.15,
+    3.5,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 3,
+    "tint": "#e8d2a8",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_r",
+   "size": [
+    0.3,
+    7,
+    16
+   ],
+   "pos": [
+    9.15,
+    3.5,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 3,
+    "tint": "#e8d2a8",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "win-5_emit",
+   "size": [
+    2.6,
+    4.2,
+    0.06
+   ],
+   "pos": [
+    -5.5,
+    3.6,
+    -7.95
+   ],
+   "color": "#1d2a55",
+   "emit": 0.6,
+   "albedo": "#0a0f20",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "winframe-5",
+   "size": [
+    2.9,
+    0.16,
+    0.14
+   ],
+   "pos": [
+    -5.5,
+    5.75,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "winmul-5",
+   "size": [
+    0.1,
+    4.2,
+    0.12
+   ],
+   "pos": [
+    -5.5,
+    3.6,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "winmulh-5",
+   "size": [
+    2.6,
+    0.1,
+    0.12
+   ],
+   "pos": [
+    -5.5,
+    3.8,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "win0_emit",
+   "size": [
+    2.6,
+    4.2,
+    0.06
+   ],
+   "pos": [
+    0,
+    3.6,
+    -7.95
+   ],
+   "color": "#1d2a55",
+   "emit": 0.6,
+   "albedo": "#0a0f20",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "winframe0",
+   "size": [
+    2.9,
+    0.16,
+    0.14
+   ],
+   "pos": [
+    0,
+    5.75,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "winmul0",
+   "size": [
+    0.1,
+    4.2,
+    0.12
+   ],
+   "pos": [
+    0,
+    3.6,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "winmulh0",
+   "size": [
+    2.6,
+    0.1,
+    0.12
+   ],
+   "pos": [
+    0,
+    3.8,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "win5_emit",
+   "size": [
+    2.6,
+    4.2,
+    0.06
+   ],
+   "pos": [
+    5.5,
+    3.6,
+    -7.95
+   ],
+   "color": "#1d2a55",
+   "emit": 0.6,
+   "albedo": "#0a0f20",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "winframe5",
+   "size": [
+    2.9,
+    0.16,
+    0.14
+   ],
+   "pos": [
+    5.5,
+    5.75,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "winmul5",
+   "size": [
+    0.1,
+    4.2,
+    0.12
+   ],
+   "pos": [
+    5.5,
+    3.6,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "winmulh5",
+   "size": [
+    2.6,
+    0.1,
+    0.12
+   ],
+   "pos": [
+    5.5,
+    3.8,
+    -7.9
+   ],
+   "color": "#e8dcc0"
+  },
+  {
+   "kind": "box",
+   "name": "pillar-8.4",
+   "size": [
+    0.7,
+    7,
+    0.7
+   ],
+   "pos": [
+    -8.4,
+    3.5,
+    -7.6
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "pillar-2.8",
+   "size": [
+    0.7,
+    7,
+    0.7
+   ],
+   "pos": [
+    -2.8,
+    3.5,
+    -7.6
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "pillar2.8",
+   "size": [
+    0.7,
+    7,
+    0.7
+   ],
+   "pos": [
+    2.8,
+    3.5,
+    -7.6
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "pillar8.4",
+   "size": [
+    0.7,
+    7,
+    0.7
+   ],
+   "pos": [
+    8.4,
+    3.5,
+    -7.6
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "wains_l",
+   "size": [
+    0.08,
+    1.3,
+    16
+   ],
+   "pos": [
+    -8.96,
+    0.65,
+    0
+   ],
+   "color": "#4a2c1c"
+  },
+  {
+   "kind": "box",
+   "name": "wains_r",
+   "size": [
+    0.08,
+    1.3,
+    16
+   ],
+   "pos": [
+    8.96,
+    0.65,
+    0
+   ],
+   "color": "#4a2c1c"
+  },
+  {
+   "kind": "box",
+   "name": "wains_b",
+   "size": [
+    18,
+    1.3,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.65,
+    -7.96
+   ],
+   "color": "#4a2c1c"
+  },
+  {
+   "kind": "box",
+   "name": "trim_l",
+   "size": [
+    0.1,
+    0.08,
+    16
+   ],
+   "pos": [
+    -8.94,
+    1.32,
+    0
+   ],
+   "color": "#d9a93a"
+  },
+  {
+   "kind": "box",
+   "name": "trim_r",
+   "size": [
+    0.1,
+    0.08,
+    16
+   ],
+   "pos": [
+    8.94,
+    1.32,
+    0
+   ],
+   "color": "#d9a93a"
+  },
+  {
+   "kind": "box",
+   "name": "trim_b",
+   "size": [
+    18,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    0,
+    1.32,
+    -7.94
+   ],
+   "color": "#d9a93a"
+  },
+  {
+   "kind": "box",
+   "name": "cof_x-6.0",
+   "size": [
+    17.8,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0,
+    6.82,
+    -6.0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_x-3.0",
+   "size": [
+    17.8,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0,
+    6.82,
+    -3.0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_x0.0",
+   "size": [
+    17.8,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0,
+    6.82,
+    0.0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_x3.0",
+   "size": [
+    17.8,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0,
+    6.82,
+    3.0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_x6.0",
+   "size": [
+    17.8,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0,
+    6.82,
+    6.0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_z-6.0",
+   "size": [
+    0.26,
+    0.32,
+    15.8
+   ],
+   "pos": [
+    -6.0,
+    6.82,
+    0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_z-3.0",
+   "size": [
+    0.26,
+    0.32,
+    15.8
+   ],
+   "pos": [
+    -3.0,
+    6.82,
+    0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_z0.0",
+   "size": [
+    0.26,
+    0.32,
+    15.8
+   ],
+   "pos": [
+    0.0,
+    6.82,
+    0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_z3.0",
+   "size": [
+    0.26,
+    0.32,
+    15.8
+   ],
+   "pos": [
+    3.0,
+    6.82,
+    0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "cof_z6.0",
+   "size": [
+    0.26,
+    0.32,
+    15.8
+   ],
+   "pos": [
+    6.0,
+    6.82,
+    0
+   ],
+   "color": "#e8dcc0",
+   "group": "coffer"
+  },
+  {
+   "kind": "box",
+   "name": "wains_f",
+   "size": [
+    17.9,
+    1.3,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.65,
+    7.96
+   ],
+   "color": "#6a4028",
+   "group": "hallwall"
+  },
+  {
+   "kind": "box",
+   "name": "trim_f",
+   "size": [
+    17.9,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    0,
+    1.32,
+    7.94
+   ],
+   "color": "#c8a050",
+   "group": "hallwall"
+  },
+  {
+   "kind": "box",
+   "name": "pil_f-5.4",
+   "size": [
+    0.55,
+    6.6,
+    0.3
+   ],
+   "pos": [
+    -5.4,
+    3.3,
+    7.85
+   ],
+   "color": "#e6d8bc",
+   "group": "hallwall"
+  },
+  {
+   "kind": "box",
+   "name": "pil_f-2.4",
+   "size": [
+    0.55,
+    6.6,
+    0.3
+   ],
+   "pos": [
+    -2.4,
+    3.3,
+    7.85
+   ],
+   "color": "#e6d8bc",
+   "group": "hallwall"
+  },
+  {
+   "kind": "box",
+   "name": "pil_f2.4",
+   "size": [
+    0.55,
+    6.6,
+    0.3
+   ],
+   "pos": [
+    2.4,
+    3.3,
+    7.85
+   ],
+   "color": "#e6d8bc",
+   "group": "hallwall"
+  },
+  {
+   "kind": "box",
+   "name": "pil_f5.4",
+   "size": [
+    0.55,
+    6.6,
+    0.3
+   ],
+   "pos": [
+    5.4,
+    3.3,
+    7.85
+   ],
+   "color": "#e6d8bc",
+   "group": "hallwall"
+  },
+  {
+   "kind": "box",
+   "name": "curtain-7.4",
+   "size": [
+    1.4,
+    6.4,
+    0.3
+   ],
+   "pos": [
+    -7.4,
+    3.2,
+    -7.5
+   ],
+   "color": "#8a1e2a",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "curtain7.4",
+   "size": [
+    1.4,
+    6.4,
+    0.3
+   ],
+   "pos": [
+    7.4,
+    3.2,
+    -7.5
+   ],
+   "color": "#8a1e2a",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "exit_l_emit",
+   "size": [
+    0.06,
+    0.35,
+    0.9
+   ],
+   "pos": [
+    -8.9,
+    4.6,
+    2.0
+   ],
+   "color": "#3dff7a",
+   "emit": 1.0,
+   "albedo": "#0a1a0e"
+  },
+  {
+   "kind": "box",
+   "name": "exit_r_emit",
+   "size": [
+    0.06,
+    0.35,
+    0.9
+   ],
+   "pos": [
+    8.9,
+    4.6,
+    2.0
+   ],
+   "color": "#ff3a3a",
+   "emit": 1.0,
+   "albedo": "#1a0a0a"
+  },
+  {
+   "kind": "box",
+   "name": "door_l",
+   "size": [
+    0.12,
+    3.2,
+    1.8
+   ],
+   "pos": [
+    -8.95,
+    1.6,
+    2.0
+   ],
+   "color": "#5a3826"
+  },
+  {
+   "kind": "box",
+   "name": "door_r",
+   "size": [
+    0.12,
+    3.2,
+    1.8
+   ],
+   "pos": [
+    8.95,
+    1.6,
+    2.0
+   ],
+   "color": "#5a3826"
+  },
+  {
+   "kind": "box",
+   "name": "stage",
+   "size": [
+    9,
+    0.3,
+    4
+   ],
+   "pos": [
+    0,
+    0.15,
+    -5.6
+   ],
+   "color": "#4a2c20",
+   "rough": 0.4
+  },
+  {
+   "kind": "box",
+   "name": "rug",
+   "size": [
+    3,
+    0.02,
+    12
+   ],
+   "pos": [
+    0,
+    0.01,
+    1.5
+   ],
+   "color": "#8a2230",
+   "rough": 0.95
+  },
+  {
+   "kind": "box",
+   "name": "auction_table",
+   "size": [
+    3.2,
+    0.9,
+    1.2
+   ],
+   "pos": [
+    0,
+    0.75,
+    -5.2
+   ],
+   "color": "#6a4028",
+   "rough": 0.5
+  },
+  {
+   "kind": "box",
+   "name": "podium",
+   "size": [
+    0.9,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -3.2,
+    0.9,
+    -5.4
+   ],
+   "color": "#5a3424"
+  },
+  {
+   "kind": "box",
+   "name": "stage_skirt",
+   "size": [
+    9.05,
+    0.3,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.15,
+    -3.58
+   ],
+   "color": "#8a1e2a",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "stage_trim",
+   "size": [
+    9.1,
+    0.05,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.31,
+    -3.57
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "valance",
+   "size": [
+    17.6,
+    0.7,
+    0.2
+   ],
+   "pos": [
+    0,
+    6.6,
+    -7.7
+   ],
+   "color": "#8a1e2a",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "valance_trim",
+   "size": [
+    17.6,
+    0.08,
+    0.22
+   ],
+   "pos": [
+    0,
+    6.24,
+    -7.68
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "rug_border",
+   "size": [
+    3.3,
+    0.015,
+    12.3
+   ],
+   "pos": [
+    0,
+    0.005,
+    1.5
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "sconce-1_-5.5_emit",
+   "size": [
+    0.06,
+    0.3,
+    0.16
+   ],
+   "pos": [
+    -8.93,
+    3.3,
+    -5.5
+   ],
+   "color": "#ffcf80",
+   "emit": 0.9,
+   "albedo": "#3a2410",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "sconceb-1_-5.5",
+   "size": [
+    0.1,
+    0.12,
+    0.24
+   ],
+   "pos": [
+    -8.9,
+    3.1,
+    -5.5
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "sconce1_-5.5_emit",
+   "size": [
+    0.06,
+    0.3,
+    0.16
+   ],
+   "pos": [
+    8.93,
+    3.3,
+    -5.5
+   ],
+   "color": "#ffcf80",
+   "emit": 0.9,
+   "albedo": "#3a2410",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "sconceb1_-5.5",
+   "size": [
+    0.1,
+    0.12,
+    0.24
+   ],
+   "pos": [
+    8.9,
+    3.1,
+    -5.5
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "sconce-1_6.1_emit",
+   "size": [
+    0.06,
+    0.3,
+    0.16
+   ],
+   "pos": [
+    -8.93,
+    3.3,
+    6.1
+   ],
+   "color": "#ffcf80",
+   "emit": 0.9,
+   "albedo": "#3a2410",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "sconceb-1_6.1",
+   "size": [
+    0.1,
+    0.12,
+    0.24
+   ],
+   "pos": [
+    -8.9,
+    3.1,
+    6.1
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "sconce1_6.1_emit",
+   "size": [
+    0.06,
+    0.3,
+    0.16
+   ],
+   "pos": [
+    8.93,
+    3.3,
+    6.1
+   ],
+   "color": "#ffcf80",
+   "emit": 0.9,
+   "albedo": "#3a2410",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "sconceb1_6.1",
+   "size": [
+    0.1,
+    0.12,
+    0.24
+   ],
+   "pos": [
+    8.9,
+    3.1,
+    6.1
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "sconce-1_7.4_emit",
+   "size": [
+    0.06,
+    0.3,
+    0.16
+   ],
+   "pos": [
+    -8.93,
+    3.3,
+    7.4
+   ],
+   "color": "#ffcf80",
+   "emit": 0.9,
+   "albedo": "#3a2410",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "sconceb-1_7.4",
+   "size": [
+    0.1,
+    0.12,
+    0.24
+   ],
+   "pos": [
+    -8.9,
+    3.1,
+    7.4
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "box",
+   "name": "sconce1_7.4_emit",
+   "size": [
+    0.06,
+    0.3,
+    0.16
+   ],
+   "pos": [
+    8.93,
+    3.3,
+    7.4
+   ],
+   "color": "#ffcf80",
+   "emit": 0.9,
+   "albedo": "#3a2410",
+   "nobevel": true
+  },
+  {
+   "kind": "box",
+   "name": "sconceb1_7.4",
+   "size": [
+    0.1,
+    0.12,
+    0.24
+   ],
+   "pos": [
+    8.9,
+    3.1,
+    7.4
+   ],
+   "color": "#c8a050"
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_grandfather_clock_01_1",
+   "file": "models/polyhaven/vintage_grandfather_clock_01/1k/vintage_grandfather_clock_01_1k.gltf",
+   "pos": [
+    8.45,
+    0,
+    -2.15
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 2.3,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_01_2",
+   "file": "models/polyhaven/fancy_picture_frame_01/1k/fancy_picture_frame_01_1k.gltf",
+   "pos": [
+    0,
+    1.2,
+    -5.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.3,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "Chandelier_01_3",
+   "file": "models/polyhaven/Chandelier_01/1k/Chandelier_01_1k.gltf",
+   "pos": [
+    0,
+    5.4,
+    -3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.6,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Chandelier_01_4",
+   "file": "models/polyhaven/Chandelier_01/1k/Chandelier_01_1k.gltf",
+   "pos": [
+    -5,
+    5.4,
+    2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.6,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Chandelier_01_5",
+   "file": "models/polyhaven/Chandelier_01/1k/Chandelier_01_1k.gltf",
+   "pos": [
+    5,
+    5.4,
+    2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.6,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_01_6",
+   "file": "models/polyhaven/potted_plant_01/1k/potted_plant_01_1k.gltf",
+   "pos": [
+    -1.85,
+    0,
+    7.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.6,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_01_7",
+   "file": "models/polyhaven/potted_plant_01/1k/potted_plant_01_1k.gltf",
+   "pos": [
+    1.85,
+    0,
+    7.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.6,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "ornate_mirror_01_8",
+   "file": "models/polyhaven/ornate_mirror_01/1k/ornate_mirror_01_1k.gltf",
+   "pos": [
+    -8.85,
+    2.3,
+    -2.15
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.5,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_9",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    -3.9,
+    3.0,
+    7.9
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "height": 1.5,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_10",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    3.9,
+    3.0,
+    7.9
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "height": 1.5,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "bronze_whale_statue_11",
+   "file": "models/polyhaven/bronze_whale_statue/1k/bronze_whale_statue_1k.gltf",
+   "pos": [
+    -7.6,
+    0,
+    5.6
+   ],
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "height": 1.1,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_12",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    -8.85,
+    2.2,
+    -3.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_13",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    -8.85,
+    2.2,
+    6.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_14",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    8.85,
+    2.2,
+    -3.5
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_15",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    8.85,
+    2.2,
+    6.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_02_16",
+   "file": "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf",
+   "pos": [
+    -4.9,
+    0,
+    -3.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_02_17",
+   "file": "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf",
+   "pos": [
+    4.9,
+    0,
+    -3.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_02_18",
+   "file": "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf",
+   "pos": [
+    -8.2,
+    0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_02_19",
+   "file": "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf",
+   "pos": [
+    8.2,
+    0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_02_20",
+   "file": "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf",
+   "pos": [
+    -8.2,
+    0,
+    3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "potted_plant_02_21",
+   "file": "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf",
+   "pos": [
+    8.2,
+    0,
+    3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.4,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "gothic_statue_22",
+   "file": "models/polyhaven/gothic_statue/1k/gothic_statue_1k.gltf",
+   "pos": [
+    5.6,
+    0.9,
+    -7.0
+   ],
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "height": 1.3,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_01_23",
+   "file": "models/polyhaven/fancy_picture_frame_01/1k/fancy_picture_frame_01_1k.gltf",
+   "pos": [
+    -4.1,
+    3.4,
+    -7.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_01_24",
+   "file": "models/polyhaven/fancy_picture_frame_01/1k/fancy_picture_frame_01_1k.gltf",
+   "pos": [
+    4.1,
+    3.4,
+    -7.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_01_25",
+   "file": "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf",
+   "pos": [
+    -8.85,
+    2.4,
+    -0.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.2,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_01_26",
+   "file": "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf",
+   "pos": [
+    8.85,
+    2.4,
+    -0.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 1.2,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_01_27",
+   "file": "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf",
+   "pos": [
+    -8.85,
+    2.4,
+    3.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 1.2,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_01_28",
+   "file": "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf",
+   "pos": [
+    8.85,
+    2.4,
+    3.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 1.2,
+   "collide": true,
+   "layer": 3,
+   "mount": true
+  },
+  {
+   "kind": "asset",
+   "name": "bronze_ray_statue_29",
+   "file": "models/polyhaven/bronze_ray_statue/1k/bronze_ray_statue_1k.gltf",
+   "pos": [
+    -5.6,
+    0.9,
+    -7.0
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_bench_30",
+   "file": "models/polyhaven/painted_wooden_bench/1k/painted_wooden_bench_1k.gltf",
+   "pos": [
+    -4.2,
+    0,
+    7.5
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "height": 0.9,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "lantern_chandelier_01_31",
+   "file": "models/polyhaven/lantern_chandelier_01/1k/lantern_chandelier_01_1k.gltf",
+   "pos": [
+    -6.2,
+    5.9,
+    -5.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.1,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "lantern_chandelier_01_32",
+   "file": "models/polyhaven/lantern_chandelier_01/1k/lantern_chandelier_01_1k.gltf",
+   "pos": [
+    6.2,
+    5.9,
+    -5.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.1,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "lantern_chandelier_01_33",
+   "file": "models/polyhaven/lantern_chandelier_01/1k/lantern_chandelier_01_1k.gltf",
+   "pos": [
+    0,
+    5.9,
+    5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.1,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "antique_ceramic_vase_01_34",
+   "file": "models/polyhaven/antique_ceramic_vase_01/1k/antique_ceramic_vase_01_1k.gltf",
+   "pos": [
+    7.6,
+    0,
+    5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "antique_ceramic_vase_01_35",
+   "file": "models/polyhaven/antique_ceramic_vase_01/1k/antique_ceramic_vase_01_1k.gltf",
+   "pos": [
+    7.6,
+    0,
+    -5.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "antique_ceramic_vase_01_36",
+   "file": "models/polyhaven/antique_ceramic_vase_01/1k/antique_ceramic_vase_01_1k.gltf",
+   "pos": [
+    -7.6,
+    0,
+    -5.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_37",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -6.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_38",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -5.066666666666666,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_39",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -3.6333333333333337,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_40",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -2.2,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_41",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    2.2,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_42",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    3.6333333333333333,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_43",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    5.066666666666666,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_44",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    6.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_45",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -6.5,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_46",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -5.066666666666666,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_47",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -3.6333333333333337,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_48",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -2.2,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_49",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    2.2,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_50",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    3.6333333333333333,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_51",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    5.066666666666666,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_52",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    6.5,
+    0.0,
+    2.4
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_53",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -6.5,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_54",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -5.066666666666666,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_55",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -3.6333333333333337,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_56",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    -2.2,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_57",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    2.2,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_58",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    3.6333333333333333,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_59",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    5.066666666666666,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_chair_01_60",
+   "file": "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf",
+   "pos": [
+    6.5,
+    0.0,
+    4.3
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "brass_vase_01_61",
+   "file": "models/polyhaven/brass_vase_01/1k/brass_vase_01_1k.gltf",
+   "pos": [
+    -4.2,
+    0.3,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.8,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "brass_vase_01_62",
+   "file": "models/polyhaven/brass_vase_01/1k/brass_vase_01_1k.gltf",
+   "pos": [
+    4.2,
+    0.3,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.8,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "side_table_01_63",
+   "file": "models/polyhaven/side_table_01/1k/side_table_01_1k.gltf",
+   "pos": [
+    -7.6,
+    0,
+    7.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.75,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "side_table_01_64",
+   "file": "models/polyhaven/side_table_01/1k/side_table_01_1k.gltf",
+   "pos": [
+    7.6,
+    0,
+    7.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.75,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "marble_bust_01_65",
+   "file": "models/polyhaven/marble_bust_01/1k/marble_bust_01_1k.gltf",
+   "pos": [
+    -8.3,
+    1.1,
+    4.7
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 0.55,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "marble_bust_01_66",
+   "file": "models/polyhaven/marble_bust_01/1k/marble_bust_01_1k.gltf",
+   "pos": [
+    8.3,
+    1.1,
+    4.7
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 0.55,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "box",
+   "name": "aislepost-1.55_0",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    -1.55,
+    0.48,
+    -3.2
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb-1.55_0",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    -1.55,
+    0.02,
+    -3.2
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislepost-1.55_1",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    -1.55,
+    0.48,
+    -1.2000000000000002
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb-1.55_1",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    -1.55,
+    0.02,
+    -1.2000000000000002
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope-1.55_1",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    -1.55,
+    0.8,
+    -2.2
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost-1.55_2",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    -1.55,
+    0.48,
+    0.7999999999999998
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb-1.55_2",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    -1.55,
+    0.02,
+    0.7999999999999998
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope-1.55_2",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    -1.55,
+    0.8,
+    -0.20000000000000018
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost-1.55_3",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    -1.55,
+    0.48,
+    2.8
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb-1.55_3",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    -1.55,
+    0.02,
+    2.8
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope-1.55_3",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    -1.55,
+    0.8,
+    1.7999999999999998
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost-1.55_4",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    -1.55,
+    0.48,
+    4.8
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb-1.55_4",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    -1.55,
+    0.02,
+    4.8
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope-1.55_4",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    -1.55,
+    0.8,
+    3.8
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost-1.55_5",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    -1.55,
+    0.48,
+    6.8
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb-1.55_5",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    -1.55,
+    0.02,
+    6.8
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope-1.55_5",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    -1.55,
+    0.8,
+    5.8
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost1.55_0",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    1.55,
+    0.48,
+    -3.2
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb1.55_0",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    1.55,
+    0.02,
+    -3.2
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislepost1.55_1",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    1.55,
+    0.48,
+    -1.2000000000000002
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb1.55_1",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    1.55,
+    0.02,
+    -1.2000000000000002
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope1.55_1",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    1.55,
+    0.8,
+    -2.2
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost1.55_2",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    1.55,
+    0.48,
+    0.7999999999999998
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb1.55_2",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    1.55,
+    0.02,
+    0.7999999999999998
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope1.55_2",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    1.55,
+    0.8,
+    -0.20000000000000018
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost1.55_3",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    1.55,
+    0.48,
+    2.8
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb1.55_3",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    1.55,
+    0.02,
+    2.8
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope1.55_3",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    1.55,
+    0.8,
+    1.7999999999999998
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost1.55_4",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    1.55,
+    0.48,
+    4.8
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb1.55_4",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    1.55,
+    0.02,
+    4.8
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope1.55_4",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    1.55,
+    0.8,
+    3.8
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "aislepost1.55_5",
+   "size": [
+    0.07,
+    0.95,
+    0.07
+   ],
+   "pos": [
+    1.55,
+    0.48,
+    6.8
+   ],
+   "color": "#c8a050",
+   "rough": 0.3
+  },
+  {
+   "kind": "box",
+   "name": "aislepostb1.55_5",
+   "size": [
+    0.26,
+    0.04,
+    0.26
+   ],
+   "pos": [
+    1.55,
+    0.02,
+    6.8
+   ],
+   "color": "#a8843a"
+  },
+  {
+   "kind": "box",
+   "name": "aislerope1.55_5",
+   "size": [
+    0.05,
+    0.05,
+    1.92
+   ],
+   "pos": [
+    1.55,
+    0.8,
+    5.8
+   ],
+   "color": "#8a1424",
+   "rough": 0.9
+  },
+  {
+   "kind": "box",
+   "name": "plinth_l",
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "pos": [
+    -5.6,
+    0.45,
+    -7.0
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "plinth_r",
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "pos": [
+    5.6,
+    0.45,
+    -7.0
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "ped_l",
+   "size": [
+    0.55,
+    1.1,
+    0.55
+   ],
+   "pos": [
+    -8.3,
+    0.55,
+    4.7
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "ped_r",
+   "size": [
+    0.55,
+    1.1,
+    0.55
+   ],
+   "pos": [
+    8.3,
+    0.55,
+    4.7
+   ],
+   "color": "#e6d8bc"
+  },
+  {
+   "kind": "box",
+   "name": "eas0legl",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    -7.75,
+    0.85,
+    -1.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas0legr",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    -7.050000000000001,
+    0.85,
+    -1.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas0legb",
+   "size": [
+    0.05,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    -7.4,
+    0.8,
+    -1.75
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas0ledge",
+   "size": [
+    0.85,
+    0.05,
+    0.12
+   ],
+   "pos": [
+    -7.4,
+    0.95,
+    -1.38
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas0frame",
+   "size": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "pos": [
+    -7.4,
+    1.37,
+    -1.3699999999999999
+   ],
+   "color": "#c8a050",
+   "rough": 0.35
+  },
+  {
+   "kind": "box",
+   "name": "eas0art",
+   "size": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "pos": [
+    -7.4,
+    1.37,
+    -1.335
+   ],
+   "color": "#2a4a6a",
+   "rough": 0.8
+  },
+  {
+   "kind": "box",
+   "name": "eas1legl",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    7.050000000000001,
+    0.85,
+    -1.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas1legr",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    7.75,
+    0.85,
+    -1.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas1legb",
+   "size": [
+    0.05,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    7.4,
+    0.8,
+    -1.75
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas1ledge",
+   "size": [
+    0.85,
+    0.05,
+    0.12
+   ],
+   "pos": [
+    7.4,
+    0.95,
+    -1.38
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas1frame",
+   "size": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "pos": [
+    7.4,
+    1.37,
+    -1.3699999999999999
+   ],
+   "color": "#c8a050",
+   "rough": 0.35
+  },
+  {
+   "kind": "box",
+   "name": "eas1art",
+   "size": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "pos": [
+    7.4,
+    1.37,
+    -1.335
+   ],
+   "color": "#6a3a2a",
+   "rough": 0.8
+  },
+  {
+   "kind": "box",
+   "name": "eas2legl",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    -7.75,
+    0.85,
+    6.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas2legr",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    -7.050000000000001,
+    0.85,
+    6.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas2legb",
+   "size": [
+    0.05,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    -7.4,
+    0.8,
+    6.050000000000001
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas2ledge",
+   "size": [
+    0.85,
+    0.05,
+    0.12
+   ],
+   "pos": [
+    -7.4,
+    0.95,
+    6.42
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas2frame",
+   "size": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "pos": [
+    -7.4,
+    1.37,
+    6.430000000000001
+   ],
+   "color": "#c8a050",
+   "rough": 0.35
+  },
+  {
+   "kind": "box",
+   "name": "eas2art",
+   "size": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "pos": [
+    -7.4,
+    1.37,
+    6.465000000000001
+   ],
+   "color": "#3a5a2a",
+   "rough": 0.8
+  },
+  {
+   "kind": "box",
+   "name": "eas3legl",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    7.050000000000001,
+    0.85,
+    6.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas3legr",
+   "size": [
+    0.05,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    7.75,
+    0.85,
+    6.4
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas3legb",
+   "size": [
+    0.05,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    7.4,
+    0.8,
+    6.050000000000001
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas3ledge",
+   "size": [
+    0.85,
+    0.05,
+    0.12
+   ],
+   "pos": [
+    7.4,
+    0.95,
+    6.42
+   ],
+   "color": "#6a4428"
+  },
+  {
+   "kind": "box",
+   "name": "eas3frame",
+   "size": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "pos": [
+    7.4,
+    1.37,
+    6.430000000000001
+   ],
+   "color": "#c8a050",
+   "rough": 0.35
+  },
+  {
+   "kind": "box",
+   "name": "eas3art",
+   "size": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "pos": [
+    7.4,
+    1.37,
+    6.465000000000001
+   ],
+   "color": "#5a2a4a",
+   "rough": 0.8
+  },
+  {
+   "kind": "box",
+   "name": "recep",
+   "size": [
+    2.2,
+    1.0,
+    0.7
+   ],
+   "pos": [
+    5.6,
+    0.5,
+    6.9
+   ],
+   "color": "#6a4028",
+   "group": "recep"
+  },
+  {
+   "kind": "box",
+   "name": "recep_top",
+   "size": [
+    2.35,
+    0.06,
+    0.82
+   ],
+   "pos": [
+    5.6,
+    1.03,
+    6.9
+   ],
+   "color": "#c8a050",
+   "group": "recep"
+  },
+  {
+   "kind": "cyl",
+   "name": "coat_pole",
+   "r": 0.035,
+   "h": 1.9,
+   "pos": [
+    -6.9,
+    0.95,
+    7.45
+   ],
+   "color": "#3a2416",
+   "seg": 8,
+   "group": "coat"
+  },
+  {
+   "kind": "cyl",
+   "name": "coat_base",
+   "r": 0.25,
+   "h": 0.06,
+   "pos": [
+    -6.9,
+    0.03,
+    7.45
+   ],
+   "color": "#3a2416",
+   "seg": 12,
+   "group": "coat"
+  },
+  {
+   "kind": "box",
+   "name": "coat1",
+   "size": [
+    0.36,
+    0.9,
+    0.14
+   ],
+   "pos": [
+    -6.78,
+    1.35,
+    7.45
+   ],
+   "color": "#2a2a34",
+   "rot": [
+    0,
+    0,
+    6
+   ],
+   "group": "coat"
+  },
+  {
+   "kind": "box",
+   "name": "coat2",
+   "size": [
+    0.34,
+    0.8,
+    0.14
+   ],
+   "pos": [
+    -7.02,
+    1.4,
+    7.45
+   ],
+   "color": "#5a3a28",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "group": "coat"
+  },
+  {
+   "kind": "cyl",
+   "name": "hat1",
+   "r": 0.16,
+   "h": 0.12,
+   "pos": [
+    -6.82,
+    1.95,
+    7.45
+   ],
+   "color": "#16141a",
+   "seg": 12,
+   "group": "coat"
+  },
+  {
+   "kind": "asset",
+   "name": "wine_bottles_01_67",
+   "file": "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf",
+   "pos": [
+    -7.608897732490761,
+    0.07500000000000001,
+    7.271055114496017
+   ],
+   "rot": [
+    0,
+    4.49948888607622,
+    0
+   ],
+   "height": 0.3,
+   "on": "side_table_01_63",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wine_bottles_01_68",
+   "file": "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf",
+   "pos": [
+    -7.608897732490761,
+    0.4800000000000001,
+    7.088382594073553
+   ],
+   "rot": [
+    0,
+    1.8233413449498261,
+    0
+   ],
+   "height": 0.3,
+   "on": "side_table_01_63",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wine_bottles_01_69",
+   "file": "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf",
+   "pos": [
+    -7.608897732490761,
+    0.7500000000000001,
+    7.11854695617531
+   ],
+   "rot": [
+    0,
+    6.24608787219983,
+    0
+   ],
+   "height": 0.3,
+   "on": "side_table_01_63",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wine_bottles_01_70",
+   "file": "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf",
+   "pos": [
+    7.591102267509238,
+    0.07500000000000001,
+    7.155392661356006
+   ],
+   "rot": [
+    0,
+    -5.480094477757401,
+    0
+   ],
+   "height": 0.3,
+   "on": "side_table_01_64",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wine_bottles_01_71",
+   "file": "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf",
+   "pos": [
+    7.591102267509238,
+    0.4800000000000001,
+    7.2819368459995
+   ],
+   "rot": [
+    0,
+    1.5938893592456083,
+    0
+   ],
+   "height": 0.3,
+   "on": "side_table_01_64",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wine_bottles_01_72",
+   "file": "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf",
+   "pos": [
+    7.591102267509238,
+    0.7500000000000001,
+    6.953958421797154
+   ],
+   "rot": [
+    0,
+    -4.261669797862565,
+    0
+   ],
+   "height": 0.3,
+   "on": "side_table_01_64",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_73",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    -3.2,
+    1.5,
+    -5.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.22,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "book_encyclopedia_set_01_74",
+   "file": "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf",
+   "pos": [
+    5.1,
+    1.06,
+    6.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.2,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_candlestick_75",
+   "file": "models/polyhaven/wooden_candlestick/1k/wooden_candlestick_1k.gltf",
+   "pos": [
+    -1.3,
+    1.2,
+    -5.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.45,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_candlestick_76",
+   "file": "models/polyhaven/wooden_candlestick/1k/wooden_candlestick_1k.gltf",
+   "pos": [
+    1.3,
+    1.2,
+    -5.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.45,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_oil_lamp_77",
+   "file": "models/polyhaven/vintage_oil_lamp/1k/vintage_oil_lamp_1k.gltf",
+   "pos": [
+    6.3,
+    1.06,
+    6.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.35,
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  }
+ ],
+ "style": {
+  "bevel": 0.02
+ },
+ "lowres": [
+  "screens_emit",
+  "bezels"
+ ],
+ "_spec": {
+  "brief": "a grand auction hall at night (storyboard): tall arched windows with stars, chandeliers, gold frames on warm walls, red velvet curtains, EXIT signs, rows of guest chairs, the auction table with the star painting in the middle, a podium",
+  "genre": "detective mystery",
+  "style": "toon_ink storybook",
+  "era": "classic 1900s elegance",
+  "time": "night",
+  "mood": "warm gold light, then suspense",
+  "density": "high"
+ },
+ "world": {
+  "color": "#1a1420",
+  "strength": 0.3
+ },
+ "_room": [
+  -9.0,
+  -8,
+  9.0,
+  8,
+  7
+ ],
+ "_lanes": [
+  [
+   -1.4,
+   -5.4,
+   1.4,
+   7.4
+  ]
+ ],
+ "lights": [
+  {
+   "name": "light_p0",
+   "type": "point",
+   "pos": [
+    0,
+    5.6,
+    -3
+   ],
+   "color": "#ffd9a0",
+   "power": 260,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p1",
+   "type": "point",
+   "pos": [
+    -5,
+    5.6,
+    2.5
+   ],
+   "color": "#ffd9a0",
+   "power": 200,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p2",
+   "type": "point",
+   "pos": [
+    5,
+    5.6,
+    2.5
+   ],
+   "color": "#ffd9a0",
+   "power": 200,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p3",
+   "type": "point",
+   "pos": [
+    0,
+    3,
+    -4.2
+   ],
+   "color": "#ffe6b8",
+   "power": 120,
+   "engine_power": 1.4
+  },
+  {
+   "name": "light_p4",
+   "type": "point",
+   "pos": [
+    -6.2,
+    5.2,
+    -5.2
+   ],
+   "color": "#ffc880",
+   "power": 120,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p5",
+   "type": "point",
+   "pos": [
+    6.2,
+    5.2,
+    -5.2
+   ],
+   "color": "#ffc880",
+   "power": 120,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p6",
+   "type": "point",
+   "pos": [
+    0,
+    5.4,
+    5.6
+   ],
+   "color": "#ffc880",
+   "power": 140,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p7",
+   "type": "point",
+   "pos": [
+    5.6,
+    1.6,
+    6.6
+   ],
+   "color": "#ffcf90",
+   "power": 40,
+   "engine_power": 1.2
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    2.0,
+    7.4
+   ],
+   "look": [
+    0,
+    1.8,
+    -6
+   ]
+  }
+ ]
+}

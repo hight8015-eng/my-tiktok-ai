@@ -1,0 +1,19 @@
+{
+ "_help": "folder (relative to projects/) -> kind (sfx|music|auto) + licence (cc0|own|licensed|unverified)",
+ "sfx_library": {
+  "kind": "sfx",
+  "licence": "cc0"
+ },
+ "music_library": {
+  "kind": "music",
+  "licence": "cc0"
+ },
+ "sound_packs/CB Sound Pack/ALL SOUND EFFECTS": {
+  "kind": "sfx",
+  "licence": "unverified"
+ },
+ "sound_packs/CB Sound Pack/BACKGROUND MUSIC": {
+  "kind": "music",
+  "licence": "unverified"
+ }
+}

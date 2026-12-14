@@ -1,0 +1,531 @@
+{
+ "title": "THE RISE OF THE VILLAINOUS GUILD - cast",
+ "vo": "vo.wav",
+ "tail": 1.0,
+ "lines": [],
+ "cast": [
+  {
+   "id": "ren",
+   "sprite": "C61",
+   "s": 0.86,
+   "build": {
+    "type": "slim",
+    "w": 0.88,
+    "legL": 1.0
+   },
+   "face": {
+    "type": "plain",
+    "nose": "bulb",
+    "brow": "thin",
+    "eyeGap": 1.14
+   },
+   "browC": "#2a2430",
+   "move": {
+    "exag": 0.9,
+    "weight": 0.95
+   },
+   "wear": {
+    "sleeve": "#1a1a22",
+    "pants": "#22222c",
+    "boot": "#141418",
+    "glove": "#2a2a34"
+   },
+   "long": 1.25,
+   "uniform": {
+    "shape": "dress",
+    "robe": true,
+    "robeOpen": 0.18,
+    "flare": 0.12,
+    "waistAt": 0.5,
+    "base": "#1a1a22",
+    "inner": "#d8d8e0",
+    "lapels": "#2a2a36",
+    "trim": "#b8c0d0",
+    "belt": "#2a2230",
+    "emblem": "#c8d0e0",
+    "scarf": "#26262e",
+    "buttons": 0,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "ren_s1",
+   "sprite": "C62",
+   "s": 0.86,
+   "build": {
+    "type": "slim",
+    "w": 0.88,
+    "legL": 1.0
+   },
+   "face": {
+    "type": "plain",
+    "nose": "bulb",
+    "brow": "thin",
+    "eyeGap": 1.14
+   },
+   "browC": "#2a2430",
+   "wear": {
+    "sleeve": "#8a6440",
+    "pants": "#4a4a3a",
+    "boot": "#5a3a24"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#8a6440",
+    "inner": "#e8dcc0",
+    "scarf": "#e6d6b0",
+    "belt": "#4a3020",
+    "pocket": "chest",
+    "buttons": 2,
+    "collar": "round",
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "liora",
+   "sprite": "C63",
+   "s": 0.84,
+   "build": {
+    "type": "hourglass",
+    "legL": 1.0,
+    "w": 0.9
+   },
+   "face": {
+    "type": "beauty",
+    "nose": "tri",
+    "lashes": true,
+    "eyeGap": 1.14
+   },
+   "browC": "#6a6e88",
+   "earrings": "#d8dce8",
+   "long": 1.35,
+   "wear": {
+    "sleeve": "#1f5a63",
+    "pants": "#1f2a30",
+    "boot": "#2a2a30"
+   },
+   "uniform": {
+    "shape": "dress",
+    "robe": false,
+    "flare": 0.28,
+    "waistAt": 0.4,
+    "base": "#1f5a63",
+    "trim": "#c8ccd8",
+    "sash": "#c8ccd8",
+    "flower": "#d8557a",
+    "highCollar": "#eef0f4",
+    "clasp": "#c8ccd8",
+    "hem": "#c8ccd8",
+    "hairBack": "#a99ac8",
+    "hairLen": 0.62,
+    "buttons": 0,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "kaine",
+   "sprite": "C64",
+   "s": 0.88,
+   "build": "strong",
+   "face": {
+    "type": "square",
+    "nose": "bulb",
+    "eyeGap": 1.14
+   },
+   "browC": "#2c3a52",
+   "wear": {
+    "sleeve": "#8a94a4",
+    "pants": "#2a3248",
+    "boot": "#2a2018",
+    "glove": "#3a2a20"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#34507a",
+    "tabard": "#e8ecf2",
+    "emblem": "#d4dae4",
+    "pauldron": "#a8b4c8",
+    "pauldronRim": "#7a889c",
+    "belt": "#3a2a20",
+    "mail": "#8a94a4",
+    "cape": "#2a4a7a",
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "mira",
+   "sprite": "C65",
+   "s": 0.8,
+   "build": "standard",
+   "face": {
+    "nose": "bulb",
+    "freckles": 1,
+    "brow": "thick",
+    "lashes": true,
+    "eyeGap": 1.14,
+    "freckleC": "#ffffff"
+   },
+   "browC": "#8a3a1a",
+   "wear": {
+    "sleeve": "#c9932e",
+    "pants": "#5a3a2a",
+    "boot": "#3a2a1a",
+    "glove": "#6a4a30"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#c9932e",
+    "apron": "#7a2a36",
+    "inner": "#efe4cc",
+    "belt": "#4a3020",
+    "collar": "round",
+    "pocket": "chest",
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "rook",
+   "sprite": "C66",
+   "s": 0.86,
+   "build": {
+    "type": "lanky",
+    "legL": 1.12,
+    "w": 0.8
+   },
+   "face": {
+    "type": "long",
+    "brow": "thin",
+    "nose": "bulb",
+    "eyeGap": 1.14
+   },
+   "browC": "#4a3526",
+   "long": 1.3,
+   "wear": {
+    "sleeve": "#3e4f2e",
+    "pants": "#5a4e3a",
+    "boot": "#2a2418",
+    "glove": "#2a2a1a"
+   },
+   "uniform": {
+    "shape": "dress",
+    "robe": true,
+    "robeOpen": 0.1,
+    "flare": 0.18,
+    "waistAt": 0.5,
+    "base": "#3e4f2e",
+    "inner": "#8a7a5a",
+    "belt": "#3a2a1a",
+    "sash": "#5a3a22",
+    "buttons": 0,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "elen",
+   "sprite": "C67",
+   "s": 0.83,
+   "build": {
+    "type": "slim",
+    "w": 0.86,
+    "legL": 1.0
+   },
+   "face": {
+    "type": "kind",
+    "nose": "tri",
+    "lashes": true,
+    "eyeGap": 1.14
+   },
+   "browC": "#b08a3a",
+   "long": 1.45,
+   "wear": {
+    "sleeve": "#f4f0e6",
+    "pants": "#e8e0d0",
+    "boot": "#c8a870"
+   },
+   "uniform": {
+    "shape": "dress",
+    "robe": false,
+    "flare": 0.3,
+    "waistAt": 0.45,
+    "base": "#f4f0e6",
+    "trim": "#d9b25a",
+    "stole": "#d9b25a",
+    "emblem": "#5aa06a",
+    "hem": "#d9b25a",
+    "hairBack": "#e2bf62",
+    "hairLen": 0.66,
+    "buttons": 0,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "venn",
+   "sprite": "C68",
+   "s": 0.8,
+   "build": {
+    "type": "slim",
+    "lean": 5,
+    "w": 0.86,
+    "legL": 0.95
+   },
+   "face": {
+    "type": "sharp",
+    "nose": "bulb",
+    "eyeGap": 1.14
+   },
+   "browC": "#3a2a3a",
+   "wear": {
+    "sleeve": "#2a2430",
+    "pants": "#2a2430",
+    "boot": "#1a161e",
+    "glove": "#1a161e"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#3a3040",
+    "vest": "#5a3a6a",
+    "pocket": "chest",
+    "belt": "#2a2028",
+    "collar": "vee",
+    "buttons": 3,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "lyra",
+   "sprite": "C69",
+   "s": 0.8,
+   "build": {
+    "type": "slim",
+    "h": 0.92,
+    "w": 0.86,
+    "legL": 0.92
+   },
+   "face": {
+    "type": "kid",
+    "nose": "tri",
+    "lashes": true,
+    "eyeGap": 1.14,
+    "freckles": 1,
+    "freckleC": "#ffffff"
+   },
+   "browC": "#2a78b0",
+   "wear": {
+    "sleeve": "#3a8ad0",
+    "pants": "#2a4a6a",
+    "boot": "#c87a3a"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#f4f6fa",
+    "sash": "#3a8ad0",
+    "trim": "#5bb8e8",
+    "belt": "#3a8ad0",
+    "collar": "round",
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "darius",
+   "sprite": "C70",
+   "s": 0.9,
+   "build": {
+    "type": "big",
+    "w": 1.34,
+    "round": 0.6,
+    "belly": 0.1,
+    "legL": 0.82
+   },
+   "face": {
+    "type": "tough",
+    "nose": "bulb",
+    "eyeGap": 1.14,
+    "freckles": 1,
+    "freckleC": "#ffffff"
+   },
+   "beard": "#4a3424",
+   "browC": "#4a3424",
+   "wear": {
+    "sleeve": "#6a4a2a",
+    "pants": "#4a3a2a",
+    "boot": "#3a2a1a",
+    "glove": "#4a3020"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#8a5a2a",
+    "plate": "#b07a3a",
+    "pauldron": "#c08a4a",
+    "pauldronRim": "#8a5a2a",
+    "belt": "#4a3020",
+    "mail": "#8a7a6a",
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "sylas",
+   "sprite": "C71",
+   "s": 0.84,
+   "build": "heavy",
+   "face": {
+    "nose": "bulb",
+    "brow": "normal",
+    "eyeGap": 1.14
+   },
+   "monocle": true,
+   "monocleC": "#e2b23c",
+   "browC": "#8a5a2a",
+   "wear": {
+    "sleeve": "#7a1f2e",
+    "pants": "#3a2a2a",
+    "boot": "#2a1a14",
+    "glove": "#f2ead8"
+   },
+   "uniform": {
+    "shape": "torso",
+    "base": "#7a1f2e",
+    "vest": "#d9a93a",
+    "lapels": "#5a1420",
+    "watch": "#e2b23c",
+    "pocketSquare": "#f2e2a0",
+    "bowtie": "#d9a93a",
+    "buttons": 3,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  },
+  {
+   "id": "nia",
+   "sprite": "C72",
+   "s": 0.76,
+   "build": {
+    "type": "slim",
+    "head": 1.12,
+    "h": 0.88,
+    "legL": 0.9
+   },
+   "face": {
+    "type": "beauty",
+    "eyeK": 1.12,
+    "nose": "bulb",
+    "lashes": true,
+    "eyeGap": 1.14
+   },
+   "glasses2D": true,
+   "glassesC": "#2a2030",
+   "browC": "#5a3a8a",
+   "long": 1.3,
+   "wear": {
+    "sleeve": "#4b2d7a",
+    "pants": "#3a2a4a",
+    "boot": "#3a2a4a"
+   },
+   "uniform": {
+    "shape": "dress",
+    "robe": false,
+    "flare": 0.32,
+    "waistAt": 0.42,
+    "base": "#4b2d7a",
+    "trim": "#d9c25a",
+    "emblem": "#f2d25a",
+    "sash": "#7a5ab0",
+    "buttons": 0,
+    "ink": "#141216"
+   },
+   "bigEyes": true,
+   "limbW": 0.9,
+   "eyeY": 0.56,
+   "noseC": "#b8323c",
+   "cheek": "rgba(240,100,128,.62)",
+   "ink": "#141216",
+   "eyeStyle": "ring"
+  }
+ ],
+ "motion": {
+  "elastic": 0.6
+ },
+ "profile": "epic",
+ "light": "day",
+ "captions": {
+  "style": "story"
+ },
+ "endCard": null,
+ "hook": null,
+ "labels": []
+}

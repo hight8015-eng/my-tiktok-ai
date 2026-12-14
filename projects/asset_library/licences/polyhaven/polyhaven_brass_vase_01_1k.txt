@@ -1,0 +1,8 @@
+polyhaven:brass_vase_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/brass_vase_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 385607c1ca67e41801a5289c4ec875eb0016845a4c0c3ba5abd5eafff552e416

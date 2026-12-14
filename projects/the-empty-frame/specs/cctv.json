@@ -1,0 +1,587 @@
+{
+ "name": "ef_cctv",
+ "project": "the-empty-frame",
+ "type": "interior",
+ "brief": "the gallery security office: a desk with old CRT monitors replaying the hall, a small wall of screens, filing cabinets, a desk lamp",
+ "genre": "detective mystery",
+ "style": "toon_ink storybook",
+ "era": "classic-modern",
+ "time": "night",
+ "weather": "none",
+ "mood": "dim, blue screen light",
+ "density": "high",
+ "room": {
+  "size": [
+   7,
+   3.4,
+   6
+  ],
+  "z0": -3,
+  "floor": "WoodFloor064",
+  "walls": "Plaster007",
+  "ceiling": "Plaster007",
+  "tint": "#8a8ea8",
+  "tex_tile": 2.5
+ },
+ "world": {
+  "color": "#0e1018",
+  "strength": 0.15
+ },
+ "lanes": [
+  [
+   -0.8,
+   -0.6,
+   0.8,
+   2.6
+  ]
+ ],
+ "layers": [
+  {
+   "layer": 2,
+   "kind": "screens",
+   "x": -2.4,
+   "y": 1.2,
+   "z": -2.97,
+   "cols": 5,
+   "rows": 3
+  },
+  {
+   "layer": 2,
+   "kind": "place",
+   "need": "metal_office_desk",
+   "at": [
+    [
+     0,
+     0,
+     -2.2
+    ]
+   ],
+   "ry": 0
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "television_02",
+   "at": [
+    [
+     -0.55,
+     0.79,
+     -2.4
+    ],
+    [
+     0.45,
+     0.79,
+     -2.4
+    ]
+   ],
+   "ry": 0
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "desk_lamp_arm_01",
+   "at": [
+    [
+     0.85,
+     0.79,
+     -2.1
+    ]
+   ],
+   "height": 0.5
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "SchoolChair_01",
+   "at": [
+    [
+     0,
+     0,
+     -1.2
+    ]
+   ],
+   "ry": 180
+  },
+  {
+   "layer": 3,
+   "kind": "along_wall",
+   "need": [
+    "drawer_cabinet",
+    "vintage_cabinet_01"
+   ],
+   "wall": "right",
+   "count": 2,
+   "height": 1.8
+  },
+  {
+   "layer": 4,
+   "kind": "scatter",
+   "need": [
+    "cardboard_box_01"
+   ],
+   "rect": [
+    -3.3,
+    1.0,
+    -1.2,
+    2.8
+   ],
+   "count": 3
+  },
+  {
+   "layer": 5,
+   "kind": "place",
+   "need": "clipboard",
+   "at": [
+    [
+     -0.1,
+     0.79,
+     -1.95
+    ]
+   ],
+   "ry": 20
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "wall_clock",
+   "at": [
+    [
+     -3.45,
+     2.5,
+     -1.4
+    ]
+   ],
+   "tag": "d2",
+   "ry": 90,
+   "height": 0.4,
+   "mount": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "security_camera_01",
+   "at": [
+    [
+     3.2,
+     3.0,
+     -2.7
+    ]
+   ],
+   "tag": "d2",
+   "ry": -135,
+   "height": 0.35,
+   "mount": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "power_box_01",
+   "at": [
+    [
+     -3.3,
+     1.3,
+     -2.4
+    ]
+   ],
+   "tag": "d2",
+   "ry": 90,
+   "height": 0.6,
+   "mount": true
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "binder_notebook",
+   "at": [
+    [
+     0.6,
+     0.79,
+     -1.85
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.08,
+   "on": true
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "alarm_clock_01",
+   "at": [
+    [
+     -0.95,
+     0.79,
+     -1.95
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.12,
+   "on": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "metal_trash_can",
+   "at": [
+    [
+     1.3,
+     0,
+     -1.5
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.55
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "potted_plant_04",
+   "at": [
+    [
+     2.95,
+     0,
+     2.5
+    ]
+   ],
+   "tag": "d2",
+   "height": 1.1
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "vintage_radio_transceiver",
+   "at": [
+    [
+     -1.0,
+     0.79,
+     -2.5
+    ]
+   ],
+   "tag": "d2",
+   "height": 0.22,
+   "on": true
+  },
+  {
+   "layer": 3,
+   "kind": "ceiling",
+   "need": "mounted_fluorescent_lights",
+   "points": [
+    [
+     0,
+     0,
+     0.3
+    ]
+   ],
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "cork",
+   "size": [
+    0.04,
+    1.0,
+    1.5
+   ],
+   "pos": [
+    -3.47,
+    1.6,
+    0.9
+   ],
+   "color": "#b08050",
+   "tag": "d2",
+   "rough": 0.95
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "cork_frame",
+   "size": [
+    0.05,
+    1.08,
+    1.58
+   ],
+   "pos": [
+    -3.48,
+    1.6,
+    0.9
+   ],
+   "color": "#5a3c28",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pin0",
+   "size": [
+    0.02,
+    0.26,
+    0.2
+   ],
+   "pos": [
+    -3.44,
+    1.85,
+    0.45
+   ],
+   "color": "#f2ead8",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pin1",
+   "size": [
+    0.02,
+    0.26,
+    0.2
+   ],
+   "pos": [
+    -3.44,
+    1.8,
+    0.95
+   ],
+   "color": "#e8e0c8",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pin2",
+   "size": [
+    0.02,
+    0.26,
+    0.2
+   ],
+   "pos": [
+    -3.44,
+    1.4,
+    0.7
+   ],
+   "color": "#f2ead8",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pin3",
+   "size": [
+    0.02,
+    0.26,
+    0.2
+   ],
+   "pos": [
+    -3.44,
+    1.35,
+    1.3
+   ],
+   "color": "#ffe08a",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pin4",
+   "size": [
+    0.02,
+    0.26,
+    0.2
+   ],
+   "pos": [
+    -3.44,
+    1.9,
+    1.4
+   ],
+   "color": "#dce8f2",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "pin_string",
+   "size": [
+    0.01,
+    0.02,
+    0.9
+   ],
+   "pos": [
+    -3.43,
+    1.62,
+    0.9
+   ],
+   "color": "#c0283a",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "rack",
+   "size": [
+    0.7,
+    2.0,
+    0.8
+   ],
+   "pos": [
+    2.85,
+    1.0,
+    -2.45
+   ],
+   "color": "#1a1a20",
+   "tag": "d3",
+   "group": "rack"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "rack_led_emit",
+   "size": [
+    0.04,
+    1.6,
+    0.5
+   ],
+   "pos": [
+    2.49,
+    1.05,
+    -2.45
+   ],
+   "color": "#3dff7a",
+   "tag": "d3",
+   "emit": 0.9,
+   "albedo": "#061008",
+   "nobevel": true
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "cooler",
+   "r": 0.18,
+   "h": 1.1,
+   "pos": [
+    -2.95,
+    0.55,
+    2.45
+   ],
+   "color": "#d8dce4",
+   "tag": "d3",
+   "seg": 14,
+   "group": "cooler"
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "cooler_bottle",
+   "r": 0.16,
+   "h": 0.4,
+   "pos": [
+    -2.95,
+    1.3,
+    2.45
+   ],
+   "color": "#8ab8e8",
+   "tag": "d3",
+   "seg": 14,
+   "group": "cooler"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "mug1",
+   "r": 0.045,
+   "h": 0.1,
+   "pos": [
+    0.95,
+    0.84,
+    -1.9
+   ],
+   "color": "#c0283a",
+   "tag": "d3",
+   "seg": 10,
+   "group": "mugs"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "mug2",
+   "r": 0.045,
+   "h": 0.1,
+   "pos": [
+    -0.7,
+    0.84,
+    -1.85
+   ],
+   "color": "#f2ead8",
+   "tag": "d3",
+   "seg": 10,
+   "group": "mugs"
+  },
+  {
+   "layer": 2,
+   "kind": "cyl",
+   "name": "cable1",
+   "r": 0.025,
+   "h": 2.2,
+   "pos": [
+    1.6,
+    0.03,
+    -2.3
+   ],
+   "color": "#101014",
+   "tag": "d3",
+   "axis": "x",
+   "seg": 6,
+   "group": "cables"
+  },
+  {
+   "layer": 2,
+   "kind": "cyl",
+   "name": "cable2",
+   "r": 0.02,
+   "h": 1.8,
+   "pos": [
+    2.4,
+    0.03,
+    -1.6
+   ],
+   "color": "#16161a",
+   "tag": "d3",
+   "axis": "z",
+   "seg": 6,
+   "group": "cables"
+  }
+ ],
+ "practicals": [
+  {
+   "pos": [
+    0,
+    1.4,
+    -2.6
+   ],
+   "color": "#7fb8ff",
+   "power": 60,
+   "engine_power": 1.5
+  },
+  {
+   "pos": [
+    0.85,
+    1.4,
+    -2.0
+   ],
+   "color": "#ffcf90",
+   "power": 40
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.5,
+    2.6
+   ],
+   "look": [
+    0,
+    1.2,
+    -3
+   ]
+  }
+ ]
+}

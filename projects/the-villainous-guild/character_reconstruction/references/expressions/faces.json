@@ -1,0 +1,2752 @@
+[
+ {
+  "file": "sheet1_smug_w1.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "w1",
+  "center": [
+   140,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_w2.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "w2",
+  "center": [
+   262,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_w3.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "w3",
+  "center": [
+   384,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_w4.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "w4",
+  "center": [
+   506,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_w5.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "w5",
+  "center": [
+   630,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_m1.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "m1",
+  "center": [
+   788,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_m2.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "m2",
+  "center": [
+   914,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_m3.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "m3",
+  "center": [
+   1040,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_m4.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "m4",
+  "center": [
+   1166,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_smug_m5.png",
+  "sheet": "sheet1",
+  "row": "smug",
+  "thai": "หน้าว เหนื่อว",
+  "who": "m5",
+  "center": [
+   1293,
+   103
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_w1.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "w1",
+  "center": [
+   140,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_w2.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "w2",
+  "center": [
+   262,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_w3.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "w3",
+  "center": [
+   384,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_w4.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "w4",
+  "center": [
+   506,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_w5.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "w5",
+  "center": [
+   630,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_m1.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "m1",
+  "center": [
+   788,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_m2.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "m2",
+  "center": [
+   914,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_m3.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "m3",
+  "center": [
+   1040,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_m4.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "m4",
+  "center": [
+   1166,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_tongue_shameless_m5.png",
+  "sheet": "sheet1",
+  "row": "tongue_shameless",
+  "thai": "แลบลิ้น ทำหน้าด้าน",
+  "who": "m5",
+  "center": [
+   1293,
+   250
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_w1.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "w1",
+  "center": [
+   140,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_w2.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "w2",
+  "center": [
+   262,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_w3.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "w3",
+  "center": [
+   384,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_w4.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "w4",
+  "center": [
+   506,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_w5.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "w5",
+  "center": [
+   630,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_m1.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "m1",
+  "center": [
+   788,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_m2.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "m2",
+  "center": [
+   914,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_m3.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "m3",
+  "center": [
+   1040,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_m4.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "m4",
+  "center": [
+   1166,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_sulky_lol_stunned_m5.png",
+  "sheet": "sheet1",
+  "row": "sulky_lol_stunned",
+  "thai": "หน้างอน ฮา เหวอ",
+  "who": "m5",
+  "center": [
+   1293,
+   396
+  ]
+ },
+ {
+  "file": "sheet1_teasing_w1.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "w1",
+  "center": [
+   140,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_w2.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "w2",
+  "center": [
+   262,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_w3.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "w3",
+  "center": [
+   384,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_w4.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "w4",
+  "center": [
+   506,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_w5.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "w5",
+  "center": [
+   630,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_m1.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "m1",
+  "center": [
+   788,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_m2.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "m2",
+  "center": [
+   914,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_m3.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "m3",
+  "center": [
+   1040,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_m4.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "m4",
+  "center": [
+   1166,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_teasing_m5.png",
+  "sheet": "sheet1",
+  "row": "teasing",
+  "thai": "กวนโอ๊ย",
+  "who": "m5",
+  "center": [
+   1293,
+   541
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_w1.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w1",
+  "center": [
+   140,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_w2.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w2",
+  "center": [
+   262,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_w3.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w3",
+  "center": [
+   384,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_w4.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w4",
+  "center": [
+   506,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_w5.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w5",
+  "center": [
+   630,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_m1.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m1",
+  "center": [
+   788,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_m2.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m2",
+  "center": [
+   914,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_m3.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m3",
+  "center": [
+   1040,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_m4.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m4",
+  "center": [
+   1166,
+   688
+  ]
+ },
+ {
+  "file": "sheet1_bloodlust_m5.png",
+  "sheet": "sheet1",
+  "row": "bloodlust",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m5",
+  "center": [
+   1293,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_gloat_w1.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "w1",
+  "center": [
+   140,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_w2.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "w2",
+  "center": [
+   262,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_w3.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "w3",
+  "center": [
+   384,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_w4.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "w4",
+  "center": [
+   506,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_w5.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "w5",
+  "center": [
+   630,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_m1.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "m1",
+  "center": [
+   788,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_m2.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "m2",
+  "center": [
+   914,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_m3.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "m3",
+  "center": [
+   1040,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_m4.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "m4",
+  "center": [
+   1166,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_gloat_m5.png",
+  "sheet": "sheet2",
+  "row": "gloat",
+  "thai": "สะใจ สะใจ",
+  "who": "m5",
+  "center": [
+   1293,
+   103
+  ]
+ },
+ {
+  "file": "sheet2_insane_w1.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "w1",
+  "center": [
+   140,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_w2.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "w2",
+  "center": [
+   262,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_w3.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "w3",
+  "center": [
+   384,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_w4.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "w4",
+  "center": [
+   506,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_w5.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "w5",
+  "center": [
+   630,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_m1.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "m1",
+  "center": [
+   788,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_m2.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "m2",
+  "center": [
+   914,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_m3.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "m3",
+  "center": [
+   1040,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_m4.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "m4",
+  "center": [
+   1166,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_insane_m5.png",
+  "sheet": "sheet2",
+  "row": "insane",
+  "thai": "บ้าคลั่ง จิตหลุด",
+  "who": "m5",
+  "center": [
+   1293,
+   250
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_w1.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "w1",
+  "center": [
+   140,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_w2.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "w2",
+  "center": [
+   262,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_w3.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "w3",
+  "center": [
+   384,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_w4.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "w4",
+  "center": [
+   506,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_w5.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "w5",
+  "center": [
+   630,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_m1.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "m1",
+  "center": [
+   788,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_m2.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "m2",
+  "center": [
+   914,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_m3.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "m3",
+  "center": [
+   1040,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_m4.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "m4",
+  "center": [
+   1166,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_cruel_glare_m5.png",
+  "sheet": "sheet2",
+  "row": "cruel_glare",
+  "thai": "โหดตา กดขี่",
+  "who": "m5",
+  "center": [
+   1293,
+   396
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_w1.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "w1",
+  "center": [
+   140,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_w2.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "w2",
+  "center": [
+   262,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_w3.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "w3",
+  "center": [
+   384,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_w4.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "w4",
+  "center": [
+   506,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_w5.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "w5",
+  "center": [
+   630,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_m1.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "m1",
+  "center": [
+   788,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_m2.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "m2",
+  "center": [
+   914,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_m3.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "m3",
+  "center": [
+   1040,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_m4.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "m4",
+  "center": [
+   1166,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_schadenfreude_m5.png",
+  "sheet": "sheet2",
+  "row": "schadenfreude",
+  "thai": "สะใจเมื่อเห็นคนล้ม กลั้นแกล้ง",
+  "who": "m5",
+  "center": [
+   1293,
+   541
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_w1.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w1",
+  "center": [
+   140,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_w2.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w2",
+  "center": [
+   262,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_w3.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w3",
+  "center": [
+   384,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_w4.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w4",
+  "center": [
+   506,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_w5.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "w5",
+  "center": [
+   630,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_m1.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m1",
+  "center": [
+   788,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_m2.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m2",
+  "center": [
+   914,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_m3.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m3",
+  "center": [
+   1040,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_m4.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m4",
+  "center": [
+   1166,
+   688
+  ]
+ },
+ {
+  "file": "sheet2_bloodlust2_m5.png",
+  "sheet": "sheet2",
+  "row": "bloodlust2",
+  "thai": "คลั่งเลือด บ้าคลั่ง",
+  "who": "m5",
+  "center": [
+   1293,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_w1.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "w1",
+  "center": [
+   140,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_w2.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "w2",
+  "center": [
+   262,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_w3.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "w3",
+  "center": [
+   384,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_w4.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "w4",
+  "center": [
+   506,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_w5.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "w5",
+  "center": [
+   630,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_m1.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "m1",
+  "center": [
+   788,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_m2.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "m2",
+  "center": [
+   914,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_m3.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "m3",
+  "center": [
+   1040,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_m4.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "m4",
+  "center": [
+   1166,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_sleepy_tired_m5.png",
+  "sheet": "sheet3",
+  "row": "sleepy_tired",
+  "thai": "ง่วง/เหนื่อย",
+  "who": "m5",
+  "center": [
+   1293,
+   103
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_w1.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "w1",
+  "center": [
+   140,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_w2.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "w2",
+  "center": [
+   262,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_w3.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "w3",
+  "center": [
+   384,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_w4.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "w4",
+  "center": [
+   506,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_w5.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "w5",
+  "center": [
+   630,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_m1.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "m1",
+  "center": [
+   788,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_m2.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "m2",
+  "center": [
+   914,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_m3.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "m3",
+  "center": [
+   1040,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_m4.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "m4",
+  "center": [
+   1166,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_hurt_sick_m5.png",
+  "sheet": "sheet3",
+  "row": "hurt_sick",
+  "thai": "เจ็บ/ป่วย",
+  "who": "m5",
+  "center": [
+   1293,
+   250
+  ]
+ },
+ {
+  "file": "sheet3_sly_w1.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "w1",
+  "center": [
+   140,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_w2.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "w2",
+  "center": [
+   262,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_w3.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "w3",
+  "center": [
+   384,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_w4.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "w4",
+  "center": [
+   506,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_w5.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "w5",
+  "center": [
+   630,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_m1.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "m1",
+  "center": [
+   788,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_m2.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "m2",
+  "center": [
+   914,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_m3.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "m3",
+  "center": [
+   1040,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_m4.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "m4",
+  "center": [
+   1166,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_sly_m5.png",
+  "sheet": "sheet3",
+  "row": "sly",
+  "thai": "เจ้าเล่ห์",
+  "who": "m5",
+  "center": [
+   1293,
+   396
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_w1.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "w1",
+  "center": [
+   140,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_w2.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "w2",
+  "center": [
+   262,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_w3.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "w3",
+  "center": [
+   384,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_w4.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "w4",
+  "center": [
+   506,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_w5.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "w5",
+  "center": [
+   630,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_m1.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "m1",
+  "center": [
+   788,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_m2.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "m2",
+  "center": [
+   914,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_m3.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "m3",
+  "center": [
+   1040,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_m4.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "m4",
+  "center": [
+   1166,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_lovestruck_m5.png",
+  "sheet": "sheet3",
+  "row": "lovestruck",
+  "thai": "หลงรัก",
+  "who": "m5",
+  "center": [
+   1293,
+   541
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_w1.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "w1",
+  "center": [
+   140,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_w2.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "w2",
+  "center": [
+   262,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_w3.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "w3",
+  "center": [
+   384,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_w4.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "w4",
+  "center": [
+   506,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_w5.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "w5",
+  "center": [
+   630,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_m1.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "m1",
+  "center": [
+   788,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_m2.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "m2",
+  "center": [
+   914,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_m3.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "m3",
+  "center": [
+   1040,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_m4.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "m4",
+  "center": [
+   1166,
+   688
+  ]
+ },
+ {
+  "file": "sheet3_annoyed_indifferent_m5.png",
+  "sheet": "sheet3",
+  "row": "annoyed_indifferent",
+  "thai": "หมั่นไส้ ไม่สนใจ",
+  "who": "m5",
+  "center": [
+   1293,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_happy_w1.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "w1",
+  "center": [
+   140,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_w2.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "w2",
+  "center": [
+   262,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_w3.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "w3",
+  "center": [
+   384,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_w4.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "w4",
+  "center": [
+   506,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_w5.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "w5",
+  "center": [
+   630,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_m1.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "m1",
+  "center": [
+   788,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_m2.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "m2",
+  "center": [
+   914,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_m3.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "m3",
+  "center": [
+   1040,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_m4.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "m4",
+  "center": [
+   1166,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_happy_m5.png",
+  "sheet": "sheet4",
+  "row": "happy",
+  "thai": "สุข",
+  "who": "m5",
+  "center": [
+   1293,
+   103
+  ]
+ },
+ {
+  "file": "sheet4_sad_w1.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "w1",
+  "center": [
+   140,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_w2.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "w2",
+  "center": [
+   262,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_w3.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "w3",
+  "center": [
+   384,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_w4.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "w4",
+  "center": [
+   506,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_w5.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "w5",
+  "center": [
+   630,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_m1.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "m1",
+  "center": [
+   788,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_m2.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "m2",
+  "center": [
+   914,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_m3.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "m3",
+  "center": [
+   1040,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_m4.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "m4",
+  "center": [
+   1166,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_sad_m5.png",
+  "sheet": "sheet4",
+  "row": "sad",
+  "thai": "โศก",
+  "who": "m5",
+  "center": [
+   1293,
+   250
+  ]
+ },
+ {
+  "file": "sheet4_angry_w1.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "w1",
+  "center": [
+   140,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_w2.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "w2",
+  "center": [
+   262,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_w3.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "w3",
+  "center": [
+   384,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_w4.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "w4",
+  "center": [
+   506,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_w5.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "w5",
+  "center": [
+   630,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_m1.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "m1",
+  "center": [
+   788,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_m2.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "m2",
+  "center": [
+   914,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_m3.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "m3",
+  "center": [
+   1040,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_m4.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "m4",
+  "center": [
+   1166,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_angry_m5.png",
+  "sheet": "sheet4",
+  "row": "angry",
+  "thai": "โกรธ",
+  "who": "m5",
+  "center": [
+   1293,
+   396
+  ]
+ },
+ {
+  "file": "sheet4_afraid_w1.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "w1",
+  "center": [
+   140,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_w2.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "w2",
+  "center": [
+   262,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_w3.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "w3",
+  "center": [
+   384,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_w4.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "w4",
+  "center": [
+   506,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_w5.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "w5",
+  "center": [
+   630,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_m1.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "m1",
+  "center": [
+   788,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_m2.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "m2",
+  "center": [
+   914,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_m3.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "m3",
+  "center": [
+   1040,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_m4.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "m4",
+  "center": [
+   1166,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_afraid_m5.png",
+  "sheet": "sheet4",
+  "row": "afraid",
+  "thai": "กลัว",
+  "who": "m5",
+  "center": [
+   1293,
+   541
+  ]
+ },
+ {
+  "file": "sheet4_misc_w1.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "w1",
+  "center": [
+   140,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_w2.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "w2",
+  "center": [
+   262,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_w3.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "w3",
+  "center": [
+   384,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_w4.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "w4",
+  "center": [
+   506,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_w5.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "w5",
+  "center": [
+   630,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_m1.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "m1",
+  "center": [
+   788,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_m2.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "m2",
+  "center": [
+   914,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_m3.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "m3",
+  "center": [
+   1040,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_m4.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "m4",
+  "center": [
+   1166,
+   688
+  ]
+ },
+ {
+  "file": "sheet4_misc_m5.png",
+  "sheet": "sheet4",
+  "row": "misc",
+  "thai": "อื่นๆ",
+  "who": "m5",
+  "center": [
+   1293,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_blank_w1.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "w1",
+  "center": [
+   140,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_w2.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "w2",
+  "center": [
+   262,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_w3.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "w3",
+  "center": [
+   384,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_w4.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "w4",
+  "center": [
+   506,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_w5.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "w5",
+  "center": [
+   630,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_m1.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "m1",
+  "center": [
+   788,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_m2.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "m2",
+  "center": [
+   914,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_m3.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "m3",
+  "center": [
+   1040,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_m4.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "m4",
+  "center": [
+   1166,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_blank_m5.png",
+  "sheet": "sheet5",
+  "row": "blank",
+  "thai": "หน้านิ่ง",
+  "who": "m5",
+  "center": [
+   1293,
+   103
+  ]
+ },
+ {
+  "file": "sheet5_normal_w1.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "w1",
+  "center": [
+   140,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_w2.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "w2",
+  "center": [
+   262,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_w3.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "w3",
+  "center": [
+   384,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_w4.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "w4",
+  "center": [
+   506,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_w5.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "w5",
+  "center": [
+   630,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_m1.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "m1",
+  "center": [
+   788,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_m2.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "m2",
+  "center": [
+   914,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_m3.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "m3",
+  "center": [
+   1040,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_m4.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "m4",
+  "center": [
+   1166,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_normal_m5.png",
+  "sheet": "sheet5",
+  "row": "normal",
+  "thai": "หน้าปกติ",
+  "who": "m5",
+  "center": [
+   1293,
+   250
+  ]
+ },
+ {
+  "file": "sheet5_stressed_w1.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "w1",
+  "center": [
+   140,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_w2.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "w2",
+  "center": [
+   262,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_w3.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "w3",
+  "center": [
+   384,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_w4.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "w4",
+  "center": [
+   506,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_w5.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "w5",
+  "center": [
+   630,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_m1.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "m1",
+  "center": [
+   788,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_m2.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "m2",
+  "center": [
+   914,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_m3.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "m3",
+  "center": [
+   1040,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_m4.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "m4",
+  "center": [
+   1166,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_stressed_m5.png",
+  "sheet": "sheet5",
+  "row": "stressed",
+  "thai": "ตึงเครียด",
+  "who": "m5",
+  "center": [
+   1293,
+   396
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_w1.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "w1",
+  "center": [
+   140,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_w2.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "w2",
+  "center": [
+   262,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_w3.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "w3",
+  "center": [
+   384,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_w4.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "w4",
+  "center": [
+   506,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_w5.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "w5",
+  "center": [
+   630,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_m1.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "m1",
+  "center": [
+   788,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_m2.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "m2",
+  "center": [
+   914,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_m3.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "m3",
+  "center": [
+   1040,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_m4.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "m4",
+  "center": [
+   1166,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_sad_angry_m5.png",
+  "sheet": "sheet5",
+  "row": "sad_angry",
+  "thai": "เศร้า/โกรธ",
+  "who": "m5",
+  "center": [
+   1293,
+   541
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_w1.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "w1",
+  "center": [
+   140,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_w2.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "w2",
+  "center": [
+   262,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_w3.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "w3",
+  "center": [
+   384,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_w4.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "w4",
+  "center": [
+   506,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_w5.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "w5",
+  "center": [
+   630,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_m1.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "m1",
+  "center": [
+   788,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_m2.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "m2",
+  "center": [
+   914,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_m3.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "m3",
+  "center": [
+   1040,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_m4.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "m4",
+  "center": [
+   1166,
+   688
+  ]
+ },
+ {
+  "file": "sheet5_afraid_misc_m5.png",
+  "sheet": "sheet5",
+  "row": "afraid_misc",
+  "thai": "กลัว/อื่นๆ",
+  "who": "m5",
+  "center": [
+   1293,
+   688
+  ]
+ }
+]

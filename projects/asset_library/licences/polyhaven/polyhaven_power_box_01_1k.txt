@@ -1,0 +1,8 @@
+polyhaven:power_box_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/power_box_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: c47c2faab3ba2f8e0776aaab267f41b2c258b45720041a22e38d1160496f5792

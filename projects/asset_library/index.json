@@ -1,0 +1,1117 @@
+{
+ "models/polyhaven/Barrel_01/1k/Barrel_01_1k.gltf": {
+  "surfaces": [
+   0.99
+  ],
+  "tris": 2682,
+  "size": [
+   0.563,
+   0.88,
+   0.563
+  ],
+  "materials": 1,
+  "src": "Barrel_01_1k.gltf"
+ },
+ "models/polyhaven/SchoolChair_01/1k/SchoolChair_01_1k.gltf": {
+  "surfaces": [
+   0.5
+  ],
+  "tris": 5072,
+  "size": [
+   0.566,
+   1.006,
+   0.675
+  ],
+  "materials": 1,
+  "src": "SchoolChair_01_1k.gltf"
+ },
+ "models/polyhaven/WetFloorSign_01/1k/WetFloorSign_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 228,
+  "size": [
+   0.3,
+   0.63,
+   0.359
+  ],
+  "materials": 1,
+  "src": "WetFloorSign_01_1k.gltf"
+ },
+ "models/polyhaven/caged_hanging_light/1k/caged_hanging_light_1k.gltf": {
+  "surfaces": [
+   0.17
+  ],
+  "tris": 7999,
+  "size": [
+   1.162,
+   0.75,
+   0.315
+  ],
+  "materials": 1,
+  "src": "caged_hanging_light_1k.gltf"
+ },
+ "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.387,
+   0.342,
+   0.516
+  ],
+  "materials": 1,
+  "src": "cardboard_box_01_1k.gltf"
+ },
+ "models/polyhaven/classic_laptop/1k/classic_laptop_1k.gltf": {
+  "surfaces": [
+   0.11,
+   0.14
+  ],
+  "tris": 8000,
+  "size": [
+   0.652,
+   0.543,
+   0.486
+  ],
+  "materials": 2,
+  "src": "classic_laptop_1k.gltf"
+ },
+ "models/polyhaven/clipboard/1k/clipboard_1k.gltf": {
+  "surfaces": [
+   0.12
+  ],
+  "tris": 6176,
+  "size": [
+   0.229,
+   0.042,
+   0.337
+  ],
+  "materials": 1,
+  "src": "clipboard_1k.gltf"
+ },
+ "models/polyhaven/drawer_cabinet/1k/drawer_cabinet_1k.gltf": {
+  "surfaces": [
+   0.22,
+   0.26,
+   0.35,
+   0.45,
+   0.54,
+   0.6,
+   0.77,
+   0.93
+  ],
+  "tris": 7999,
+  "size": [
+   1.141,
+   1.881,
+   0.488
+  ],
+  "materials": 1,
+  "src": "drawer_cabinet_1k.gltf"
+ },
+ "models/polyhaven/fire_alarm/1k/fire_alarm_1k.gltf": {
+  "surfaces": [
+   0.5,
+   1.0
+  ],
+  "tris": 2705,
+  "size": [
+   0.099,
+   0.144,
+   0.026
+  ],
+  "materials": 1,
+  "src": "fire_alarm_1k.gltf"
+ },
+ "models/polyhaven/industrial_storage_cart/1k/industrial_storage_cart_1k.gltf": {
+  "surfaces": [
+   0.13,
+   0.15,
+   0.52,
+   0.53,
+   0.56,
+   0.94
+  ],
+  "tris": 8000,
+  "size": [
+   1.603,
+   1.379,
+   1.103
+  ],
+  "materials": 1,
+  "src": "industrial_storage_cart_1k.gltf"
+ },
+ "models/polyhaven/metal_office_desk/1k/metal_office_desk_1k.gltf": {
+  "surfaces": [
+   0.3,
+   0.51,
+   1.0
+  ],
+  "tris": 6898,
+  "size": [
+   2.0,
+   0.788,
+   0.947
+  ],
+  "materials": 1,
+  "src": "metal_office_desk_1k.gltf"
+ },
+ "models/polyhaven/mounted_fluorescent_lights/1k/mounted_fluorescent_lights_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 7999,
+  "size": [
+   0.912,
+   0.035,
+   0.645
+  ],
+  "materials": 2,
+  "src": "mounted_fluorescent_lights_1k.gltf"
+ },
+ "models/polyhaven/power_box_01/1k/power_box_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.461,
+   0.504,
+   0.399
+  ],
+  "materials": 1,
+  "src": "power_box_01_1k.gltf"
+ },
+ "models/polyhaven/security_camera_01/1k/security_camera_01_1k.gltf": {
+  "surfaces": [
+   0.97,
+   0.99
+  ],
+  "tris": 8000,
+  "size": [
+   0.17,
+   0.286,
+   0.554
+  ],
+  "materials": 2,
+  "src": "security_camera_01_1k.gltf"
+ },
+ "models/polyhaven/security_camera_02/1k/security_camera_02_1k.gltf": {
+  "surfaces": [
+   0.91,
+   0.95
+  ],
+  "tris": 8000,
+  "size": [
+   0.141,
+   0.209,
+   0.394
+  ],
+  "materials": 2,
+  "src": "security_camera_02_1k.gltf"
+ },
+ "models/polyhaven/television_02/1k/television_02_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 2310,
+  "size": [
+   0.4,
+   0.411,
+   0.35
+  ],
+  "materials": 1,
+  "src": "television_02_1k.gltf"
+ },
+ "models/polyhaven/vintage_radio_transceiver/1k/vintage_radio_transceiver_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.574,
+   0.434,
+   0.415
+  ],
+  "materials": 2,
+  "src": "vintage_radio_transceiver_1k.gltf"
+ },
+ "models/polyhaven/worn_metal_rack/1k/worn_metal_rack_1k.gltf": {
+  "surfaces": [
+   0.23,
+   0.48,
+   0.74,
+   1.0
+  ],
+  "tris": 6372,
+  "size": [
+   0.915,
+   1.9,
+   0.6
+  ],
+  "materials": 1,
+  "src": "worn_metal_rack_1k.gltf"
+ },
+ "models/polyhaven/hanging_industrial_lamp/1k/hanging_industrial_lamp_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   0.55,
+   1.355,
+   0.55
+  ],
+  "materials": 2,
+  "src": "hanging_industrial_lamp_1k.gltf"
+ },
+ "models/polyhaven/office_notepads/1k/office_notepads_1k.gltf": {
+  "surfaces": [],
+  "tris": 666,
+  "size": [
+   1.103,
+   0.022,
+   0.66
+  ],
+  "materials": 1,
+  "src": "office_notepads_1k.gltf"
+ },
+ "models/polyhaven/modern_arm_chair_01/1k/modern_arm_chair_01_1k.gltf": {
+  "surfaces": [
+   0.37,
+   0.4
+  ],
+  "tris": 8000,
+  "size": [
+   0.82,
+   1.023,
+   0.987
+  ],
+  "materials": 2,
+  "src": "modern_arm_chair_01_1k.gltf"
+ },
+ "models/polyhaven/coffee_table_round_01/1k/coffee_table_round_01_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 4044,
+  "size": [
+   1.301,
+   0.491,
+   1.301
+  ],
+  "materials": 1,
+  "src": "coffee_table_round_01_1k.gltf"
+ },
+ "models/polyhaven/potted_plant_01/1k/potted_plant_01_1k.gltf": {
+  "surfaces": [
+   0.38
+  ],
+  "tris": 8000,
+  "size": [
+   0.587,
+   1.357,
+   0.63
+  ],
+  "materials": 2,
+  "src": "potted_plant_01_1k.gltf"
+ },
+ "models/polyhaven/potted_plant_02/1k/potted_plant_02_1k.gltf": {
+  "surfaces": [
+   0.38
+  ],
+  "tris": 7999,
+  "size": [
+   0.701,
+   0.842,
+   0.658
+  ],
+  "materials": 2,
+  "src": "potted_plant_02_1k.gltf"
+ },
+ "models/polyhaven/marble_bust_01/1k/marble_bust_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.272,
+   0.515,
+   0.3
+  ],
+  "materials": 1,
+  "src": "marble_bust_01_1k.gltf"
+ },
+ "models/polyhaven/modern_ceiling_lamp_01/1k/modern_ceiling_lamp_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 5602,
+  "size": [
+   0.432,
+   0.952,
+   0.432
+  ],
+  "materials": 3,
+  "src": "modern_ceiling_lamp_01_1k.gltf"
+ },
+ "models/polyhaven/potted_plant_04/1k/potted_plant_04_1k.gltf": {
+  "surfaces": [
+   0.5
+  ],
+  "tris": 7999,
+  "size": [
+   0.168,
+   0.267,
+   0.185
+  ],
+  "materials": 1,
+  "src": "potted_plant_04_1k.gltf"
+ },
+ "models/polyhaven/fancy_picture_frame_01/1k/fancy_picture_frame_01_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 938,
+  "size": [
+   0.603,
+   0.464,
+   0.02
+  ],
+  "materials": 2,
+  "src": "fancy_picture_frame_01_1k.gltf"
+ },
+ "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf": {
+  "surfaces": [
+   0.97,
+   0.98
+  ],
+  "tris": 7999,
+  "size": [
+   0.661,
+   0.771,
+   0.089
+  ],
+  "materials": 2,
+  "src": "fancy_picture_frame_02_1k.gltf"
+ },
+ "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 2586,
+  "size": [
+   0.594,
+   0.841,
+   0.016
+  ],
+  "materials": 3,
+  "src": "hanging_picture_frame_01_1k.gltf"
+ },
+ "models/polyhaven/Chandelier_01/1k/Chandelier_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.747,
+   0.798,
+   0.816
+  ],
+  "materials": 2,
+  "src": "Chandelier_01_1k.gltf"
+ },
+ "models/polyhaven/painted_wooden_chair_01/1k/painted_wooden_chair_01_1k.gltf": {
+  "surfaces": [
+   0.47
+  ],
+  "tris": 724,
+  "size": [
+   0.432,
+   0.956,
+   0.54
+  ],
+  "materials": 1,
+  "src": "painted_wooden_chair_01_1k.gltf"
+ },
+ "models/polyhaven/brass_vase_01/1k/brass_vase_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 7998,
+  "size": [
+   0.228,
+   0.693,
+   0.228
+  ],
+  "materials": 1,
+  "src": "brass_vase_01_1k.gltf"
+ },
+ "models/polyhaven/bronze_whale_statue/1k/bronze_whale_statue_1k.gltf": {
+  "surfaces": [],
+  "tris": 3816,
+  "size": [
+   0.932,
+   1.073,
+   1.366
+  ],
+  "materials": 1,
+  "src": "bronze_whale_statue_1k.gltf"
+ },
+ "models/polyhaven/antique_ceramic_vase_01/1k/antique_ceramic_vase_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.255,
+   0.44,
+   0.255
+  ],
+  "materials": 1,
+  "src": "antique_ceramic_vase_01_1k.gltf"
+ },
+ "models/polyhaven/vintage_cabinet_01/1k/vintage_cabinet_01_1k.gltf": {
+  "surfaces": [
+   0.05,
+   0.16,
+   0.28,
+   0.41,
+   0.61,
+   0.71,
+   0.81,
+   0.89
+  ],
+  "tris": 8000,
+  "size": [
+   2.021,
+   2.236,
+   0.67
+  ],
+  "materials": 3,
+  "src": "vintage_cabinet_01_1k.gltf"
+ },
+ "models/polyhaven/painted_wooden_cabinet_02/1k/painted_wooden_cabinet_02_1k.gltf": {
+  "surfaces": [
+   0.19,
+   0.35,
+   0.36,
+   0.45,
+   0.62,
+   0.74,
+   0.85,
+   0.96
+  ],
+  "tris": 966,
+  "size": [
+   0.997,
+   2.569,
+   0.722
+  ],
+  "materials": 1,
+  "src": "painted_wooden_cabinet_02_1k.gltf"
+ },
+ "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf": {
+  "surfaces": [
+   0.07,
+   0.18,
+   0.32,
+   0.45,
+   0.59,
+   0.72,
+   0.86,
+   1.0
+  ],
+  "tris": 182,
+  "size": [
+   1.003,
+   2.08,
+   0.257
+  ],
+  "materials": 1,
+  "src": "Shelf_01_1k.gltf"
+ },
+ "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf": {
+  "surfaces": [
+   0.09,
+   0.96
+  ],
+  "tris": 6576,
+  "size": [
+   0.825,
+   0.35,
+   0.409
+  ],
+  "materials": 1,
+  "src": "wooden_crate_01_1k.gltf"
+ },
+ "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf": {
+  "surfaces": [
+   0.1,
+   1.0
+  ],
+  "tris": 5176,
+  "size": [
+   0.529,
+   0.464,
+   1.166
+  ],
+  "materials": 1,
+  "src": "wooden_crate_02_1k.gltf"
+ },
+ "models/polyhaven/old_military_crate/1k/old_military_crate_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   1.816,
+   0.3,
+   0.976
+  ],
+  "materials": 1,
+  "src": "old_military_crate_1k.gltf"
+ },
+ "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf": {
+  "surfaces": [
+   1.0
+  ],
+  "tris": 3678,
+  "size": [
+   0.752,
+   0.5,
+   0.033
+  ],
+  "materials": 3,
+  "src": "hanging_picture_frame_02_1k.gltf"
+ },
+ "models/polyhaven/pull_chain_light_socket/1k/pull_chain_light_socket_1k.gltf": {
+  "surfaces": [
+   0.94
+  ],
+  "tris": 8000,
+  "size": [
+   0.11,
+   0.165,
+   0.11
+  ],
+  "materials": 1,
+  "src": "pull_chain_light_socket_1k.gltf"
+ },
+ "models/polyhaven/desk_lamp_arm_01/1k/desk_lamp_arm_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   0.202,
+   0.893,
+   0.614
+  ],
+  "materials": 2,
+  "src": "desk_lamp_arm_01_1k.gltf"
+ },
+ "models/polyhaven/vintage_microscope/1k/vintage_microscope_1k.gltf": {
+  "surfaces": [
+   0.05,
+   0.36,
+   0.4
+  ],
+  "tris": 8000,
+  "size": [
+   0.106,
+   0.4,
+   0.182
+  ],
+  "materials": 2,
+  "src": "vintage_microscope_1k.gltf"
+ },
+ "models/polyhaven/magnifying_glass_01/1k/magnifying_glass_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 7240,
+  "size": [
+   0.132,
+   0.272,
+   0.027
+  ],
+  "materials": 2,
+  "src": "magnifying_glass_01_1k.gltf"
+ },
+ "models/polyhaven/wine_bottles_01/1k/wine_bottles_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.676,
+   0.332,
+   0.081
+  ],
+  "materials": 12,
+  "src": "wine_bottles_01_1k.gltf"
+ },
+ "models/polyhaven/vintage_wooden_drawer_01/1k/vintage_wooden_drawer_01_1k.gltf": {
+  "surfaces": [
+   0.12,
+   0.15,
+   0.54,
+   0.99
+  ],
+  "tris": 5184,
+  "size": [
+   1.715,
+   1.091,
+   1.007
+  ],
+  "materials": 1,
+  "src": "vintage_wooden_drawer_01_1k.gltf"
+ },
+ "models/polyhaven/painted_wooden_chair_02/1k/painted_wooden_chair_02_1k.gltf": {
+  "surfaces": [
+   0.46
+  ],
+  "tris": 1246,
+  "size": [
+   0.639,
+   1.264,
+   0.662
+  ],
+  "materials": 1,
+  "src": "painted_wooden_chair_02_1k.gltf"
+ },
+ "models/polyhaven/wooden_candlestick/1k/wooden_candlestick_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.097,
+   0.22,
+   0.099
+  ],
+  "materials": 1,
+  "src": "wooden_candlestick_1k.gltf"
+ },
+ "models/polyhaven/book_encyclopedia_set_01/1k/book_encyclopedia_set_01_1k.gltf": {
+  "surfaces": [
+   0.98
+  ],
+  "tris": 8000,
+  "size": [
+   0.551,
+   0.237,
+   0.164
+  ],
+  "materials": 2,
+  "src": "book_encyclopedia_set_01_1k.gltf"
+ },
+ "models/polyhaven/vintage_grandfather_clock_01/1k/vintage_grandfather_clock_01_1k.gltf": {
+  "surfaces": [
+   0.2,
+   0.69,
+   0.7,
+   1.0
+  ],
+  "tris": 7999,
+  "size": [
+   0.626,
+   2.191,
+   0.427
+  ],
+  "materials": 2,
+  "src": "vintage_grandfather_clock_01_1k.gltf"
+ },
+ "models/polyhaven/ornate_mirror_01/1k/ornate_mirror_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.486,
+   0.744,
+   0.026
+  ],
+  "materials": 1,
+  "src": "ornate_mirror_01_1k.gltf"
+ },
+ "models/polyhaven/gothic_statue/1k/gothic_statue_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   1.476,
+   1.74,
+   1.564
+  ],
+  "materials": 1,
+  "src": "gothic_statue_1k.gltf"
+ },
+ "models/polyhaven/side_table_01/1k/side_table_01_1k.gltf": {
+  "surfaces": [
+   0.1,
+   0.64,
+   1.0
+  ],
+  "tris": 2756,
+  "size": [
+   0.55,
+   0.551,
+   0.45
+  ],
+  "materials": 1,
+  "src": "side_table_01_1k.gltf"
+ },
+ "models/polyhaven/lantern_chandelier_01/1k/lantern_chandelier_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 5971,
+  "size": [
+   0.579,
+   0.878,
+   0.575
+  ],
+  "materials": 3,
+  "src": "lantern_chandelier_01_1k.gltf"
+ },
+ "models/polyhaven/wooden_ladder/1k/wooden_ladder_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.959,
+   1.335,
+   0.5
+  ],
+  "materials": 1,
+  "src": "wooden_ladder_1k.gltf"
+ },
+ "models/polyhaven/vintage_suitcase/1k/vintage_suitcase_1k.gltf": {
+  "surfaces": [
+   0.05,
+   0.94
+  ],
+  "tris": 8000,
+  "size": [
+   1.608,
+   0.568,
+   0.239
+  ],
+  "materials": 2,
+  "src": "vintage_suitcase_1k.gltf"
+ },
+ "models/polyhaven/metal_toolbox/1k/metal_toolbox_1k.gltf": {
+  "surfaces": [
+   0.34
+  ],
+  "tris": 8000,
+  "size": [
+   0.4,
+   0.305,
+   0.271
+  ],
+  "materials": 1,
+  "src": "metal_toolbox_1k.gltf"
+ },
+ "models/polyhaven/wooden_stool_01/1k/wooden_stool_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.425,
+   0.437,
+   0.442
+  ],
+  "materials": 1,
+  "src": "wooden_stool_01_1k.gltf"
+ },
+ "models/polyhaven/tool_cart/1k/tool_cart_1k.gltf": {
+  "surfaces": [
+   0.21,
+   0.93
+  ],
+  "tris": 7999,
+  "size": [
+   1.272,
+   0.967,
+   0.754
+  ],
+  "materials": 1,
+  "src": "tool_cart_1k.gltf"
+ },
+ "models/polyhaven/hand_truck/1k/hand_truck_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.593,
+   1.402,
+   0.692
+  ],
+  "materials": 1,
+  "src": "hand_truck_1k.gltf"
+ },
+ "models/polyhaven/Lantern_01/1k/Lantern_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.122,
+   0.294,
+   0.097
+  ],
+  "materials": 2,
+  "src": "Lantern_01_1k.gltf"
+ },
+ "models/polyhaven/wall_clock/1k/wall_clock_1k.gltf": {
+  "surfaces": [],
+  "tris": 3658,
+  "size": [
+   0.32,
+   0.32,
+   0.047
+  ],
+  "materials": 2,
+  "src": "wall_clock_1k.gltf"
+ },
+ "models/polyhaven/binder_notebook/1k/binder_notebook_1k.gltf": {
+  "surfaces": [
+   0.16
+  ],
+  "tris": 8000,
+  "size": [
+   0.584,
+   0.025,
+   0.2
+  ],
+  "materials": 1,
+  "src": "binder_notebook_1k.gltf"
+ },
+ "models/polyhaven/alarm_clock_01/1k/alarm_clock_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.132,
+   0.174,
+   0.067
+  ],
+  "materials": 2,
+  "src": "alarm_clock_01_1k.gltf"
+ },
+ "models/polyhaven/metal_trash_can/1k/metal_trash_can_1k.gltf": {
+  "surfaces": [
+   0.09
+  ],
+  "tris": 7998,
+  "size": [
+   1.778,
+   0.906,
+   0.555
+  ],
+  "materials": 3,
+  "src": "metal_trash_can_1k.gltf"
+ },
+ "models/polyhaven/vintage_oil_lamp/1k/vintage_oil_lamp_1k.gltf": {
+  "surfaces": [],
+  "tris": 7208,
+  "size": [
+   0.22,
+   0.802,
+   0.22
+  ],
+  "materials": 3,
+  "src": "vintage_oil_lamp_1k.gltf"
+ },
+ "models/polyhaven/metal_stool_01/1k/metal_stool_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.352,
+   0.883,
+   0.355
+  ],
+  "materials": 1,
+  "src": "metal_stool_01_1k.gltf"
+ },
+ "models/polyhaven/small_wooden_table_01/1k/small_wooden_table_01_1k.gltf": {
+  "surfaces": [
+   0.99
+  ],
+  "tris": 3410,
+  "size": [
+   0.916,
+   0.533,
+   0.44
+  ],
+  "materials": 1,
+  "src": "small_wooden_table_01_1k.gltf"
+ },
+ "models/polyhaven/Camera_01/1k/Camera_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.214,
+   0.078,
+   0.263
+  ],
+  "materials": 4,
+  "src": "Camera_01_1k.gltf"
+ },
+ "models/polyhaven/ArmChair_01/1k/ArmChair_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 5626,
+  "size": [
+   0.848,
+   1.065,
+   0.766
+  ],
+  "materials": 1,
+  "src": "ArmChair_01_1k.gltf"
+ },
+ "models/polyhaven/mantel_clock_01/1k/mantel_clock_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.342,
+   0.16,
+   0.126
+  ],
+  "materials": 2,
+  "src": "mantel_clock_01_1k.gltf"
+ },
+ "models/polyhaven/street_lamp_01/1k/street_lamp_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   0.704,
+   3.871,
+   0.386
+  ],
+  "materials": 3,
+  "src": "street_lamp_01_1k.gltf"
+ },
+ "models/polyhaven/covered_car/1k/covered_car_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   1.791,
+   1.413,
+   4.378
+  ],
+  "materials": 2,
+  "src": "covered_car_1k.gltf"
+ },
+ "models/polyhaven/painted_wooden_bench/1k/painted_wooden_bench_1k.gltf": {
+  "surfaces": [
+   0.23,
+   0.73
+  ],
+  "tris": 630,
+  "size": [
+   1.165,
+   0.889,
+   0.497
+  ],
+  "materials": 1,
+  "src": "painted_wooden_bench_1k.gltf"
+ },
+ "models/polyhaven/wooden_barrels_01/1k/wooden_barrels_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   4.44,
+   0.956,
+   3.354
+  ],
+  "materials": 3,
+  "src": "wooden_barrels_01_1k.gltf"
+ },
+ "models/polyhaven/standing_chalkboard_01/1k/standing_chalkboard_01_1k.gltf": {
+  "surfaces": [],
+  "tris": 2372,
+  "size": [
+   0.92,
+   1.509,
+   0.759
+  ],
+  "materials": 2,
+  "src": "standing_chalkboard_01_1k.gltf"
+ },
+ "models/polyhaven/bronze_ray_statue/1k/bronze_ray_statue_1k.gltf": {
+  "surfaces": [],
+  "tris": 1844,
+  "size": [
+   0.707,
+   0.59,
+   0.536
+  ],
+  "materials": 1,
+  "src": "bronze_ray_statue_1k.gltf"
+ },
+ "models/polyhaven/street_lamp_02/1k/street_lamp_02_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   0.387,
+   1.675,
+   0.807
+  ],
+  "materials": 3,
+  "src": "street_lamp_02_1k.gltf"
+ },
+ "models/polyhaven/island_tree_02/1k/island_tree_02_1k.gltf": {
+  "surfaces": [],
+  "tris": 8000,
+  "size": [
+   4.111,
+   3.427,
+   4.067
+  ],
+  "materials": 3,
+  "src": "island_tree_02_1k.gltf"
+ },
+ "models/polyhaven/wild_rooibos_bush/1k/wild_rooibos_bush_1k.gltf": {
+  "surfaces": [],
+  "tris": 7999,
+  "size": [
+   2.278,
+   0.544,
+   0.843
+  ],
+  "materials": 3,
+  "src": "wild_rooibos_bush_1k.gltf"
+ },
+ "models/polyhaven/fern_02/1k/fern_02_1k.gltf": {
+  "surfaces": [],
+  "tris": 6232,
+  "size": [
+   1.973,
+   0.428,
+   1.724
+  ],
+  "materials": 1,
+  "src": "fern_02_1k.gltf"
+ },
+ "models/polyhaven/GothicBed_01/1k/GothicBed_01_1k.gltf": {
+  "surfaces": [
+   0.28,
+   0.29
+  ],
+  "tris": 8000,
+  "size": [
+   1.492,
+   1.535,
+   2.041
+  ],
+  "materials": 1,
+  "src": "GothicBed_01_1k.gltf"
+ },
+ "models/polyhaven/ClassicNightstand_01/1k/ClassicNightstand_01_1k.gltf": {
+  "surfaces": [
+   0.29,
+   0.31,
+   0.99,
+   1.0
+  ],
+  "tris": 2002,
+  "size": [
+   0.568,
+   0.7,
+   0.424
+  ],
+  "materials": 1,
+  "src": "ClassicNightstand_01_1k.gltf"
+ },
+ "models/polyhaven/painted_wooden_nightstand/1k/painted_wooden_nightstand_1k.gltf": {
+  "surfaces": [
+   0.76,
+   1.0
+  ],
+  "tris": 470,
+  "size": [
+   0.505,
+   0.616,
+   0.509
+  ],
+  "materials": 1,
+  "src": "painted_wooden_nightstand_1k.gltf"
+ },
+ "models/polyhaven/boombox/1k/boombox_1k.gltf": {
+  "surfaces": [
+   0.56
+  ],
+  "tris": 8000,
+  "size": [
+   0.724,
+   0.47,
+   0.186
+  ],
+  "materials": 2,
+  "src": "boombox_1k.gltf"
+ }
+}

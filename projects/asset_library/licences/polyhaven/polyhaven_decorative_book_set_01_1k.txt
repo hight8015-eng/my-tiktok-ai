@@ -1,0 +1,8 @@
+polyhaven:decorative_book_set_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/decorative_book_set_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

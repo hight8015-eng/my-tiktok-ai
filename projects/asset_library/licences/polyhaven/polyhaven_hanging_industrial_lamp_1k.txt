@@ -1,0 +1,8 @@
+polyhaven:hanging_industrial_lamp:1k
+source: polyhaven
+url: https://polyhaven.com/a/hanging_industrial_lamp
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 4f27025a6eb1411995c9c225ff345c2bb34fadbff933df9f09b67428a55e1dbf

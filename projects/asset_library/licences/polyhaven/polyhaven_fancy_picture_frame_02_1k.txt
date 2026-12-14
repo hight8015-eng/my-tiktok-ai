@@ -1,0 +1,8 @@
+polyhaven:fancy_picture_frame_02:1k
+source: polyhaven
+url: https://polyhaven.com/a/fancy_picture_frame_02
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 63fbfa1abd7bf5080068bae0aa320295f18709f844f40ff1aa0b809aa509c676

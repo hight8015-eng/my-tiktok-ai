@@ -1,0 +1,768 @@
+{
+ "name": "ef_storage",
+ "project": "the-empty-frame",
+ "type": "interior",
+ "brief": "the gallery storage room (storyboard ep02): wooden crates stacked high, frames leaning on walls, dust sheets, shelves of boxes, an old cabinet in the corner (the original hidden behind it), one hanging bulb",
+ "genre": "detective mystery",
+ "style": "toon_ink storybook",
+ "era": "classic",
+ "time": "night",
+ "weather": "none",
+ "mood": "dusty, warm single bulb",
+ "density": "ultra",
+ "room": {
+  "size": [
+   10,
+   4,
+   10
+  ],
+  "z0": -5,
+  "floor": "WoodFloor064",
+  "walls": "Bricks105",
+  "ceiling": "Plaster007",
+  "tint": "#c8a888",
+  "tex_tile": 2.5
+ },
+ "world": {
+  "color": "#120e0c",
+  "strength": 0.2
+ },
+ "lanes": [
+  [
+   -1.0,
+   -2.5,
+   1.0,
+   4.8
+  ]
+ ],
+ "layers": [
+  {
+   "layer": 2,
+   "kind": "place",
+   "need": "vintage_cabinet_01",
+   "at": [
+    [
+     3.2,
+     0,
+     -4.4
+    ]
+   ],
+   "ry": 0,
+   "height": 2.1
+  },
+  {
+   "layer": 2,
+   "kind": "place",
+   "need": "painted_wooden_cabinet_02",
+   "at": [
+    [
+     -3.6,
+     0,
+     -4.4
+    ]
+   ],
+   "ry": 0,
+   "height": 1.9
+  },
+  {
+   "layer": 2,
+   "kind": "along_wall",
+   "need": [
+    "Shelf_01",
+    "worn_metal_rack"
+   ],
+   "wall": "left",
+   "count": 3,
+   "height": 2.0
+  },
+  {
+   "layer": 3,
+   "kind": "scatter",
+   "need": [
+    "wooden_crate_01",
+    "wooden_crate_02",
+    "old_military_crate"
+   ],
+   "rect": [
+    1.4,
+    -3.6,
+    4.7,
+    4.6
+   ],
+   "count": 9
+  },
+  {
+   "layer": 3,
+   "kind": "scatter",
+   "need": [
+    "wooden_crate_02",
+    "wooden_crate_01"
+   ],
+   "rect": [
+    -4.0,
+    -3.6,
+    -1.3,
+    4.6
+   ],
+   "count": 5
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "hanging_picture_frame_02",
+   "at": [
+    [
+     -2.4,
+     0,
+     -4.7
+    ],
+    [
+     -1.6,
+     0,
+     -4.75
+    ],
+    [
+     4.7,
+     0,
+     1.0
+    ]
+   ],
+   "ry_list": [
+    8,
+    -6,
+    -80
+   ],
+   "height": 1.1
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "fancy_picture_frame_02",
+   "at": [
+    [
+     1.4,
+     0,
+     -4.7
+    ]
+   ],
+   "ry": 4,
+   "height": 1.2
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "sheet_a",
+   "size": [
+    1.2,
+    1.3,
+    0.9
+   ],
+   "pos": [
+    -3.9,
+    0.65,
+    2.6
+   ],
+   "color": "#d8d2c4",
+   "rough": 0.95
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "sheet_b",
+   "size": [
+    0.8,
+    1.6,
+    0.7
+   ],
+   "pos": [
+    3.9,
+    0.8,
+    3.6
+   ],
+   "color": "#cfc8b8",
+   "rough": 0.95
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "cardboard_box_01"
+   ],
+   "target": "Shelf_01",
+   "height": 0.28,
+   "fill": 0.8
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "cardboard_box_01"
+   ],
+   "target": "worn_metal_rack",
+   "height": 0.3,
+   "fill": 0.8
+  },
+  {
+   "layer": 3,
+   "kind": "ceiling",
+   "need": "pull_chain_light_socket",
+   "points": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "drop": 0.3
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "wooden_crate_02",
+    "wooden_crate_01"
+   ],
+   "target": "wooden_crate_01",
+   "height": 0.5,
+   "fill": 0.9,
+   "group": false,
+   "min_level": 0.9
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "wooden_crate_01"
+   ],
+   "target": "old_military_crate",
+   "height": 0.5,
+   "fill": 0.9,
+   "group": false,
+   "min_level": 0.9
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "wooden_ladder",
+   "at": [
+    [
+     4.55,
+     0,
+     -1.6
+    ]
+   ],
+   "tag": "d2",
+   "ry": -90,
+   "height": 2.6
+  },
+  {
+   "layer": 3,
+   "kind": "scatter",
+   "need": [
+    "vintage_suitcase",
+    "metal_toolbox",
+    "wooden_stool_01",
+    "Barrel_01",
+    "tool_cart",
+    "hand_truck"
+   ],
+   "rect": [
+    -4.6,
+    -3.8,
+    4.6,
+    4.6
+   ],
+   "count": 6,
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "hanging_picture_frame_01",
+   "at": [
+    [
+     -4.75,
+     0,
+     -1.2
+    ],
+    [
+     -4.75,
+     0,
+     0.2
+    ]
+   ],
+   "tag": "d2",
+   "ry_list": [
+    85,
+    95
+   ],
+   "height": 1.0
+  },
+  {
+   "layer": 3,
+   "kind": "ceiling",
+   "need": "Lantern_01",
+   "points": [
+    [
+     -3,
+     0,
+     1.5
+    ],
+    [
+     3,
+     0,
+     -1.5
+    ]
+   ],
+   "drop": 0.5,
+   "height": 0.45,
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "sheet_c",
+   "size": [
+    1.0,
+    1.1,
+    0.5
+   ],
+   "pos": [
+    -1.6,
+    0.55,
+    -4.4
+   ],
+   "color": "#e0dacb",
+   "tag": "d2",
+   "rough": 0.95
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "sheet_c_fold",
+   "size": [
+    1.05,
+    0.06,
+    0.55
+   ],
+   "pos": [
+    -1.6,
+    1.1,
+    -4.4
+   ],
+   "color": "#cfc8b8",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "tag_board",
+   "size": [
+    0.04,
+    0.8,
+    1.2
+   ],
+   "pos": [
+    4.97,
+    1.9,
+    2.2
+   ],
+   "color": "#b08a52",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "tag1",
+   "size": [
+    0.02,
+    0.18,
+    0.12
+   ],
+   "pos": [
+    4.95,
+    2.05,
+    1.9
+   ],
+   "color": "#f2ead8",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "tag2",
+   "size": [
+    0.02,
+    0.18,
+    0.12
+   ],
+   "pos": [
+    4.95,
+    2.0,
+    2.25
+   ],
+   "color": "#f2ead8",
+   "tag": "d2"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "tag3",
+   "size": [
+    0.02,
+    0.18,
+    0.12
+   ],
+   "pos": [
+    4.95,
+    1.8,
+    2.55
+   ],
+   "color": "#e2c070",
+   "tag": "d2"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "rope_coil",
+   "size": [
+    0.5,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -1.4,
+    0.06,
+    3.8
+   ],
+   "color": "#a08050",
+   "tag": "d2",
+   "rough": 0.95
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "straw",
+   "size": [
+    1.6,
+    0.05,
+    0.9
+   ],
+   "pos": [
+    3.0,
+    0.02,
+    4.2
+   ],
+   "color": "#c8a860",
+   "tag": "d2",
+   "rough": 1
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "carpet1",
+   "r": 0.16,
+   "h": 1.8,
+   "pos": [
+    -2.4,
+    0.16,
+    3.9
+   ],
+   "color": "#8a3a2a",
+   "tag": "d3",
+   "axis": "x",
+   "seg": 14,
+   "group": "carpets"
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "carpet2",
+   "r": 0.14,
+   "h": 1.7,
+   "pos": [
+    -2.3,
+    0.45,
+    3.9
+   ],
+   "color": "#3a5a7a",
+   "tag": "d3",
+   "axis": "x",
+   "seg": 14,
+   "group": "carpets"
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "carpet3",
+   "r": 0.15,
+   "h": 1.9,
+   "pos": [
+    4.55,
+    0.95,
+    -0.3
+   ],
+   "color": "#a8843a",
+   "tag": "d3",
+   "seg": 14,
+   "rot": [
+    8,
+    0,
+    0
+   ],
+   "group": "carpets"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "wrap1",
+   "size": [
+    1.1,
+    0.85,
+    0.08
+   ],
+   "pos": [
+    -4.75,
+    0.45,
+    -2.6
+   ],
+   "color": "#b08a5a",
+   "tag": "d3",
+   "rot": [
+    0,
+    90,
+    -10
+   ],
+   "group": "wraps"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "wrap2",
+   "size": [
+    0.9,
+    1.1,
+    0.08
+   ],
+   "pos": [
+    -4.72,
+    0.56,
+    -1.6
+   ],
+   "color": "#a07a4a",
+   "tag": "d3",
+   "rot": [
+    0,
+    90,
+    -8
+   ],
+   "group": "wraps"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "wrap3",
+   "size": [
+    0.8,
+    0.6,
+    0.08
+   ],
+   "pos": [
+    1.0,
+    0.32,
+    -4.85
+   ],
+   "color": "#b89a6a",
+   "tag": "d3",
+   "rot": [
+    -10,
+    0,
+    0
+   ],
+   "group": "wraps"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "wrap_twine",
+   "size": [
+    0.02,
+    0.87,
+    0.09
+   ],
+   "pos": [
+    -4.74,
+    0.45,
+    -2.6
+   ],
+   "color": "#e8dcc0",
+   "tag": "d3",
+   "rot": [
+    0,
+    90,
+    -10
+   ],
+   "group": "wraps"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "statue_base",
+   "size": [
+    0.6,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    -3.9,
+    0.25,
+    4.2
+   ],
+   "color": "#a8a8a0",
+   "tag": "d3",
+   "group": "statue"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "statue_sheet",
+   "size": [
+    0.75,
+    1.25,
+    0.7
+   ],
+   "pos": [
+    -3.9,
+    1.05,
+    4.2
+   ],
+   "color": "#e4ded0",
+   "tag": "d3",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "group": "statue"
+  },
+  {
+   "layer": 3,
+   "kind": "cyl",
+   "name": "statue_head",
+   "r": 0.22,
+   "h": 0.35,
+   "pos": [
+    -3.9,
+    1.8,
+    4.2
+   ],
+   "color": "#e4ded0",
+   "tag": "d3",
+   "seg": 12,
+   "group": "statue"
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "Shelf_01",
+   "at": [
+    [
+     -2.5,
+     0,
+     4.72
+    ]
+   ],
+   "tag": "d3",
+   "ry": 180,
+   "height": 2.1
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "worn_metal_rack",
+   "at": [
+    [
+     2.6,
+     0,
+     4.7
+    ]
+   ],
+   "tag": "d3",
+   "ry": 180,
+   "height": 2.0
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "cardboard_box_01",
+    "vintage_suitcase"
+   ],
+   "target": "worn_metal_rack",
+   "height": 0.3,
+   "fill": 0.9,
+   "tag": "d3"
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "pull_chain_light_socket",
+   "at": [
+    [
+     1.2,
+     3.65,
+     4.4
+    ]
+   ],
+   "tag": "d3",
+   "height": 0.35
+  }
+ ],
+ "practicals": [
+  {
+   "pos": [
+    0,
+    3.3,
+    0
+   ],
+   "color": "#ffcf90",
+   "power": 140,
+   "engine_power": 1.5
+  },
+  {
+   "pos": [
+    -3,
+    3.0,
+    1.5
+   ],
+   "color": "#ffb860",
+   "power": 45,
+   "d2": 1
+  },
+  {
+   "pos": [
+    3,
+    3.0,
+    -1.5
+   ],
+   "color": "#ffb860",
+   "power": 45,
+   "d2": 1
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.6,
+    4.6
+   ],
+   "look": [
+    0,
+    1.2,
+    -4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+polyhaven:hanging_picture_frame_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/hanging_picture_frame_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 5c08e1e7b4ed9c2f202dbe6940f0d144638d6faf1838ae89e5456c20e86ec2f3

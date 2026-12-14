@@ -1,0 +1,8 @@
+polyhaven:drawer_cabinet:1k
+source: polyhaven
+url: https://polyhaven.com/a/drawer_cabinet
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 79f541f3e87cb70b18e1e7ac555293f576a6d15090210205c5dde3dc240bcd98

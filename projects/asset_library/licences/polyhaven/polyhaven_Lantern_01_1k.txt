@@ -1,0 +1,8 @@
+polyhaven:Lantern_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/Lantern_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 0943b5407566b90c9a1a2df299d6e486684cad07b2a0c045845dd3ca086aea6a

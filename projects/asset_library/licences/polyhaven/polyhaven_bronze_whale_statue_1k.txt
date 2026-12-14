@@ -1,0 +1,8 @@
+polyhaven:bronze_whale_statue:1k
+source: polyhaven
+url: https://polyhaven.com/a/bronze_whale_statue
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: a970e1f835b2bee11c392f80a8948f3ad9421e8bcbde6f5a11790ca2b7b91bf7

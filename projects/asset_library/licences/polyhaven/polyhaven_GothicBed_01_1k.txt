@@ -1,0 +1,8 @@
+polyhaven:GothicBed_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/GothicBed_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: abc6cbacaa441af6e66fb2a040a801d5700d07b03af0b0e88e6e608bd23e2f51

@@ -1,0 +1,11 @@
+{
+ "name": "aaren",
+ "mean_diff": 23.3,
+ "silhouette_iou": 0.323,
+ "regions": {
+  "head": 30.5,
+  "torso": 21.3,
+  "legs": 11.9,
+  "label": 36.4
+ }
+}

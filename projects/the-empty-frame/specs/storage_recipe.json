@@ -1,0 +1,2666 @@
+{
+ "name": "ef_storage",
+ "objects": [
+  {
+   "kind": "box",
+   "name": "floor",
+   "size": [
+    10,
+    0.1,
+    10
+   ],
+   "pos": [
+    0,
+    -0.05,
+    0.0
+   ],
+   "color": "#3a3d46",
+   "res": 2048,
+   "tex": {
+    "pbr": "WoodFloor064",
+    "tile": 2.5,
+    "tint": "#c8a888",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "ceiling",
+   "size": [
+    10,
+    0.2,
+    10
+   ],
+   "pos": [
+    0,
+    4.1,
+    0.0
+   ],
+   "color": "#23262e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Plaster007",
+    "tile": 2.5,
+    "tint": "#c8a888",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_back",
+   "size": [
+    10,
+    4,
+    0.3
+   ],
+   "pos": [
+    0,
+    2.0,
+    -5.15
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Bricks105",
+    "tile": 2.5,
+    "tint": "#c8a888",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_front",
+   "size": [
+    10,
+    4,
+    0.3
+   ],
+   "pos": [
+    0,
+    2.0,
+    5.15
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Bricks105",
+    "tile": 2.5,
+    "tint": "#c8a888",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_l",
+   "size": [
+    0.3,
+    4,
+    10
+   ],
+   "pos": [
+    -5.15,
+    2.0,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Bricks105",
+    "tile": 2.5,
+    "tint": "#c8a888",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "box",
+   "name": "wall_r",
+   "size": [
+    0.3,
+    4,
+    10
+   ],
+   "pos": [
+    5.15,
+    2.0,
+    0.0
+   ],
+   "color": "#2e333e",
+   "res": 1024,
+   "tex": {
+    "pbr": "Bricks105",
+    "tile": 2.5,
+    "tint": "#c8a888",
+    "tint_amt": 0.6
+   }
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_cabinet_01_1",
+   "file": "models/polyhaven/vintage_cabinet_01/1k/vintage_cabinet_01_1k.gltf",
+   "pos": [
+    3.2,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 2.1,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_2",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0,
+    -2.9333333333333336
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "asset",
+   "name": "worn_metal_rack_3",
+   "file": "models/polyhaven/worn_metal_rack/1k/worn_metal_rack_1k.gltf",
+   "pos": [
+    -4.63421052631579,
+    0,
+    0.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_4",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0,
+    2.9333333333333336
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "asset",
+   "name": "painted_wooden_cabinet_02_5",
+   "file": "models/polyhaven/painted_wooden_cabinet_02/1k/painted_wooden_cabinet_02_1k.gltf",
+   "pos": [
+    -3.6,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.9,
+   "collide": true,
+   "layer": 2
+  },
+  {
+   "kind": "box",
+   "name": "tag_board",
+   "size": [
+    0.04,
+    0.8,
+    1.2
+   ],
+   "pos": [
+    4.97,
+    1.9,
+    2.2
+   ],
+   "color": "#b08a52"
+  },
+  {
+   "kind": "box",
+   "name": "tag1",
+   "size": [
+    0.02,
+    0.18,
+    0.12
+   ],
+   "pos": [
+    4.95,
+    2.05,
+    1.9
+   ],
+   "color": "#f2ead8"
+  },
+  {
+   "kind": "box",
+   "name": "tag2",
+   "size": [
+    0.02,
+    0.18,
+    0.12
+   ],
+   "pos": [
+    4.95,
+    2.0,
+    2.25
+   ],
+   "color": "#f2ead8"
+  },
+  {
+   "kind": "box",
+   "name": "tag3",
+   "size": [
+    0.02,
+    0.18,
+    0.12
+   ],
+   "pos": [
+    4.95,
+    1.8,
+    2.55
+   ],
+   "color": "#e2c070"
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_ladder_6",
+   "file": "models/polyhaven/wooden_ladder/1k/wooden_ladder_1k.gltf",
+   "pos": [
+    4.55,
+    0,
+    -1.6
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "height": 2.6,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Shelf_01_7",
+   "file": "models/polyhaven/Shelf_01/1k/Shelf_01_1k.gltf",
+   "pos": [
+    -2.5,
+    0,
+    4.72
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "height": 2.1,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "worn_metal_rack_8",
+   "file": "models/polyhaven/worn_metal_rack/1k/worn_metal_rack_1k.gltf",
+   "pos": [
+    2.6,
+    0,
+    4.7
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "height": 2.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_9",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    2.831030756085873,
+    0,
+    -3.027185526688125
+   ],
+   "rot": [
+    0,
+    13.498437039114556,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_10",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    1.8760417750795437,
+    0,
+    -2.63410364775738
+   ],
+   "rot": [
+    0,
+    104.25934307940345,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "old_military_crate_11",
+   "file": "models/polyhaven/old_military_crate/1k/old_military_crate_1k.gltf",
+   "pos": [
+    2.628911890994913,
+    0,
+    0.8915046188183733
+   ],
+   "rot": [
+    0,
+    230.00884881342625,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_12",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    1.9443749420237917,
+    0,
+    -0.7951423894891656
+   ],
+   "rot": [
+    0,
+    184.29581903311768,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_13",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    2.7214606807039514,
+    0,
+    -2.037001791952176
+   ],
+   "rot": [
+    0,
+    173.3482145394701,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_14",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    4.001717571543574,
+    0,
+    2.61824387752679
+   ],
+   "rot": [
+    0,
+    220.76216021287473,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_15",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    3.1075317267996025,
+    0,
+    -1.1772762894589412
+   ],
+   "rot": [
+    0,
+    138.36404084666995,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_16",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    2.2973375106650664,
+    0,
+    3.8283692463321892
+   ],
+   "rot": [
+    0,
+    30.26205610933255,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_17",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    3.762778352106628,
+    0,
+    3.6085436872525976
+   ],
+   "rot": [
+    0,
+    236.71572239256218,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_02_18",
+   "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
+   "pos": [
+    -2.4,
+    0,
+    -4.7
+   ],
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "height": 1.1,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_02_19",
+   "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
+   "pos": [
+    -1.6,
+    0,
+    -4.75
+   ],
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "height": 1.1,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_02_20",
+   "file": "models/polyhaven/hanging_picture_frame_02/1k/hanging_picture_frame_02_1k.gltf",
+   "pos": [
+    4.7,
+    0,
+    1.0
+   ],
+   "rot": [
+    0,
+    -80,
+    0
+   ],
+   "height": 1.1,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_stool_01_21",
+   "file": "models/polyhaven/wooden_stool_01/1k/wooden_stool_01_1k.gltf",
+   "pos": [
+    1.3176189372816705,
+    0,
+    -3.4321802397906787
+   ],
+   "rot": [
+    0,
+    260.69607841025726,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hand_truck_22",
+   "file": "models/polyhaven/hand_truck/1k/hand_truck_1k.gltf",
+   "pos": [
+    -2.1731053677909693,
+    0,
+    0.03836760744943701
+   ],
+   "rot": [
+    0,
+    88.04148447622322,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "vintage_suitcase_23",
+   "file": "models/polyhaven/vintage_suitcase/1k/vintage_suitcase_1k.gltf",
+   "pos": [
+    -2.4399722791471907,
+    0,
+    2.554107768266105
+   ],
+   "rot": [
+    0,
+    304.60810643137216,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_stool_01_24",
+   "file": "models/polyhaven/wooden_stool_01/1k/wooden_stool_01_1k.gltf",
+   "pos": [
+    -3.684424540638152,
+    0,
+    -1.9713749313656668
+   ],
+   "rot": [
+    0,
+    350.10324330568733,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hand_truck_25",
+   "file": "models/polyhaven/hand_truck/1k/hand_truck_1k.gltf",
+   "pos": [
+    -1.8220504202687633,
+    0,
+    -2.6180593498355
+   ],
+   "rot": [
+    0,
+    162.27370817922767,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_stool_01_26",
+   "file": "models/polyhaven/wooden_stool_01/1k/wooden_stool_01_1k.gltf",
+   "pos": [
+    -3.4876339396079965,
+    0,
+    -1.016875365267489
+   ],
+   "rot": [
+    0,
+    135.39821232697437,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "fancy_picture_frame_02_27",
+   "file": "models/polyhaven/fancy_picture_frame_02/1k/fancy_picture_frame_02_1k.gltf",
+   "pos": [
+    1.4,
+    0,
+    -4.7
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "height": 1.2,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_02_28",
+   "file": "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf",
+   "pos": [
+    -3.2825343595605343,
+    0,
+    0.5898965000207057
+   ],
+   "rot": [
+    0,
+    89.75689790825467,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_02_29",
+   "file": "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf",
+   "pos": [
+    -2.296581329553481,
+    0,
+    3.890075877166957
+   ],
+   "rot": [
+    0,
+    292.306416289478,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_30",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    -2.520979694131768,
+    0,
+    -1.5984978098879838
+   ],
+   "rot": [
+    0,
+    153.87228854190246,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_01_31",
+   "file": "models/polyhaven/wooden_crate_01/1k/wooden_crate_01_1k.gltf",
+   "pos": [
+    -3.3291437356592017,
+    0,
+    -2.705822808778559
+   ],
+   "rot": [
+    0,
+    350.00680388228704,
+    0
+   ],
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_01_32",
+   "file": "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf",
+   "pos": [
+    -4.75,
+    0,
+    -1.2
+   ],
+   "rot": [
+    0,
+    85,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "hanging_picture_frame_01_33",
+   "file": "models/polyhaven/hanging_picture_frame_01/1k/hanging_picture_frame_01_1k.gltf",
+   "pos": [
+    -4.75,
+    0,
+    0.2
+   ],
+   "rot": [
+    0,
+    95,
+    0
+   ],
+   "height": 1.0,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Lantern_01_34",
+   "file": "models/polyhaven/Lantern_01/1k/Lantern_01_1k.gltf",
+   "pos": [
+    -3,
+    3.05,
+    1.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.45,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "Lantern_01_35",
+   "file": "models/polyhaven/Lantern_01/1k/Lantern_01_1k.gltf",
+   "pos": [
+    3,
+    3.05,
+    -1.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.45,
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "pull_chain_light_socket_36",
+   "file": "models/polyhaven/pull_chain_light_socket/1k/pull_chain_light_socket_1k.gltf",
+   "pos": [
+    1.2,
+    3.65,
+    4.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.35,
+   "collide": true,
+   "layer": 3
+  },
+  {
+   "kind": "asset",
+   "name": "pull_chain_light_socket_37",
+   "file": "models/polyhaven/pull_chain_light_socket/1k/pull_chain_light_socket_1k.gltf",
+   "pos": [
+    0,
+    3.535,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "hang": true,
+   "layer": 3
+  },
+  {
+   "kind": "box",
+   "name": "sheet_a",
+   "size": [
+    1.2,
+    1.3,
+    0.9
+   ],
+   "pos": [
+    -3.9,
+    0.65,
+    2.6
+   ],
+   "color": "#d8d2c4",
+   "rough": 0.95
+  },
+  {
+   "kind": "box",
+   "name": "sheet_b",
+   "size": [
+    0.8,
+    1.6,
+    0.7
+   ],
+   "pos": [
+    3.9,
+    0.8,
+    3.6
+   ],
+   "color": "#cfc8b8",
+   "rough": 0.95
+  },
+  {
+   "kind": "box",
+   "name": "sheet_c",
+   "size": [
+    1.0,
+    1.1,
+    0.5
+   ],
+   "pos": [
+    -1.6,
+    0.55,
+    -4.4
+   ],
+   "color": "#e0dacb",
+   "rough": 0.95
+  },
+  {
+   "kind": "box",
+   "name": "sheet_c_fold",
+   "size": [
+    1.05,
+    0.06,
+    0.55
+   ],
+   "pos": [
+    -1.6,
+    1.1,
+    -4.4
+   ],
+   "color": "#cfc8b8"
+  },
+  {
+   "kind": "box",
+   "name": "rope_coil",
+   "size": [
+    0.5,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -1.4,
+    0.06,
+    3.8
+   ],
+   "color": "#a08050",
+   "rough": 0.95
+  },
+  {
+   "kind": "box",
+   "name": "straw",
+   "size": [
+    1.6,
+    0.05,
+    0.9
+   ],
+   "pos": [
+    3.0,
+    0.02,
+    4.2
+   ],
+   "color": "#c8a860",
+   "rough": 1
+  },
+  {
+   "kind": "cyl",
+   "name": "carpet1",
+   "r": 0.16,
+   "h": 1.8,
+   "pos": [
+    -2.4,
+    0.16,
+    3.9
+   ],
+   "color": "#8a3a2a",
+   "axis": "x",
+   "seg": 14,
+   "group": "carpets"
+  },
+  {
+   "kind": "cyl",
+   "name": "carpet2",
+   "r": 0.14,
+   "h": 1.7,
+   "pos": [
+    -2.3,
+    0.45,
+    3.9
+   ],
+   "color": "#3a5a7a",
+   "axis": "x",
+   "seg": 14,
+   "group": "carpets"
+  },
+  {
+   "kind": "cyl",
+   "name": "carpet3",
+   "r": 0.15,
+   "h": 1.9,
+   "pos": [
+    4.55,
+    0.95,
+    -0.3
+   ],
+   "color": "#a8843a",
+   "seg": 14,
+   "rot": [
+    8,
+    0,
+    0
+   ],
+   "group": "carpets"
+  },
+  {
+   "kind": "box",
+   "name": "wrap1",
+   "size": [
+    1.1,
+    0.85,
+    0.08
+   ],
+   "pos": [
+    -4.75,
+    0.45,
+    -2.6
+   ],
+   "color": "#b08a5a",
+   "rot": [
+    0,
+    90,
+    -10
+   ],
+   "group": "wraps"
+  },
+  {
+   "kind": "box",
+   "name": "wrap2",
+   "size": [
+    0.9,
+    1.1,
+    0.08
+   ],
+   "pos": [
+    -4.72,
+    0.56,
+    -1.6
+   ],
+   "color": "#a07a4a",
+   "rot": [
+    0,
+    90,
+    -8
+   ],
+   "group": "wraps"
+  },
+  {
+   "kind": "box",
+   "name": "wrap3",
+   "size": [
+    0.8,
+    0.6,
+    0.08
+   ],
+   "pos": [
+    1.0,
+    0.32,
+    -4.85
+   ],
+   "color": "#b89a6a",
+   "rot": [
+    -10,
+    0,
+    0
+   ],
+   "group": "wraps"
+  },
+  {
+   "kind": "box",
+   "name": "wrap_twine",
+   "size": [
+    0.02,
+    0.87,
+    0.09
+   ],
+   "pos": [
+    -4.74,
+    0.45,
+    -2.6
+   ],
+   "color": "#e8dcc0",
+   "rot": [
+    0,
+    90,
+    -10
+   ],
+   "group": "wraps"
+  },
+  {
+   "kind": "box",
+   "name": "statue_base",
+   "size": [
+    0.6,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    -3.9,
+    0.25,
+    4.2
+   ],
+   "color": "#a8a8a0",
+   "group": "statue"
+  },
+  {
+   "kind": "box",
+   "name": "statue_sheet",
+   "size": [
+    0.75,
+    1.25,
+    0.7
+   ],
+   "pos": [
+    -3.9,
+    1.05,
+    4.2
+   ],
+   "color": "#e4ded0",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "group": "statue"
+  },
+  {
+   "kind": "cyl",
+   "name": "statue_head",
+   "r": 0.22,
+   "h": 0.35,
+   "pos": [
+    -3.9,
+    1.8,
+    4.2
+   ],
+   "color": "#e4ded0",
+   "seg": 12,
+   "group": "statue"
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_02_38",
+   "file": "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf",
+   "pos": [
+    2.788484896225854,
+    0.33599999999999997,
+    -2.0291854299216836
+   ],
+   "rot": [
+    0,
+    175.42633806293892,
+    0
+   ],
+   "height": 0.5,
+   "on": "wooden_crate_01_13",
+   "layer": 4,
+   "max_tris": 2000
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_02_39",
+   "file": "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf",
+   "pos": [
+    2.239054385451507,
+    0.33599999999999997,
+    3.8623753972031527
+   ],
+   "rot": [
+    0,
+    33.35707182999238,
+    0
+   ],
+   "height": 0.5,
+   "on": "wooden_crate_01_16",
+   "layer": 4,
+   "max_tris": 2000
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_02_40",
+   "file": "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf",
+   "pos": [
+    -2.460396551914537,
+    0.33599999999999997,
+    -1.5687820924844793
+   ],
+   "rot": [
+    0,
+    146.88292726283817,
+    0
+   ],
+   "height": 0.5,
+   "on": "wooden_crate_01_30",
+   "layer": 4,
+   "max_tris": 2000
+  },
+  {
+   "kind": "asset",
+   "name": "wooden_crate_02_41",
+   "file": "models/polyhaven/wooden_crate_02/1k/wooden_crate_02_1k.gltf",
+   "pos": [
+    -3.395598425669946,
+    0.33599999999999997,
+    -2.717532426931773
+   ],
+   "rot": [
+    0,
+    351.462154977776,
+    0
+   ],
+   "height": 0.5,
+   "on": "wooden_crate_01_31",
+   "layer": 4,
+   "max_tris": 2000
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_42",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.63279402504029,
+    1.9999999999999998,
+    0.25184210526315787
+   ],
+   "rot": [
+    0,
+    92.07812352346883,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_43",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.676818053045981,
+    1.9999999999999998,
+    -0.1869292661993637
+   ],
+   "rot": [
+    0,
+    90.61909613724285,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_44",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8518421052631577,
+    1.4799999999999998,
+    4.660544964563634
+   ],
+   "rot": [
+    0,
+    173.0106387209357,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_45",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.4888031430066433,
+    1.4799999999999998,
+    4.666919736905909
+   ],
+   "rot": [
+    0,
+    177.22069364077223,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_46",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8518421052631577,
+    1.9999999999999998,
+    4.700026982948034
+   ],
+   "rot": [
+    0,
+    182.5991925102459,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_47",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.591762610819498,
+    0.45999999999999996,
+    0.25184210526315787
+   ],
+   "rot": [
+    0,
+    94.49948888607622,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_48",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.63279402504029,
+    0.45999999999999996,
+    -0.15281481100732494
+   ],
+   "rot": [
+    0,
+    92.07812352346883,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_49",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.6828991886983395,
+    0.9599999999999999,
+    0.25184210526315787
+   ],
+   "rot": [
+    0,
+    94.95431254987484,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_50",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.646562023852863,
+    0.9599999999999999,
+    -0.1769754272014923
+   ],
+   "rot": [
+    0,
+    89.24791784929306,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_51",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.686170909508833,
+    1.4799999999999998,
+    0.25184210526315787
+   ],
+   "rot": [
+    0,
+    82.57044448735812,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_52",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.654872474907417,
+    1.4799999999999998,
+    -0.1955880762008035
+   ],
+   "rot": [
+    0,
+    91.45535109548892,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_53",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.614887581996198,
+    1.9999999999999998,
+    0.25184210526315787
+   ],
+   "rot": [
+    0,
+    89.31727810559292,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_54",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.6561828152392035,
+    1.9999999999999998,
+    -0.135447868913757
+   ],
+   "rot": [
+    0,
+    85.67465442572649,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_3",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_55",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8518421052631577,
+    0.45999999999999996,
+    4.658774790239397
+   ],
+   "rot": [
+    0,
+    178.18421650729496,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_56",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.3965641827206503,
+    0.45999999999999996,
+    4.649204460250227
+   ],
+   "rot": [
+    0,
+    172.83716147780268,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_57",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8518421052631577,
+    0.9599999999999999,
+    4.684601678860584
+   ],
+   "rot": [
+    0,
+    184.4561737388264,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_58",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.4653908623676175,
+    0.9599999999999999,
+    4.757671689728839
+   ],
+   "rot": [
+    0,
+    178.5608147094298,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_59",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8518421052631577,
+    1.4799999999999998,
+    4.758170614150261
+   ],
+   "rot": [
+    0,
+    179.4390375372197,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_60",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.443686091861604,
+    1.4799999999999998,
+    4.736792274812831
+   ],
+   "rot": [
+    0,
+    183.7103074514296,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_61",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.8518421052631577,
+    1.9999999999999998,
+    4.641709574813484
+   ],
+   "rot": [
+    0,
+    172.00753453609883,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_62",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    2.4059350268210373,
+    1.9999999999999998,
+    4.75713866299069
+   ],
+   "rot": [
+    0,
+    174.99691777161058,
+    0
+   ],
+   "height": 0.3,
+   "on": "worn_metal_rack_8",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_63",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.14,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    94.49948888607622,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_64",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.14,
+    -3.051568184826489
+   ],
+   "rot": [
+    0,
+    92.07812352346883,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_65",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.36,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    94.95431254987484,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_66",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.36,
+    -3.075728801020656
+   ],
+   "rot": [
+    0,
+    89.24791784929306,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_67",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.64,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    82.57044448735812,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_68",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.64,
+    -3.094341450019967
+   ],
+   "rot": [
+    0,
+    91.45535109548892,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_69",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.9,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    89.31727810559292,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_70",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.9,
+    -3.034201242732921
+   ],
+   "rot": [
+    0,
+    85.67465442572649,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_71",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.18,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    88.18421650729495,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_72",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.18,
+    -3.1021891910985135
+   ],
+   "rot": [
+    0,
+    82.83716147780267,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_73",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.44,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    94.45617373882641,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_74",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.44,
+    -3.0333625114515463
+   ],
+   "rot": [
+    0,
+    88.5608147094298,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_75",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.72,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    89.4390375372197,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_76",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.72,
+    -3.0550672819575597
+   ],
+   "rot": [
+    0,
+    93.7103074514296,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_77",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    2.0,
+    -2.669542847503374
+   ],
+   "rot": [
+    0,
+    82.00753453609883,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_78",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    2.0,
+    -3.0928183469981265
+   ],
+   "rot": [
+    0,
+    84.99691777161057,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_2",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_79",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.14,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    86.13244092578593,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_80",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.14,
+    2.7830127449228526
+   ],
+   "rot": [
+    0,
+    83.18849588514772,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_81",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.36,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    89.25132967558159,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_82",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.36,
+    2.764368246651404
+   ],
+   "rot": [
+    0,
+    88.1775524834189,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_83",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.64,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    85.03681065541215,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_84",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.64,
+    2.78633927491847
+   ],
+   "rot": [
+    0,
+    89.72025938076189,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_85",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.9,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    86.08285847168054,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_86",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    0.9,
+    2.786298848011823
+   ],
+   "rot": [
+    0,
+    91.54346090447896,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_87",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.18,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    92.45612154631613,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_88",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.18,
+    2.798694658414959
+   ],
+   "rot": [
+    0,
+    85.26366206991494,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_89",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.44,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    84.82006040596508,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_90",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.44,
+    2.8234031768629086
+   ],
+   "rot": [
+    0,
+    89.20553195243996,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_91",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.72,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    87.71955283891798,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_92",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    1.72,
+    2.829101243491061
+   ],
+   "rot": [
+    0,
+    89.71577156391984,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_93",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    2.0,
+    3.197123819163293
+   ],
+   "rot": [
+    0,
+    90.73752574536513,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_94",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -4.826442307692308,
+    2.0,
+    2.786581164413509
+   ],
+   "rot": [
+    0,
+    87.62934554635606,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_4",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_95",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    0.14700000000000002,
+    4.72
+   ],
+   "rot": [
+    0,
+    179.99881071720213,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_96",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.5503942958575188,
+    0.14700000000000002,
+    4.72
+   ],
+   "rot": [
+    0,
+    173.15598548414732,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_97",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    0.378,
+    4.72
+   ],
+   "rot": [
+    0,
+    178.21498130968232,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_98",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.6224448576649695,
+    0.378,
+    4.72
+   ],
+   "rot": [
+    0,
+    173.34051555618012,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_99",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    0.672,
+    4.72
+   ],
+   "rot": [
+    0,
+    175.68354629962394,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_100",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.6187745104949802,
+    0.672,
+    4.72
+   ],
+   "rot": [
+    0,
+    179.78075686166648,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_101",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    0.9450000000000001,
+    4.72
+   ],
+   "rot": [
+    0,
+    180.29431392784204,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_102",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.624318171458185,
+    0.9450000000000001,
+    4.72
+   ],
+   "rot": [
+    0,
+    186.2676307250838,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_103",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    1.2389999999999999,
+    4.72
+   ],
+   "rot": [
+    0,
+    184.07407509258047,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_104",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.5689702311134845,
+    1.2389999999999999,
+    4.72
+   ],
+   "rot": [
+    0,
+    177.0637895119062,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_105",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    1.512,
+    4.72
+   ],
+   "rot": [
+    0,
+    183.3794841842817,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_106",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.643941057694673,
+    1.512,
+    4.72
+   ],
+   "rot": [
+    0,
+    179.54162696303877,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_107",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    1.806,
+    4.72
+   ],
+   "rot": [
+    0,
+    177.04594632581194,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_108",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.632852883755044,
+    1.806,
+    4.72
+   ],
+   "rot": [
+    0,
+    176.44997940931665,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_109",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.2120989372469637,
+    2.1,
+    4.72
+   ],
+   "rot": [
+    0,
+    172.3058242369873,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  },
+  {
+   "kind": "asset",
+   "name": "cardboard_box_01_110",
+   "file": "models/polyhaven/cardboard_box_01/1k/cardboard_box_01_1k.gltf",
+   "pos": [
+    -2.5625291583849403,
+    2.1,
+    4.72
+   ],
+   "rot": [
+    0,
+    176.26259997336973,
+    0
+   ],
+   "height": 0.28,
+   "on": "Shelf_01_7",
+   "layer": 4,
+   "max_tris": 2000,
+   "group": "small_L4"
+  }
+ ],
+ "style": {
+  "bevel": 0.02
+ },
+ "lowres": [
+  "screens_emit",
+  "bezels"
+ ],
+ "_spec": {
+  "brief": "the gallery storage room (storyboard ep02): wooden crates stacked high, frames leaning on walls, dust sheets, shelves of boxes, an old cabinet in the corner (the original hidden behind it), one hanging bulb",
+  "genre": "detective mystery",
+  "style": "toon_ink storybook",
+  "era": "classic",
+  "time": "night",
+  "mood": "dusty, warm single bulb",
+  "density": "ultra"
+ },
+ "world": {
+  "color": "#120e0c",
+  "strength": 0.2
+ },
+ "_room": [
+  -5.0,
+  -5,
+  5.0,
+  5,
+  4
+ ],
+ "_lanes": [
+  [
+   -1.0,
+   -2.5,
+   1.0,
+   4.8
+  ]
+ ],
+ "lights": [
+  {
+   "name": "light_p0",
+   "type": "point",
+   "pos": [
+    0,
+    3.3,
+    0
+   ],
+   "color": "#ffcf90",
+   "power": 140,
+   "engine_power": 1.5
+  },
+  {
+   "name": "light_p1",
+   "type": "point",
+   "pos": [
+    -3,
+    3.0,
+    1.5
+   ],
+   "color": "#ffb860",
+   "power": 45,
+   "engine_power": 1.2
+  },
+  {
+   "name": "light_p2",
+   "type": "point",
+   "pos": [
+    3,
+    3.0,
+    -1.5
+   ],
+   "color": "#ffb860",
+   "power": 45,
+   "engine_power": 1.2
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.6,
+    4.6
+   ],
+   "look": [
+    0,
+    1.2,
+    -4
+   ]
+  }
+ ]
+}

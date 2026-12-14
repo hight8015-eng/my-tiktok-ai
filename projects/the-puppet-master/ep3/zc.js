@@ -322,14 +322,62 @@ export const WAREHOUSE = group({ p: [-600, 0, 600], parent: scene });
   Z.whHole = mesh(new THREE.CircleGeometry(.75, 18), basic('#0c0a10'), { p: [-7.78, 1.75, -3], r: [0, 90, 0], parent: W, cast: false }); Z.whHole.visible = false;
   Z.whCrack = mesh(new THREE.PlaneGeometry(2.6, 2.6), basic('#ffffff', { transparent: true, depthWrite: false, map: canvasTex(256, 256, (x) => { x.strokeStyle = '#1a161e'; x.lineWidth = 5; x.translate(128, 128);
     for (let k = 0; k < 11; k++) { let a = k / 11 * Math.PI * 2 + R() * .3, r = 30; x.beginPath(); x.moveTo(Math.cos(a) * 26, Math.sin(a) * 26); for (let j = 0; j < 5; j++) { r += 14 + R() * 18; a += (R() - .5) * .5; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.stroke(); } }) }), { p: [-7.77, 1.75, -3], r: [0, 90, 0], parent: W, cast: false }); Z.whCrack.visible = false;
-  // the crowd: ~46 silhouettes standing around the walls (cut-outs with a rim light and two eye glints), each sways a little
-  const sil = canvasTex(128, 256, (x, w, h) => { x.fillStyle = '#16121c'; x.beginPath(); x.arc(64, 52, 30, 0, 7); x.fill(); x.beginPath(); x.moveTo(14, 256); x.quadraticCurveTo(12, 110, 64, 92); x.quadraticCurveTo(116, 110, 114, 256); x.fill();
-    x.strokeStyle = 'rgba(255,190,120,.55)'; x.lineWidth = 4; x.beginPath(); x.arc(64, 52, 30, -2.6, -.4); x.stroke(); x.fillStyle = 'rgba(255,240,220,.85)'; x.fillRect(50, 48, 6, 4); x.fillRect(72, 48, 6, 4); });
+  // the crowd: ~46 shadowed bystanders, drawn in the same chibi language as the cast (big head, bean body, hair-thin limbs, ball hands/feet), backlit dark with warm/cool rim light.
+  // 6 variants (bald, cap, spiky, hood, bun, beanie); each sways a little and turns to the camera.
+  const silV = i => canvasTex(160, 320, (x, w, h) => {
+    const ink = '#0c0a12', skin = '#241d33', cloth = ['#1a1626', '#1d1830', '#16202e'][i % 3], lw = 3;
+    x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = ink; x.lineWidth = lw;
+    x.strokeStyle = '#14101c'; x.lineWidth = 5; [[66, 236, 62, 298], [94, 236, 98, 298]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); });       // legs
+    x.fillStyle = '#14101c'; [[60, 306], [100, 306]].forEach(([a, b]) => { x.beginPath(); x.ellipse(a, b, 13, 6, 0, 0, 7); x.fill(); });                                           // feet
+    x.lineWidth = 4; [[52, 152, 40, 228], [108, 152, 120, 228]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); x.beginPath(); x.arc(c, d + 4, 5, 0, 7); x.fillStyle = '#14101c'; x.fill(); });  // arms + hands
+    x.fillStyle = cloth; x.strokeStyle = ink; x.lineWidth = lw; x.beginPath(); x.moveTo(52, 140); x.quadraticCurveTo(80, 128, 108, 140); x.quadraticCurveTo(116, 190, 104, 240); x.quadraticCurveTo(80, 248, 56, 240); x.quadraticCurveTo(44, 190, 52, 140); x.fill(); x.stroke();   // bean body
+    if (i % 6 === 3) { x.fillStyle = cloth; x.beginPath(); x.ellipse(80, 90, 62, 66, 0, 0, 7); x.fill(); x.stroke(); }                                                                    // hood
+    x.fillStyle = skin; x.beginPath(); x.ellipse(80, 94, 50, 46, 0, 0, 7); x.fill(); x.stroke();                                                                                          // head (wider than tall)
+    x.fillStyle = '#100d18'; const v = i % 6;
+    if (v === 1) { x.beginPath(); x.moveTo(26, 82); x.quadraticCurveTo(80, 30, 134, 82); x.lineTo(150, 84); x.lineTo(138, 70); x.quadraticCurveTo(80, 22, 22, 70); x.lineTo(10, 84); x.closePath(); x.fill(); x.stroke(); }   // flat cap + brim
+    if (v === 2) { x.beginPath(); x.moveTo(32, 76); for (let k = 0; k < 6; k++) { x.lineTo(32 + k * 19 + 9, 36 - (k % 2) * 4); x.lineTo(32 + k * 19 + 19, 72); } x.lineTo(130, 80); x.closePath(); x.fill(); x.stroke(); }                  // spiky hair
+    if (v === 4) { x.beginPath(); x.moveTo(34, 78); x.quadraticCurveTo(80, 36, 126, 78); x.quadraticCurveTo(80, 60, 34, 78); x.fill(); x.stroke(); x.beginPath(); x.arc(80, 38, 15, 0, 7); x.fill(); x.stroke(); }                        // hair + bun
+    if (v === 5) { x.beginPath(); x.moveTo(30, 80); x.quadraticCurveTo(80, 22, 130, 80); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#2a2236'; x.fillRect(30, 76, 100, 9); x.strokeRect(30, 76, 100, 9); }                    // beanie + band
+    x.strokeStyle = 'rgba(255,170,100,.7)'; x.lineWidth = 4; x.beginPath(); x.ellipse(80, 94, 50, 46, 0, 3.5, 4.9); x.stroke();                                                                             // warm rim (key side)
+    x.strokeStyle = 'rgba(90,200,255,.45)'; x.lineWidth = 3; x.beginPath(); x.ellipse(80, 94, 50, 46, 0, -.7, .5); x.stroke(); x.beginPath(); x.moveTo(110, 150); x.quadraticCurveTo(116, 190, 104, 236); x.stroke();     // cool rim
+    x.fillStyle = 'rgba(255,240,220,.9)'; x.fillRect(64, 94, 7, 5); x.fillRect(90, 94, 7, 5);                                                                                                               // eye glints
+  });
+  const silT = [0, 1, 2, 3, 4, 5].map(silV);
   Z.whCrowd = []; for (let i = 0; i < 46; i++) { const side = i % 3, u = R(); let p;
     if (side === 0) p = [-6.4 + R() * .9, 0, -10 + u * 18]; else if (side === 1) p = [6.4 - R() * .9, 0, -10 + u * 18]; else p = [-5.5 + u * 11, 0, -11.2 + R() * .5];
-    const h = 1.75 + R() * .35, m = mesh(new THREE.PlaneGeometry(h * .5, h), basic('#ffffff', { transparent: true, map: sil }), { p: [p[0], h / 2, p[2]], parent: W, cast: false }); m.userData.ph = R() * 7; m.userData.noInk = true; Z.whCrowd.push(m); }
+    const h = 1.6 + R() * .3, m = mesh(new THREE.PlaneGeometry(h * .5, h), basic('#ffffff', { transparent: true, map: silT[i % 6] }), { p: [p[0], h / 2, p[2]], parent: W, cast: false }); m.userData.ph = R() * 7; m.userData.noInk = true; Z.whCrowd.push(m); }
 }
-export function warehouseAt(t, cam, look = 0) {   // look 0..1: the crowd turns to face the door (Aren)
+// ---- Blender-baked static room (sets/wh_pm3.glb, built by blender/build_set.py + make_wh_pm3.py): replaces the old procedural floor / walls / beams / crates / throne.
+// Kept from the old set: the crowd, hole + crack, fire drums, table (+ paper), hanging lamps (+ glow, spill). If the glb is missing the old procedural room stays (no crash).
+import { loadSet } from './blendset.js';
+{ let S = null; try { S = await loadSet(scene, 'sets/wh_pm3.glb', { visible: true, ink: true }); } catch (e) { console.warn('wh_pm3.glb not loaded, using the procedural warehouse', e && e.message); }
+  if (S) {
+    const keep = new Set([...Z.whCrowd, Z.whHole, Z.whCrack]);
+    WAREHOUSE.children.slice().forEach(c => { if (c.isMesh && !keep.has(c) && !c.material.transparent && !c.material.isMeshBasicMaterial) c.visible = false;
+      if (c.isGroup && Math.abs(c.position.x) < .01 && Math.abs(c.position.z + 9.6) < .01) c.visible = false; });                       // old throne group
+    WAREHOUSE.add(S.root); Z.whColliders = S.colliders; Z.whBlender = S;
+    S.root.traverse(n => { if (n.isMesh && n.material && n.material.color && !/^(signs|win|keys)/.test(n.name)) n.material.color.setRGB(.52, .44, .6); });   // night grade: darker + crimson/violet (matches ep1-2, mean luma ~.15-.2)
+    Z.whShaft = beam(WAREHOUSE, [0, 9.2, -6], [0, .05, -8.9], 2.3, '#9aa8ff', .34);                                                       // moonlight shaft through the broken skylight
+    // prop footprints (blender/make_wh_pm3.py -> sets/wh_pm3_colliders.json): the crowd re-stands on free floor; Z.whFootprints is for walk-path checks
+    let FPS = []; try { FPS = (await (await fetch('sets/wh_pm3_colliders.json')).json()).footprints; } catch (e) { console.warn('no collider file', e && e.message); } Z.whFootprints = FPS;
+    const inFP = (x, z, r) => FPS.some(([fx, fz, w, d]) => Math.abs(x - fx) < w / 2 + r && Math.abs(z - fz) < d / 2 + r);
+    const badSpot = (x, z) => inFP(x, z, .4) || (Math.abs(x) < 3.9 && z > -8.2 && z < 12.4) || (x > 4.4 && z > 2.0 && z < 6.0) || (x < -4.4 && z > -5.0 && z < -1.0) || Math.abs(x) > 7.4 || z < -11.5 || z > 11.3;
+    Z.whCrowd.forEach((m, i) => { const Rr = rng(900 + i); let x = m.position.x, z = m.position.z, n = 0;
+      while (badSpot(x, z) && n++ < 80) { const side = (i + n) % 3, u = Rr(); if (side === 0) { x = -7.2 + Rr() * 2.6; z = -11 + u * 21; } else if (side === 1) { x = 7.2 - Rr() * 2.6; z = -11 + u * 21; } else { x = -7 + u * 14; z = -11.3 + Rr() * 1.6; } }
+      if (badSpot(x, z)) m.visible = false; else { m.position.x = x; m.position.z = z; } });
+  } }
+// ---- atmosphere: a visible moonlight shaft + floating dust motes inside it, and story signs (readable text on the set)
+const _wh = { dust: null };
+{ const n = 160, g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), seed = rng(77); for (let i = 0; i < n; i++) { pos[i * 3] = (seed() - .5) * 5; pos[i * 3 + 1] = seed() * 9; pos[i * 3 + 2] = -6 - (seed() * 3.2 + (9 - pos[i * 3 + 1]) * .32); }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const m = new THREE.PointsMaterial({ color: '#c8d0ff', size: .05, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  _wh.dust = new THREE.Points(g, m); _wh.dust.userData.noInk = true; _wh.base = pos.slice(); _wh.dust.frustumCulled = false; WAREHOUSE.add(_wh.dust); }
+function signPlane(text, sub, col, p, ry, w = 2.6, h = .9) { const tex = canvasTex(512, 180, (x, W_, H_) => { x.fillStyle = 'rgba(8,4,12,.0)'; x.clearRect(0, 0, W_, H_); x.textAlign = 'center'; x.shadowColor = col; x.shadowBlur = 24; x.fillStyle = col; x.font = '700 78px Prompt'; x.fillText(text, W_ / 2, sub ? 92 : 112); if (sub) { x.shadowBlur = 12; x.font = '600 38px Prompt'; x.fillText(sub, W_ / 2, 150); } });
+  const m = mesh(new THREE.PlaneGeometry(w, h), basic('#ffffff', { transparent: true, map: tex, depthWrite: false }), { p, r: [0, ry, 0], parent: WAREHOUSE, cast: false }); m.renderOrder = 5; m.userData.noInk = true; return m; }
+signPlane('ฐานตะวันออก', 'EAST DISTRICT', '#ff3a7a', [0, 6.6, -11.6], 0, 4.2, 1.5);     // over the throne
+signPlane('ห้ามเข้า', 'NO ENTRY', '#ff4a5a', [-7.84, 3.4, 5.5], 90, 2.0, .7);          // left wall
+signPlane('คลัง 7', 'STORAGE 7', '#ffc040', [7.84, 3.7, -9.2], -90, 2.0, .7);           // right wall
+export function warehouseAt(t, cam, look = 0) {
+  if (_wh.dust) { const a = _wh.dust.geometry.attributes.position, b = _wh.base; for (let i = 0; i < a.count; i++) { a.array[i * 3] = b[i * 3] + Math.sin(t * .35 + i) * .25; a.array[i * 3 + 1] = (b[i * 3 + 1] - t * .12 * (.5 + (i % 5) * .15) % 9 + 9) % 9; a.array[i * 3 + 2] = b[i * 3 + 2] + Math.cos(t * .3 + i * .7) * .2; } a.needsUpdate = true; }   // look 0..1: the crowd turns to face the door (Aren)
   Z.whCrowd.forEach(m => { if (cam) { m.quaternion.copy(cam.quaternion); } m.position.x += Math.sin(t * 1.3 + m.userData.ph) * .0008; m.scale.y = 1 + .012 * Math.sin(t * 2.1 + m.userData.ph); });
   Z.whFires.forEach(g => g.userData.f.at(t, 1, cam, 0)); }
 export function hideWarehouse() { WAREHOUSE.visible = false; }

@@ -1,0 +1,344 @@
+{
+ "name": "ls_audiolab",
+ "project": "the-empty-frame",
+ "type": "interior",
+ "brief": "police forensic audio lab: a long desk with monitors (waveform on screen), a mixing console, speakers, shelves of tapes and files, an evidence board",
+ "genre": "detective mystery",
+ "style": "toon_ink storybook",
+ "era": "modern",
+ "time": "night",
+ "weather": "none",
+ "mood": "dark room, blue monitor glow",
+ "density": "high",
+ "room": {
+  "size": [
+   8,
+   3.2,
+   6
+  ],
+  "z0": -3,
+  "floor": "WoodFloor064",
+  "walls": "Plaster007",
+  "ceiling": "Plaster007",
+  "tint": "#6a7088",
+  "tex_tile": 2.5
+ },
+ "world": {
+  "color": "#0a0c14",
+  "strength": 0.12
+ },
+ "lanes": [
+  [
+   -0.8,
+   -1.2,
+   0.8,
+   2.8
+  ]
+ ],
+ "layers": [
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "lab_desk",
+   "size": [
+    3.2,
+    0.06,
+    0.9
+   ],
+   "pos": [
+    0,
+    0.78,
+    -2.1
+   ],
+   "color": "#4a4a52",
+   "group": "ldesk"
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "lab_desk_b",
+   "size": [
+    3.0,
+    0.74,
+    0.8
+   ],
+   "pos": [
+    0,
+    0.38,
+    -2.1
+   ],
+   "color": "#2e2e36",
+   "group": "ldesk"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "console",
+   "size": [
+    1.4,
+    0.08,
+    0.5
+   ],
+   "pos": [
+    0,
+    0.84,
+    -1.85
+   ],
+   "color": "#1a1a20",
+   "group": "console"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "console_led_emit",
+   "size": [
+    1.2,
+    0.02,
+    0.3
+   ],
+   "pos": [
+    0,
+    0.885,
+    -1.85
+   ],
+   "color": "#3dff7a",
+   "emit": 0.7,
+   "albedo": "#061008",
+   "nobevel": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "television_02",
+   "at": [
+    [
+     -1.0,
+     0.81,
+     -2.3
+    ],
+    [
+     1.0,
+     0.81,
+     -2.3
+    ]
+   ],
+   "ry_list": [
+    15,
+    -15
+   ],
+   "height": 0.55
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "spk_l",
+   "size": [
+    0.35,
+    0.6,
+    0.35
+   ],
+   "pos": [
+    -1.5,
+    1.1,
+    -2.3
+   ],
+   "color": "#1a1a1e",
+   "group": "spk"
+  },
+  {
+   "layer": 3,
+   "kind": "box",
+   "name": "spk_r",
+   "size": [
+    0.35,
+    0.6,
+    0.35
+   ],
+   "pos": [
+    1.5,
+    1.1,
+    -2.3
+   ],
+   "color": "#1a1a1e",
+   "group": "spk"
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "Shelf_01",
+   "at": [
+    [
+     -3.1,
+     0,
+     -2.6
+    ],
+    [
+     3.1,
+     0,
+     -2.6
+    ]
+   ],
+   "ry": 0,
+   "height": 2.0
+  },
+  {
+   "layer": 4,
+   "kind": "on_surfaces",
+   "need": [
+    "cardboard_box_01",
+    "binder_notebook"
+   ],
+   "target": "Shelf_01",
+   "height": 0.25,
+   "fill": 0.9
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "vintage_radio_transceiver",
+   "at": [
+    [
+     2.4,
+     0.78,
+     -2.2
+    ]
+   ],
+   "height": 0.25,
+   "on": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "boombox",
+   "at": [
+    [
+     -2.3,
+     0,
+     1.6
+    ]
+   ],
+   "ry": 40,
+   "height": 0.35
+  },
+  {
+   "layer": 4,
+   "kind": "place",
+   "need": "desk_lamp_arm_01",
+   "at": [
+    [
+     1.5,
+     0.81,
+     -2.0
+    ]
+   ],
+   "height": 0.5,
+   "on": true
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "metal_trash_can",
+   "at": [
+    [
+     1.9,
+     0,
+     -1.4
+    ]
+   ],
+   "height": 0.45
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "potted_plant_04",
+   "at": [
+    [
+     -3.4,
+     0,
+     2.0
+    ]
+   ],
+   "height": 1.1
+  },
+  {
+   "layer": 3,
+   "kind": "place",
+   "need": "drawer_cabinet",
+   "at": [
+    [
+     3.6,
+     0,
+     0.8
+    ]
+   ],
+   "ry": -90,
+   "height": 1.4
+  },
+  {
+   "layer": 2,
+   "kind": "box",
+   "name": "cable_a",
+   "size": [
+    2.6,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.02,
+    -1.6
+   ],
+   "color": "#101014"
+  },
+  {
+   "layer": 4,
+   "kind": "cyl",
+   "name": "mug_a",
+   "r": 0.045,
+   "h": 0.1,
+   "pos": [
+    0.75,
+    0.86,
+    -1.75
+   ],
+   "color": "#c0283a",
+   "seg": 10
+  }
+ ],
+ "practicals": [
+  {
+   "pos": [
+    0,
+    1.4,
+    -2.4
+   ],
+   "color": "#7fb8ff",
+   "power": 60,
+   "engine_power": 1.5
+  },
+  {
+   "pos": [
+    1.5,
+    1.4,
+    -2.0
+   ],
+   "color": "#ffcf90",
+   "power": 40
+  }
+ ],
+ "cams": [
+  {
+   "name": "cam_door",
+   "pos": [
+    0,
+    1.6,
+    2.8
+   ],
+   "look": [
+    0,
+    1.0,
+    -2.5
+   ]
+  }
+ ]
+}

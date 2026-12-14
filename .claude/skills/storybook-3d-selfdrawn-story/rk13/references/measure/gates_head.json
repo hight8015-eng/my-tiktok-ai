@@ -1,0 +1,84 @@
+{
+ "_source": "tools/measure/head_size.py on 1 frame/s, 540x960, 2026-11-19 (CB_RULES 11p5)",
+ "rick": {
+  "films": [
+   "samurai",
+   "second draw",
+   "cashiers",
+   "town button",
+   "idea zone",
+   "mirror horse race",
+   "spear shield",
+   "ancient jar"
+  ],
+  "head_p90": [
+   16.7,
+   21.3,
+   24.0,
+   13.9,
+   23.7,
+   21.4,
+   13.9,
+   18.1
+  ],
+  "closeups_per_min": [
+   3.1,
+   4.3,
+   4.1,
+   0.0,
+   4.6,
+   3.8,
+   1.3,
+   2.8
+  ],
+  "closeup_pct": [
+   17,
+   11,
+   21,
+   0,
+   13,
+   25,
+   2,
+   9
+  ]
+ },
+ "ours": {
+  "films": [
+   "firelight v3",
+   "traffic v4",
+   "braking v8",
+   "elevator v6",
+   "goldrush v3"
+  ],
+  "head_p90": [
+   14.9,
+   13.8,
+   17.0,
+   22.2,
+   30.1
+  ],
+  "closeups_per_min": [
+   0.0,
+   0.0,
+   2.4,
+   3.3,
+   6.0
+  ]
+ },
+ "gate": {
+  "film_head_p90": {
+   "pass": 18,
+   "warn": 13
+  },
+  "film_closeups_per_min": {
+   "pass": 2.5
+  },
+  "stretch_closeups": {
+   "pass": 1
+  },
+  "plan_closeups_per_min": {
+   "pass": 2.5,
+   "warn": 1.5
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "_about": "MOOD BANDS per stretch (CB 2026-11-19 'The top 5', BURGER_SUITE B7). film_head stretches carry \"mood\": \"day\" | \"dark\" | \"mid\" (missing = mid = the old bands). Cut from 824 Rick frames, all 29 films, one per 2 s (episodes/_tests/burger_suite_2026-11-19/B7_B8/b7_frames.json; DARK = masked Ymean < .30 and top 30 % < .32, DAY = Ymean >= .36). Rick DARK p10/p50/p90: Ymean .18/.24/.29, deep shade .33/.56/.73, black_pct 0/0/11.5, flat_light .30/.58/.77. DAY: Ymean .39/.52/.66, deep shade .01/.08/.23, black_pct 0/0/0, flat_light .51/.68/.83. Used by tools/measure/cine_look.py --mood and tools/measure/look_gate.py --mood (or per stretch from film_head.json with --film).",
+ "day":  {"Ymean": {"pass": [0.39, 0.66], "warn": [0.36, 0.70]}, "deep": {"pass": [null, 0.25], "warn": [null, 0.25]}, "haze": true,  "dark_p90_gate": false, "black_pct": 1.0,  "flat_light": 0.42},
+ "dark": {"Ymean": {"pass": [0.18, 0.30], "warn": [0.15, 0.32]}, "deep": {"pass": [0.33, null], "warn": [0.33, null]}, "haze": false, "dark_p90_gate": true,  "black_pct": 12.0, "flat_light": 0.29},
+ "mid":  {"Ymean": {"pass": [0.38, 0.52], "warn": [0.33, 0.56]}, "deep": null, "haze": true, "dark_p90_gate": false, "black_pct": 1.0, "flat_light": null}
+}

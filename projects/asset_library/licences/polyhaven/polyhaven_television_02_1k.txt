@@ -1,0 +1,8 @@
+polyhaven:television_02:1k
+source: polyhaven
+url: https://polyhaven.com/a/television_02
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 10eb455f9494709e8133169f157dda4071b3ef4e4096cbe0a38f773cd191af5e

@@ -1,0 +1,8 @@
+polyhaven:boombox:1k
+source: polyhaven
+url: https://polyhaven.com/a/boombox
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: 29e6e5155f64d688920a000a053785a243de018f938fd6c583afa12acdcfa920

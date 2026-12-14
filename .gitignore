@@ -2,3 +2,19 @@ output/
 .autosave.log
 .autosave.lock
 out/
+
+# studio v8 (2026-11-23): work folders and installs stay out of git
+render/
+backups/
+remotion/node_modules/
+
+# asset library (2026-11-24): heavy downloads stay out of git; manifest/ + licences/ + README are tracked
+projects/asset_library/models/
+projects/asset_library/materials/
+projects/asset_library/hdri/
+projects/asset_library/_quarantine/
+projects/asset_library/_prepped/
+projects/asset_library/tests/*.obj
+projects/asset_library/tests/*.jpg
+__pycache__/
+*.bak_v8.3

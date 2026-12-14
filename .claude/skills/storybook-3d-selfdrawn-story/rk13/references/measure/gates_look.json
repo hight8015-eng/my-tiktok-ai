@@ -1,0 +1,24 @@
+{
+ "_source": "120 Rick frames, 12 evenly spaced from each of his 10 newest Shorts in references/video, measured 2026-11-18",
+ "n": 120,
+ "black_pct": {
+  "p10": 0.0,
+  "p50": 0.0,
+  "p90": 6.49
+ },
+ "tiling": {
+  "p10": 0.045,
+  "p50": 0.158,
+  "p90": 0.431
+ },
+ "top_empty": {
+  "p10": 0.0,
+  "p50": 27.8,
+  "p90": 72.2
+ },
+ "flat_light": {
+  "p10": 0.417,
+  "p50": 0.634,
+  "p90": 0.797
+ }
+}

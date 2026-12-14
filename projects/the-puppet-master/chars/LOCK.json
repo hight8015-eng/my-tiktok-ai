@@ -1,0 +1,123 @@
+{
+ "C01": {
+  "version": 3,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: turned views hand-drawn from the front outline, same line style at every angle",
+  "files": {
+   "C01-B.png": "a90872f614313683b06b8b4216b71b48f24039caecd95d42e77a7e624027d542",
+   "C01-F.png": "064b1ecd1ba590c3c6380c392727df7764b731cdec282736a094c9172b3d4724",
+   "C01-Q.png": "989208ed127ca740f6a14e3eda8e622d95b492f460c927d383cc5c361fd0baf3",
+   "C01-S.png": "a0ac73515f8ef6a1cb955fc6b7090207691a88a50c6bf16a8a85cb677b86ccf4"
+  }
+ },
+ "C04": {
+  "version": 2,
+  "approved": "2026-11-24 00:31",
+  "note": "user chose the right side (3D turned views, original front) 2026-11-24",
+  "files": {
+   "C04-B.png": "e4925019af7809437076f0ee73813b49a241edc3ff0c4bf16658499194d43d93",
+   "C04-F.png": "bd941bfbbf980a16acf0f69cea8e7c3bbf4e64dd344854953039ad442641646a",
+   "C04-Q.png": "8e7f4b69a0f6982d636b5427dcddfbc71d942d80acc20581192345656019b924",
+   "C04-S.png": "7e147604f92078f77f240ed5a3255f370fdc14aef3413276f071ffe68009bea3"
+  }
+ },
+ "C05": {
+  "version": 3,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: turned views hand-drawn from the front outline, same line style at every angle",
+  "files": {
+   "C05-B.png": "27faf94829ddc8e9f1f767888492e8a18de9830761d4b59bb460b5ec6eb8fc48",
+   "C05-F.png": "8915228dfa8349e3297283d9e034628a041632a7fb31f079f737255d0ec6e757",
+   "C05-Q.png": "5a0b421737d118ab30cce5532316c0126216866d0c16c6898976001ef3c7fdff",
+   "C05-S.png": "efcfec18307bd6b8a359fdaaf0787fc57439ce3ee5069735da260a99243e57a6"
+  }
+ },
+ "C06": {
+  "version": 1,
+  "approved": "2026-11-23 23:17",
+  "note": "user: Approve all (EP4 cast sheets, chat 2026-11-23)",
+  "files": {
+   "C06-B.png": "e28d9445ed366a5fc924e40524e51185871136c21130889143fed85a5568ab9d",
+   "C06-F.png": "39b15324799b459b2b40d19df3b3896323885f0234f89072f22bf0379182dd59",
+   "C06-Q.png": "d3571c0ca8fd1179b959458acc3f2a111a090dac4d2f360d96ff1a93a3c2b3c4",
+   "C06-S.png": "519e9e02c1771ba7dcd84e55f7d1e2be4cded7d47102ecdc9061cb253400a9de"
+  }
+ },
+ "C07": {
+  "version": 1,
+  "approved": "2026-11-23 23:17",
+  "note": "user: Approve all (EP4 cast sheets, chat 2026-11-23)",
+  "files": {
+   "C07-B.png": "3154b4f32e0c5bfb9cac9776b62a6617752b2db345433dd8edb53c2ccd80ba6d",
+   "C07-F.png": "b8e8bdd65ea07b263b3208324bceb658a9ed51a708262a8ce9baa6300eece0f2",
+   "C07-Q.png": "8252506e4d4ff7dff21b0938dbc913baf6aaeecf3026d17626319d121d70aa77",
+   "C07-S.png": "dc6ab857abc6febf94a4393ac03ae16fd090adea07b8786b5f32009fd66d24e5"
+  }
+ },
+ "C09": {
+  "version": 3,
+  "approved": "2026-11-24 10:31",
+  "note": "user OK 2026-11-24 (Replace C09): hand-drawn turned views from the front outline, same line style at every angle",
+  "files": {
+   "C09-B.png": "96647a074d2d2578a0ff3c0055c240ffe91c28794485b79ca321898ac6bc81c5",
+   "C09-F.png": "9212d5cc8e4f48abc6cbc307bca2ea1fac06d33dbfd6c343ed491a2429b0cee3",
+   "C09-Q.png": "6dc06989bc5215614a25195941b3c4a25f307b1c868b649013cf9529a981000d",
+   "C09-S.png": "0877558d22c43bb3911e49255cc0ead8cd589fde332d6d0259d2e685a119e58f"
+  }
+ },
+ "C10": {
+  "version": 1,
+  "approved": "2026-11-24 00:31",
+  "note": "user chose the right side (3D turned views, original front) 2026-11-24",
+  "files": {
+   "C10-B.png": "f045a31f98e23b0802215f980822cf5177ce7ccf4b038fa78be2ee9c360555cf",
+   "C10-F.png": "64f03d38e4bd1f385edb521d356fc0cd2b45e652129c2a581819a146119ace7a",
+   "C10-Q.png": "29397efd4e51eae0547ba85f09267e2c9c5441c74fa06b0157ea3f7e97a21fd1",
+   "C10-S.png": "de74c7fadca6be3bd4e010445bbb8439409112e88ddf59b2ce191ca0289e1565"
+  }
+ },
+ "C11": {
+  "version": 2,
+  "approved": "2026-11-24 10:44",
+  "note": "user OK 2026-11-24: turned views hand-drawn from the front outline, same line style at every angle",
+  "files": {
+   "C11-B.png": "83c72b8a2f628f8a0be3c8a211bea7b1dc2b74f4f1a06d4261294d7afb822ca2",
+   "C11-F.png": "01b0a8a64fc71159caea5acacf126aea806bf1732258528490c6c2fe87efe6eb",
+   "C11-Q.png": "95cd9d9fb777911a7db2c142baae44ed6d7b36ec194bcfe6be0af28f68b62af0",
+   "C11-S.png": "4e4c3e57bf5127f0f812e9b899dbf433778107827e9a8ebe17030f9d950f5d2a"
+  }
+ },
+ "C03": {
+  "version": 1,
+  "approved": "2026-11-24 08:55",
+  "note": "user OK in chat 2026-11-24 (ทำได้เลย): EP5 res1, fire hair",
+  "files": {
+   "C03-B.png": "78e58713691223f7dcdfc0e69eaba9ed37f309900a0371da80b952e4cd9ae8e0",
+   "C03-F.png": "1c53a31277c0eedcffa7aa97b8fbdf9f3cd2554f11db3b363a9beb28a7351c95",
+   "C03-Q.png": "1d7d76e17a19ca0d514e333780bcb6bdc656430516bd6e990c70131f0500bb62",
+   "C03-S.png": "0bb79615b216c8db92565559bc7605894e035c333081497eb08e7c52ef89697f"
+  }
+ },
+ "C12": {
+  "version": 2,
+  "approved": "2026-11-24 12:37",
+  "note": "user OK 2026-11-24 (ล็อคได้เลย): Zero, hair ends shortened 20px so sprites generate",
+  "files": {
+   "C12-B.png": "f271eefcaae71e626e63563269bc6163b94e44782dc43bc790ee8b3cbc15cd09",
+   "C12-F.png": "12e30efdf489a68c5a8f017f2f1f224f91a3386fdc21c70b1a2d4c9d2cec3bd8",
+   "C12-Q.png": "f0a01271268ccbaf68dd0ab78b4963026cf4be3e0ad33fdff13649603b476eff",
+   "C12-S.png": "25451e092226c3cc0cd4d83afa497ad6f10c3d302cad96cf9333f91bba1890a7"
+  }
+ },
+ "C13": {
+  "version": 1,
+  "approved": "2026-11-24 18:51",
+  "note": "user OK in chat 2026-11-24 (EP7 Director)",
+  "files": {
+   "C13-B.png": "f627e80fbeaf1f14fb44501df0d39d68a1870b9ddcfeb51ed0113fa60af28299",
+   "C13-F.png": "d9aa60218f97603990b30a024b70f2bd8a0d3c0cbc93d5a50cee2b0fe201746c",
+   "C13-Q.png": "eba023e0eb993e0a7d49174465df9b11582eed559ac28779b5254fccf12aa833",
+   "C13-S.png": "45b5e71a24ddf5e6b512ce3d565d817a11dfb2859254479703f65188f03f69d0"
+  }
+ }
+}

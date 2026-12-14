@@ -1,0 +1,8 @@
+polyhaven:horse_statue_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/horse_statue_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 0a0de4deda7ead3b3859b58175491878f7772818f6b5557dfe2bd593928abd66

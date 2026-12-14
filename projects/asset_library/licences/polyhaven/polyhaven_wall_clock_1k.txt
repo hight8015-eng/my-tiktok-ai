@@ -1,0 +1,8 @@
+polyhaven:wall_clock:1k
+source: polyhaven
+url: https://polyhaven.com/a/wall_clock
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: de5469dc9f12a366f9e064128e4a17f5370f7a09f2db184a4ad1f98f54100e4d

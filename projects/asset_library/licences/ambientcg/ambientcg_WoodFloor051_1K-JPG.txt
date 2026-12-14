@@ -1,0 +1,8 @@
+ambientcg:WoodFloor051:1K-JPG
+source: ambientcg
+url: https://ambientcg.com/a/WoodFloor051
+licence: CC0-1.0
+licence page: https://docs.ambientcg.com/license/
+evidence: All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License.
+read: 2026-11-24
+sha256: 3f493484eab1ec5e1c466b90e515003b286fc6d7f84ff8ff6485900bfc26cef5

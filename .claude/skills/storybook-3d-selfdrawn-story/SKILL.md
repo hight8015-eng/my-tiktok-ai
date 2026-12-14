@@ -496,6 +496,37 @@ Research basis: Ekman FACS (action units), Ed Hooks 'Acting for Animators', Disn
   threat: leanIn -> menace; stays cool: handsBehind -> coldStare; figures it out: thinking -> realize -> point ...).
 - Contact sheets: output/ใบหน้าตามสถานการณ์.jpg, output/ท่าทางตามสถานการณ์.jpg (bench {act:[...], faceOnly, who, beats, lt}).
 
+## Ricks Clips V1.3 upgrade (v9.6, reference/ricksclips_kit/ADOPTION_V13.md)
+- Film gate on every render: `python tools/film_gate.py out/<clip>.mp4 --root .` (kit check_film.py in rk13/, measured Rick bands;
+  project.json `profile`: classic | comedy | mystery | epic | calm moves only the style bands; `light`: day | morning | golden | dusk | night | story).
+- Camera grammar (supersedes "picture change every 1.3 s"): rests 2-3.5 per 10 s, travel p90 2-6 s, one flowing 4-5 s follow move per 10 s, roll < 1.1 deg/f.
+- Ending: stop 0.15-0.65 s after the last word, no fade, last 0.5 s within 11 dB of the voice.
+- Staging level asked once (Simple / Standard / Epic); simplify a shot BEFORE building it; round cap: same check fails twice -> simplify.
+- Five stops: story, script + voice, storyboard, moving preview, final. Daylight is the default light; check the storyboard for a colour cast.
+- One pose line per character per shot (how the camera sees them + the pose for that view); sitting/riding/lying/steep angles get their own pose.
+- Sound: `python tools/sound_index.py` then `python tools/sound_index.py find door slam [--music]`; only cc0/own/licensed files by default.
+  The CB Sound Pack is `unverified` (Epidemic / Artlist / a commercial song): the user must hold the licence before using it.
+- Shot checks (kit's 7 auto checks, ported): `GPU=1 node src/shot_checks.js out/shot_checks.json 2` (HEAD_CUT, HEAD_HIDDEN, POP, HAND_JUMP,
+  FACE_PROP, IN_WATER, FOOT_IN_FLOOR). Staging budget: `python tools/staging.py <episode> --level standard`. Moving preview: `STEP=2` render.
+- Vendored kit tools in rk13/tools: jobs.py (job deadlines), image_assets.py (backdrops/decals/textures with licence records),
+  collect_references.py, elevenlabs_tts.py / fish_tts.py (keys only in %USERPROFILE% files).
+
+## Hybrid Elastic Cartoon 3D (v9.3, src/elastic.js; user's motion MASTER PROMPT, full map: reference/MOTION_STANDARD.md)
+- House standard for every new project: exaggerate the movement, keep identity, every action readable; all deformation
+  returns to 1.0. Project dial project.json `motion: { elastic: 0..1 }` (0 = v9.2 look; fables 1, PM .6, detective .35).
+- New pose fields: `headSq`, `handS`, `footS`, `stretch` (rubber-hose limbs reach past their length, thinner as they stretch).
+- Modules A-H: walkE runE stopE jumpE surpriseE punchE talkE slipE grabE; stack on mocap/POSES with `layer(base, ...)`.
+- Director: `direct(mood, C)` (mood level x the character's `cast[].move` personality), `moodOf(line)`, `moodBody(mood, lt)`.
+- QC: `node src/motion_audit.js out/audit.json 3` then `python tools/motion_score.py out/audit.json` (100 points, PDF §10).
+- v9.4: `hose`/`spiral` limbs, `fingers`, body `sCurve`/`bend`/`ripple`, faces puffed/shout/gulp (EX puff, jaw), wobbleE shyE puffE shoutE,
+  `dangle(C, obj)`, auto director `autoAct()` + `node tools/direct_plan.mjs`, `cast[].move` personalities.
+
+## Character shapes (v9.5, src/bodies.js; reference/CHARACTER_SHAPES.md)
+- `cast[].build`: standard tall stocky heavy slim strong lanky big round child elder hourglass pear (or { type, legL, w, ... }):
+  silhouette (shoulders / hips / belly / dome), limb length + thickness, hand/foot size, head size, hunch; brings move defaults.
+- `cast[].face`: plain kind tough sharp goofy elder kid beauty long square (nose, brows, chin, stubble, wrinkles, freckles, lashes, head shape).
+- Check variety: `python tools/cast_check.py src/project.json` (>= 3 silhouettes, no clones, height range >= 15 %).
+
 ## Body mechanics kit (v6.7, src/motion.js; research: 12 principles, follow-through/overlap, Eiserloh camera trauma)
 - turn(lt, t0, dur, fromDeg, toDeg): successive breaking of joints - eyes dart first, head .06, chest .12, hips .2 of
   dur later, each overshoots and settles; a small head dip mid-turn. Use for every look-around / turn to camera.
@@ -875,3 +906,12 @@ Film grammar that makes these hold 100K+ likes, mapped to our 2D engine:
   - First job on the computer: run warehouse_test.json, load it in a pm3 test shot, and compare it with the hand-built warehouse.
 
 > BLENDER TODO: projects/BLENDER_TODO.md (sets + props + VFX), to do as soon as Blender is reachable.
+
+## v8.4 (2026-11-24): asset library + quality export
+- **Asset library** `projects/asset_library/` (shared, CC0 only; README inside). `tools/asset_lib.py ambientcg|polyhaven|url|register|list|verify` downloads into `_quarantine/`, checks zip members, caps size, allows only listed hosts, stores a licence record per asset (`licences/`, `manifest/assets.json`). Kenney / Quaternius / KayKit have no scripted free link (Kenney answers scripts with 403: do NOT work around it): the user downloads by hand, then `asset_lib.py register`.
+- **Recipes** (`blender/build_set.py`): `kind: "asset"` takes glb/gltf/fbx/obj/blend from the library (`file` is relative to the library), `height` (m), `rot`, `collide` (true or padding) -> `col_<name>`, `max_tris` (default 8000), `res` (bake size per object); `tex: {"pbr": "Asphalt033", "tile": 2, "tint": "#hex", "tint_amt": .5, "rough_k": .6}` (ambientCG set, box-projected in metres); `albedo` (dark base for a glowing screen); `world.hdri` + `hdri_rot`; `rig: "night_rain|dusk_city|shrine_warm|cctv_room"` (`blender/light_rigs.json`, also writes `<out>.rig.json` with the colours for the 2D characters + HDRI mean colours); `--gpu` really enables OPTIX/CUDA now (RTX 4060: 4.4x faster than CPU, same picture).
+- **Helpers**: `blender/asset_prep.py` (measure assets -> `index.json`), `blender/dress.py` (`Dresser.place/scatter/row` with footprints + keep-clear lanes, `screen_wall`). Objects named `*_emit` are drawn untonemapped with bloom: keep emission around 1 and give screens a dark `albedo`, or the whole wall goes white.
+- **Quality export**: render.js video = JPEG .97 frames, BT.709 limited-range tags, crf 12 parts. `tools/finish.py` writes per mix a SMALL file (HEVC two-pass at the exact budget, <= --max-mb) and a MASTER (H.264 crf 16, no size limit). EP6 v5 had been delivered at ~2 Mbps, untagged full-range yuvj420p. Platforms re-encode: upload the MASTER from the PC; use the small one only for chat/phone.
+- Pilot: `projects/the-puppet-master/pilot_cctv/` (A = boxes, B = dressed) rendered through the real engine with the cover hook.
+- **v8.5 M6 mocap** (`src/mocap.js`, data `src/mocap/ual1.json` = 43 clips of the CC0 Quaternius Universal Animation Library [Standard], retargeted by `blender/anim2pose.py`): `await loadMocap('mocap/ual1.json')`, then `put(C, ROOT, { p, ry, ...mocapPose(C, 'Punch_Cross', lt, { loop, speed, amp, ang, leanK, sideK, rootK }) })` (also returns `root` [x, z] m and `yaw`). Defaults are tuned for the chibi card rig (twist x.45 max 35 deg, lean x.6, side x.4, stance/hip drop x.65). Pilot 2026-11-24: idle, talk, hit, punch, pick up, fall read naturally; Sword_Attack is more dynamic but the blade does not follow the hand's orientation (hand rotation is not exported yet) -> keep hand-keyed `slashPose` for signature sword moves; whole-body flips (Roll, Swim) cannot be shown by a 2D rig (`MOCAP_2D_UNSAFE`).
+- **v8.7 spec -> set** (Universal brief U1/U3/U4/U9): `tools/asset_lib.py catalog|search` (metadata of ~4,900 CC0 Poly Haven + ambientCG assets, whole-word ranked search, `tools/taxonomy.json` = the 26 production categories, editable). `blender/spec2recipe.py <spec.json> <recipe.json>`: a SCENE SPEC (type, brief, era, time, mood, density low|medium|high|ultra, room/ground, lanes, layers 1-5 of kind place|rows|along_wall|scatter|ceiling|screens|box|on_surfaces, practicals, cams) -> recipe; each prop is a NEED resolved in the catalogue, downloaded and measured on first use; layers 4-5 scale with density, get max_tris 2000 and bake into one shared texture per layer (EP7 archive: bake 494 -> 258 s, glb 64 -> 41 MB); `on_surfaces` puts things on shelves / tops found in the model (`assetio.surfaces`). `blender/set_qc.py <recipe> [glb]` = score 100 - penalties (overlaps, outside room, in lanes, floating, implausible size, tris/texture/glb budgets, floor density). `tools/vram_probe.py -- <cmd>` = peak VRAM. First real spec: `projects/the-puppet-master/ep7/specs/underground.json` (QC 100, VRAM peak 3.1 GB).

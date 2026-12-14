@@ -1,0 +1,8 @@
+polyhaven:gothic_statue:1k
+source: polyhaven
+url: https://polyhaven.com/a/gothic_statue
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 0401a5fd575984a741596f2e754cf52b55639e4ab0487dbaf31f9b87eef96afd

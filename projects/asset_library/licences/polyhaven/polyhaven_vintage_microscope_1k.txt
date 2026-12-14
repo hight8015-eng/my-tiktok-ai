@@ -1,0 +1,8 @@
+polyhaven:vintage_microscope:1k
+source: polyhaven
+url: https://polyhaven.com/a/vintage_microscope
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 90b7754eb1e12d50c4363a0824ac8c9dccae32bf05d13e961b1da0cee556ea60

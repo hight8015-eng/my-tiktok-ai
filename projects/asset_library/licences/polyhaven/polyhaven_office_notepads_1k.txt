@@ -1,0 +1,8 @@
+polyhaven:office_notepads:1k
+source: polyhaven
+url: https://polyhaven.com/a/office_notepads
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: fb52fd0c2f138dfba37fb5eb8ef42375bfd1334aa84f14fc8448f7eecde3d4b9

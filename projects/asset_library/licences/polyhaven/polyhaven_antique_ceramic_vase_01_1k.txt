@@ -1,0 +1,8 @@
+polyhaven:antique_ceramic_vase_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/antique_ceramic_vase_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: fb900017afba75f59ae5e2448a60abb8318edca30417b0736c8bf9315e933f13

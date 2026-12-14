@@ -1,0 +1,8 @@
+polyhaven:bronze_ray_statue:1k
+source: polyhaven
+url: https://polyhaven.com/a/bronze_ray_statue
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 21c93ce68ad1d32846fe014ca23631e0ac7efe2b188f7c940783eea3c12d8d82

@@ -1,0 +1,5 @@
+{
+ "_about": "CAMERA FLOOR (CB 2026-11-19 'Yes, all six', CB_RULES 11f REST IS NEVER PARKED). film_motion.py instrument, px/f at 720x1280. Stretch gate from 121 ten-second windows (step 5 s) of 12 Rick clips in references/measure/camera_floor_2026-11-19/windows.json: window median speed p2 0.32 / p5 0.55 / p10 1.40 / p25 2.18 / p50 4.33; dead still p50 7.3 / p90 26.7 / p95 29.0 / p98 42.1. The stretch FAIL line fails 8 of Rick's 121 windows (his rare held beats), 0 of baboon's 14 and roller coaster's 11, 10 of firecracker v1's 12, 6 of OddHeads' 13. Film gate = Rick's whole films (24 Shorts, gates_film.json): median >= 1.55, dead still <= 28.8.",
+ "gate": {"fail_p50": 1.0, "warn_p50": 1.5, "fail_still": 35.0, "warn_still": 28.8},
+ "film": {"fail_p50": 1.5, "warn_p50": 2.0, "fail_still": 28.8, "warn_still": 21.0}
+}

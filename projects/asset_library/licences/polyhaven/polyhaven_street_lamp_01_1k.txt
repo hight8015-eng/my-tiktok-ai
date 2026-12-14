@@ -1,0 +1,8 @@
+polyhaven:street_lamp_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/street_lamp_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 3f7ad6d8584add72ec323fb06febe9bea061e8b7ec482fadbf6f076e03bb9b98

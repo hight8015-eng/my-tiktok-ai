@@ -1,0 +1,8 @@
+polyhaven:wild_rooibos_bush:1k
+source: polyhaven
+url: https://polyhaven.com/a/wild_rooibos_bush
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-25
+sha256: 14036bd78cf7f6fdf27909b64a7c4ca1383cc5b09077ffdceb7efe4a3b73446b

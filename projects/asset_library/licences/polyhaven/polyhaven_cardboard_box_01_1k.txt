@@ -1,0 +1,8 @@
+polyhaven:cardboard_box_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/cardboard_box_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: df696ea064771fc26cdf55bc71ae50e286a564dbb146c47b5a7b1a31c01fe1d2

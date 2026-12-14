@@ -1,5 +1,6 @@
 // chars.js: original chibi sailors (big round head, bean eyes, nose, ears, capsule body, IK limbs, canvas faces)
 import { THREE, toon, basic, noOutline, canvasTex, mesh, group, clamp, lerp, D2R, GRAD_FLAT, GRAD_2, noise1 } from './engine.js';
+import { buildOf, faceOf, silhouetteKey, BROW_W } from './bodies.js';   // v9.5 body types + face features
 
 const FACE = new Map();
 const EX = {
@@ -73,6 +74,9 @@ const EX = {
   confused: { eyes: 'open', bl: 12, br: -16, byL: 6, byR: -10, mouth: 'wavy', mx: 6, drop: 1 },
   exhausted: { eyes: 'half', lid: .2, lidT: 8, bl: 10, br: -10, by: 6, mouth: 'open', drop: 1 },
   pain: { eyes: 'x', bl: 22, br: -22, by: 2, mouth: 'grimace', drop: 1 },
+  puffed: { eyes: 'open', lid: .3, low: .3, bl: -24, br: 24, by: 8, mouth: 'pout', puff: 1, vein: 1 },             // v9.4 angry: cheeks blown up (PDF 2.5 cheeks)
+  shout: { eyes: 'wide', pup: .8, bl: -18, br: 18, by: 6, mouth: 'open', mw: 1.75, jaw: 1 },                       // v9.4 mouth stretched wider than the face, jaw dropped
+  gulp: { eyes: 'wide', pup: .75, bl: 16, br: -16, by: -8, mouth: 'tight', puff: .45, drop: 1 },                   // v9.4 nervous swallow: cheeks a little full
   hurtX: { eyes: 'x', bl: 18, br: -18, by: -2, mouth: 'cry', drop: 1 },                                  // hit hard
   ko: { eyes: 'x', bl: 8, br: -8, by: -4, mouth: 'wavy' },                                               // knocked out
   dead: { eyes: 'x', bl: 0, br: 0, by: 2, mouth: 'gasp', mw: .9 },                                       // cartoon death: X eyes, open mouth
@@ -82,7 +86,7 @@ const EX = {
   determinedHard: { eyes: 'open', low: .35, lidT: -6, bl: -18, br: 18, by: 6, mouth: 'tight' },
   veiled: { eyes: 'none', nobrow: true, dark: .94, bl: 0, br: 0, by: 0, mouth: 'smirk', mw: .8 },             // v7.4 face hidden in shadow, only a thin smile (the man in the black cloak)
 };
-const EXK = ['bl', 'br', 'by', 'byL', 'byR', 'arch', 'lid', 'lidT', 'low', 'pup', 'mx', 'mw', 'mr', 'sh', 'blush', 'vein', 'drop', 'spark', 'wet'];
+const EXK = ['bl', 'br', 'by', 'byL', 'byR', 'arch', 'lid', 'lidT', 'low', 'pup', 'mx', 'mw', 'mr', 'sh', 'blush', 'vein', 'drop', 'spark', 'wet', 'puff', 'jaw'];   // v9.4 puff = cheeks blown up 0..1, jaw = jaw drop 0..1
 const EXD = { pup: 1, mw: 1 };
 // exOf('a') or a blend 'a>b@0.4' (eyes/mouth switch at the half way point: hide that frame under a blink, see exShift)
 export function exOf(n) { if (EX[n]) return EX[n]; const m = /^(\w+)>(\w+)@([\d.]+)$/.exec(n || ''); if (!m) return EX.neutral;
@@ -92,8 +96,9 @@ export const EXPRESSIONS = EX;
 function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a white ball head (no nose)
   const S = 512; x.clearRect(0, 0, S, S);
   const BIG = !!spec.bigEyes, EK = BIG ? 2.45 : 1; // v4.8 hybrid: pirate-ref dot eyes by default (spec.bigEyes = sheet eyes everywhere) // v4.6 sheet face: eyes ~1/4 head wide, nearly touching; bigger mouth
-  const ey = S * (spec.eyeY ?? .5), ex = S * (BIG ? .152 : .13), ink = '#22223a'; // v4.11 refs: dark navy ink, thin face lines
-  x.fillStyle = spec.cheek || 'rgba(255,128,140,.38)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(S / 2 + s * S * (BIG ? .37 : .2), ey + (BIG ? 128 : 62), 30, 17, 0, 0, 7); x.fill(); }
+  const ey = S * (spec.eyeY ?? .5), ex = S * (BIG ? .152 : .13) * ((spec.face && faceOf(spec).eyeGap) || 1), ink = spec.ink || '#22223a'; // v4.11 refs: dark navy ink, thin face lines (v9.6 spec.ink: a project's own line colour)
+  const pf = e.puff || 0; x.fillStyle = spec.cheek || 'rgba(255,128,140,.38)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(S / 2 + s * S * ((BIG ? .37 : .2) + .035 * pf), ey + (BIG ? 128 : 62) + 8 * pf, 30 + 34 * pf, 17 + 24 * pf, 0, 0, 7); x.fill(); }
+  if (pf > 0) { x.strokeStyle = `rgba(34,34,58,${.75 * pf})`; x.lineWidth = 6; for (const s of [-1, 1]) { x.beginPath(); x.arc(S / 2 + s * S * ((BIG ? .37 : .2) + .035 * pf), ey + (BIG ? 128 : 62) + 8 * pf, 44 + 18 * pf, s > 0 ? -.9 : Math.PI - .4, s > 0 ? .4 : Math.PI + .9); x.stroke(); } }   // v9.4 puffed cheek outline
   const eyes = blink ? 'closed' : e.eyes; const lx = (look?.[0] || 0) * 9, ly = (look?.[1] || 0) * 7;
   x.lineCap = 'round'; x.lineJoin = 'round';
   if (e.sh > 0) { // v6.8 dread/menace: a shadow band falls over the brow and eyes (manga 'kao ni kage'), eyes stay crisp on top
@@ -105,11 +110,14 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   for (const s of [-1, 1]) {
     const cx = S / 2 + s * ex, cy = ey; let kind = eyes; if (kind === 'wink') kind = s < 0 ? 'open' : 'closedUp';
     x.save(); if (BIG) { x.translate(cx, cy); x.scale(EK, EK); x.translate(-cx, -cy); }
+    { const fk = spec.face ? faceOf(spec).eyeK || 1 : 1; if (fk !== 1) { x.translate(cx, cy); x.scale(fk, fk); x.translate(-cx, -cy); } }   // v9.5 eye size
     x.fillStyle = ink; x.strokeStyle = ink; x.lineWidth = BIG ? 9 : 12;
     if (!BIG && (kind === 'wide' || kind === 'tiny')) { x.translate(cx, cy); x.scale(1.75, 1.75); x.translate(-cx, -cy); } // shock: dot eyes pop into big white eyes
     if ((kind === 'open' || kind === 'side') && BIG) { const dx = kind === 'side' ? 13 * (spec.sideDir || 1) : lx * 1.4; // v4.6 sheet eyes: big white ovals, ink outline, pupil
-      x.fillStyle = '#fbf8f2'; x.lineWidth = 6; x.beginPath(); x.ellipse(cx, cy - 2, 30, 38, 0, 0, 7); x.fill(); x.stroke();
-      x.fillStyle = ink; x.beginPath(); x.ellipse(cx + dx + 3, cy + 6 + ly * 1.2, 13, 18, 0, 0, 7); x.fill(); x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx + dx - 1, cy - 2 + ly, 4.5, 0, 7); x.fill(); }
+      if (spec.eyeStyle === 'ring') { x.fillStyle = '#ffffff'; x.lineWidth = 7.5; x.beginPath(); x.arc(cx, cy, 31, 0, 7); x.fill(); x.stroke();   // v9.6 ring eyes (the user's own drawings): round, thick ring, small dot pupil, no shine
+        x.fillStyle = ink; x.beginPath(); x.arc(cx + dx * .7 + s * 2, cy + 3 + ly * 1.1, 7.5, 0, 7); x.fill(); }
+      else { x.fillStyle = '#fbf8f2'; x.lineWidth = 6; x.beginPath(); x.ellipse(cx, cy - 2, 30, 38, 0, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = ink; x.beginPath(); x.ellipse(cx + dx + 3, cy + 6 + ly * 1.2, 13, 18, 0, 0, 7); x.fill(); x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx + dx - 1, cy - 2 + ly, 4.5, 0, 7); x.fill(); } }
     else if (kind === 'open' || kind === 'side') { const dx = kind === 'side' ? 11 * (spec.sideDir || 1) : lx, pk = (e.pup ?? 1) * (e.lid || e.low || e.lidT ? 1.5 : 1); if (pk !== 1) { x.translate(cx + dx, cy + ly); x.scale(pk, pk); x.translate(-cx - dx, -cy - ly); } if (spec.eyeC) { x.fillStyle = spec.eyeC; x.shadowColor = spec.eyeC; x.shadowBlur = 18; } x.beginPath(); x.ellipse(cx + dx, cy + ly, spec.eyeC ? 15 : 12, spec.eyeC ? 21 : 18, 0, 0, 7); x.fill(); x.shadowBlur = 0; x.fillStyle = ink;
       if (e.spark > 0) { x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx + dx - 4, cy + ly - 7, 5, 0, 7); x.fill(); x.beginPath(); x.arc(cx + dx + 4, cy + ly + 6, 2.5, 0, 7); x.fill(); x.fillStyle = ink; } }
     else if (kind === 'chev') { x.lineWidth = BIG ? 10 : 16; x.beginPath(); x.moveTo(cx - 20 * s, cy - 16); x.lineTo(cx + 14 * s, cy); x.lineTo(cx - 20 * s, cy + 16); x.stroke(); } // > <
@@ -132,7 +140,7 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
     x.restore();
     const ang = (s < 0 ? e.bl : e.br) * D2R; const by = cy - (BIG ? 128 : /wide|tiny/.test(kind) ? 80 : 50) + ((e.by || 0) + ((s < 0 ? e.byL : e.byR) || 0)) * EK, arc_ = (e.arch || 0) * EK;
     if (e.nobrow) continue;
-    x.strokeStyle = spec.browC || ink; x.lineWidth = spec.browW || (BIG ? 16 : 11); x.save(); x.translate(cx, by); x.rotate(s < 0 ? -ang : ang); x.beginPath(); x.moveTo(BIG ? -36 : -24, 0); if (arc_) x.quadraticCurveTo(0, -arc_ * 2, BIG ? 36 : 24, 0); else x.lineTo(BIG ? 36 : 24, 0); x.stroke(); x.restore();
+    x.strokeStyle = spec.browC || ink; x.lineWidth = (spec.browW || (BIG ? 16 : 11)) * (spec.face ? BROW_W[faceOf(spec).brow] || 1 : 1); x.save(); x.translate(cx, by); x.rotate(s < 0 ? -ang : ang); x.beginPath(); x.moveTo(BIG ? -36 : -24, 0); if (arc_) x.quadraticCurveTo(0, -arc_ * 2, BIG ? 36 : 24, 0); else x.lineTo(BIG ? 36 : 24, 0); x.stroke(); x.restore();
   }
   if (e.vein > 0) { x.save(); x.translate(S * .8, ey - (BIG ? 120 : 64)); x.strokeStyle = `rgba(214,30,48,${Math.min(1, e.vein)})`; x.lineWidth = 9; // anger mark
     for (let i = 0; i < 4; i++) { x.rotate(Math.PI / 2); x.beginPath(); x.moveTo(8, -26); x.quadraticCurveTo(8, -8, 26, -8); x.stroke(); } x.restore(); }
@@ -141,8 +149,38 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   if (spec.fringe) { x.fillStyle = spec.fringe; x.strokeStyle = ink; x.lineWidth = 12; const top = ey - 190, L = S * .16, Rr = S * .84, n = 6; x.beginPath(); x.moveTo(L, top); x.lineTo(L, ey - 60);
     for (let i = 1; i <= n; i++) { const bx = L + (Rr - L) * i / n, yb = ey - 60 - Math.sin(Math.PI * i / n) * 34 - (i === n ? 0 : 0); x.quadraticCurveTo(bx - (Rr - L) / n / 2, yb + 44, bx, i === n ? ey - 60 : yb); }
     x.lineTo(Rr, top); x.closePath(); x.fill(); x.stroke(); }
-  if (spec.glasses2D) { x.strokeStyle = ink; x.lineWidth = 13; for (const s of [-1, 1]) { x.beginPath(); x.arc(S / 2 + s * ex, ey, 36, 0, 7); x.stroke(); } x.beginPath(); x.moveTo(S / 2 - ex + 36, ey - 4); x.quadraticCurveTo(S / 2, ey - 14, S / 2 + ex - 36, ey - 4); x.stroke(); }
+  if (spec.glasses2D) { x.strokeStyle = spec.glassesC || ink; x.lineWidth = 13; for (const s of [-1, 1]) { x.beginPath(); x.arc(S / 2 + s * ex, ey, 36, 0, 7); x.stroke(); } x.beginPath(); x.moveTo(S / 2 - ex + 36, ey - 4); x.quadraticCurveTo(S / 2, ey - 14, S / 2 + ex - 36, ey - 4); x.stroke(); }
   const my = S * (spec.mouthY ?? .7) + (BIG ? 62 : 0);
+  if (spec.face) { const F = faceOf(spec), cx0 = S / 2, ny = ey + (BIG ? 104 : 44), rnd = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };   // v9.5 face features (bodies.js FACES)
+    x.save(); x.strokeStyle = ink; x.fillStyle = ink; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 8; const nz = F.nose; x.save(); if (BIG) { x.translate(cx0, ny); x.scale(1.75, 1.75); x.translate(-cx0, -ny); }   // big-eyed faces get a nose to match
+    if (nz === 'dot') { x.beginPath(); x.ellipse(cx0, ny, 7, 5, 0, 0, 7); x.fill(); }
+    else if (nz === 'button') { x.fillStyle = 'rgba(236,150,150,.6)'; x.beginPath(); x.ellipse(cx0, ny, 16, 12, 0, 0, 7); x.fill(); x.stroke(); }
+    else if (nz === 'round') { x.fillStyle = spec.noseC || '#f4bba4'; x.beginPath(); x.ellipse(cx0, ny + 4, 32, 25, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.ellipse(cx0 - 10, ny - 5, 7, 5, 0, 0, 7); x.fill(); }
+    else if (nz === 'long') { x.beginPath(); x.moveTo(cx0 + 2, ny - 36); x.quadraticCurveTo(cx0 + 10, ny + 8, cx0 + 24, ny + 12); x.quadraticCurveTo(cx0 + 8, ny + 24, cx0 - 6, ny + 12); x.stroke(); }
+    else if (nz === 'hook') { x.beginPath(); x.moveTo(cx0 - 4, ny - 32); x.quadraticCurveTo(cx0 + 32, ny - 4, cx0 + 6, ny + 16); x.quadraticCurveTo(cx0 - 2, ny + 10, cx0 - 10, ny + 12); x.stroke(); }
+    else if (nz === 'bulb') { x.save(); x.translate(cx0 + 4, ny - 8); x.rotate(-.22); x.scale(1.3, 1.3); x.fillStyle = spec.noseC || '#b8323c'; x.lineWidth = 8; x.beginPath(); x.ellipse(0, 0, 21, 28, 0, 0, 7); x.fill();   // v9.6 the user's red bulb nose   // big: about the size of an eye, like the user's drawing
+      x.save(); x.clip(); x.fillStyle = 'rgba(90,10,20,.45)'; x.beginPath(); x.ellipse(11, 4, 16, 28, 0, 0, 7); x.fill(); x.restore(); x.stroke();
+      x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(-7, 13, 5, 7, -.3, 0, 7); x.fill(); x.fillStyle = 'rgba(255,190,200,.9)'; x.beginPath(); x.ellipse(-9, -10, 4, 9, -.2, 0, 7); x.fill(); x.restore(); }
+    else if (nz === 'tri') { x.lineWidth = 7; x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(cx0 - 13, ny - 10); x.lineTo(cx0 + 13, ny - 12); x.lineTo(cx0 + 1, ny + 9); x.closePath(); x.fill(); x.stroke(); }   // v9.6 small triangle nose (women, the user's drawing)
+    else if (nz === 'wide') { x.beginPath(); x.moveTo(cx0 - 22, ny + 4); x.quadraticCurveTo(cx0 - 32, ny + 18, cx0 - 12, ny + 18); x.moveTo(cx0 + 22, ny + 4); x.quadraticCurveTo(cx0 + 32, ny + 18, cx0 + 12, ny + 18); x.moveTo(cx0 - 6, ny + 16); x.lineTo(cx0 + 6, ny + 16); x.stroke(); }
+    x.restore();
+    if (F.stubble > 0) { x.fillStyle = `rgba(52,44,64,${.32 * F.stubble})`; for (let i = 0; i < 160; i++) { const a = Math.PI * (.08 + .84 * rnd(i)), r = .55 + .45 * rnd(i + 500), px = cx0 + Math.cos(a) * 165 * r * (rnd(i + 900) < .5 ? -1 : 1) * .9, py = my - 10 + Math.sin(a) * 80 * r;
+        if (Math.abs(px - cx0) < 46 && Math.abs(py - my - 8) < 26) continue; x.beginPath(); x.arc(px, py, 3.2, 0, 7); x.fill(); } }
+    x.fillStyle = ink; x.lineWidth = 6;
+    if (F.chin === 'double') { x.beginPath(); x.moveTo(cx0 - 60, my + 62); x.quadraticCurveTo(cx0, my + 92, cx0 + 60, my + 62); x.stroke(); }
+    else if (F.chin === 'cleft') { x.beginPath(); x.moveTo(cx0, my + 66); x.lineTo(cx0, my + 82); x.stroke(); }
+    else if (F.chin === 'strong') { for (const sg of [-1, 1]) { x.beginPath(); x.moveTo(cx0 + sg * 150, my - 10); x.quadraticCurveTo(cx0 + sg * 140, my + 62, cx0 + sg * 70, my + 78); x.stroke(); } }
+    if (F.wrinkle > 0) { x.strokeStyle = `rgba(34,34,58,${.55 * F.wrinkle})`; x.lineWidth = 5;
+      for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(cx0 - 70 + i * 8, ey - 120 - i * 18); x.quadraticCurveTo(cx0, ey - 132 - i * 18, cx0 + 70 - i * 8, ey - 120 - i * 18); x.stroke(); }
+      for (const sg of [-1, 1]) { const ox = cx0 + sg * (ex + 34); for (let i = -1; i <= 1; i++) { x.beginPath(); x.moveTo(ox, ey + i * 10); x.lineTo(ox + sg * 18, ey + i * 16); x.stroke(); }
+        x.beginPath(); x.moveTo(cx0 + sg * 40, ny + 10); x.quadraticCurveTo(cx0 + sg * 66, my - 4, cx0 + sg * 50, my + 26); x.stroke(); } }
+    if (F.freckles > 0) { x.fillStyle = F.freckleC || `rgba(190,110,70,${.7 * F.freckles})`; const fy = BIG ? ey + 118 : ey + 52, fr = BIG ? 6 : 4;
+      for (const sg of [-1, 1]) for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(S / 2 + sg * S * (BIG ? .3 : .2) + (i - 1.5) * fr * 3.2, fy + (i % 2) * fr * 1.6, fr, 0, 7); x.fill(); } }   // a short row on the cheek
+    if (F.lashes && !/closed|happy|none/.test(blink ? 'closed' : e.eyes)) { x.strokeStyle = ink; x.lineWidth = 6; const er = BIG ? 34 : 17 * (F.eyeK || 1) * ((e.eyes === 'wide' || e.eyes === 'tiny') ? 1.75 : 1);
+      for (const sg of [-1, 1]) { const ox = cx0 + sg * ex;
+        if (spec.eyeStyle === 'ring') { const R_ = 31 * (BIG ? 2.45 : 1) * (F.eyeK || 1); x.lineWidth = BIG ? 13 : 6; for (const [a0, len] of [[-.55, 30], [-.15, 34]]) { const a = sg > 0 ? a0 : Math.PI - a0; x.beginPath(); x.moveTo(ox + Math.cos(a) * R_ * .96, ey + Math.sin(a) * R_ * .96); x.lineTo(ox + Math.cos(a) * (R_ + len), ey + Math.sin(a) * (R_ + len) - 6); x.stroke(); } continue; }   // two flicks at the outer corner
+        for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + sg * (.45 + i * .35); x.beginPath(); x.moveTo(ox + Math.cos(a) * er, ey + Math.sin(a) * er * 1.15); x.lineTo(ox + Math.cos(a) * (er + 14), ey + Math.sin(a) * (er + 14) * 1.15); x.stroke(); } } }
+    x.restore(); }
   if (spec.beard) { x.fillStyle = spec.beard; x.strokeStyle = ink; x.lineWidth = 12; const top = ey + 34, L = S * .25, Rr = S * .75; x.beginPath(); x.moveTo(L, top);
     const n = 7; for (let i = 0; i <= n; i++) { const u = i / n, bx = L + (Rr - L) * u, by = top + Math.sin(Math.PI * u) * 120 + 18; if (i) x.quadraticCurveTo(bx - (Rr - L) / n / 2, by + 26, bx, by); else x.lineTo(bx, by); }
     x.lineTo(Rr, top); x.quadraticCurveTo(S / 2, top + 44, L, top); x.closePath(); x.fill(); x.stroke(); }
@@ -150,7 +188,9 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   let m = e.mouth; const mood = /smile|grin|laugh|teeth/.test(e.mouth) ? 1 : /frown|cry|wavy|grimace|clench|pout/.test(e.mouth) ? -1 : 0;
   if (typeof talk === 'string') { if (talk !== 'X') m = 'v' + talk; } // v6.9 viseme lip sync (tools/lipsync.py): X rest, M pressed, a/A open, E wide, O round, S teeth
   else if (talk > 0) m = talk > .66 ? 'open' : talk > .33 ? 'talk' : (m === 'o' || m === 'yawn' ? m : 'flat');
-  x.strokeStyle = e.dark ? '#e8dcf0' : ink; x.fillStyle = '#3a1a24'; x.lineWidth = 10; const cx = S / 2; x.save(); { x.translate(cx + (e.mx || 0) * (BIG ? 1.9 : 1.3), my); x.rotate((e.mr || 0) * D2R); x.scale((BIG ? 1.9 : 1.3) * (e.mw ?? 1) * (e.mflip && !talk ? -1 : 1), BIG ? 1.9 : 1.3); x.translate(-cx, -my); }
+  x.strokeStyle = e.dark ? '#e8dcf0' : ink; x.fillStyle = '#3a1a24'; x.lineWidth = 10; const cx = S / 2; x.save(); { x.translate(cx + (e.mx || 0) * (BIG ? 1.9 : 1.3), my); x.rotate((e.mr || 0) * D2R); x.scale((BIG ? 1.9 : 1.3) * (e.mw ?? 1) * (e.mflip && !talk ? -1 : 1), BIG ? 1.9 : 1.3);
+    { const jw = Math.min(1.4, (e.jaw || 0) + (ELASTIC.k > 0 && (talk === 1 || talk === 'A' || talk === 'O') ? .3 * ELASTIC.k : 0)); x.translate(0, jw * 14); x.scale(1 + jw * .12, 1 + jw * .85); }   // v9.4 jaw drop (and on open vowels when elastic)
+    x.translate(-cx, -my); }
   if (m === 'smile') { const W = BIG ? 44 : 24, D = BIG ? 30 : 16; x.beginPath(); x.moveTo(cx - W, my - 10); x.quadraticCurveTo(cx, my + D, cx + W, my - 10); x.stroke(); } // v4.6 wide sheet smile
   else if (m === 'flat') { x.beginPath(); x.moveTo(cx - 18, my + 4); x.lineTo(cx + 18, my + 4); x.stroke(); }
   else if (m === 'smirk') { x.beginPath(); x.moveTo(cx - 22, my + 6); x.quadraticCurveTo(cx + 6, my + 12, cx + 28, my - 6); x.stroke(); }
@@ -186,6 +226,12 @@ function drawFace(x, spec, e, blink, talk, look) { // v2: flat ink faces on a wh
   else if (m === 'wavy') { x.beginPath(); x.moveTo(cx - 26, my + 6); for (let i = 1; i <= 6; i++) x.lineTo(cx - 26 + i * 8.7, my + 6 + (i % 2 ? -6 : 6)); x.stroke(); }
   x.restore();
   if (spec.stache) { x.fillStyle = spec.stacheC || '#f2f0ea'; x.strokeStyle = ink; x.lineWidth = 12; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx, my - 24); x.bezierCurveTo(cx + s * 26, my - 46, cx + s * 62, my - 28, cx + s * 78, my - 44); x.bezierCurveTo(cx + s * 72, my - 4, cx + s * 26, my - 6, cx, my - 12); x.closePath(); x.fill(); x.stroke(); } }
+  // v8.8 face accessories: monocle (right eye, gold rim + chain), pipe (mouth corner), earrings (pearls at the cheek edge)
+  if (spec.monocle) { const mx = S / 2 + ex, mc = spec.monocleC || '#d9a93a'; x.fillStyle = 'rgba(200,230,255,.18)'; x.beginPath(); x.arc(mx, ey, 44, 0, 7); x.fill(); x.strokeStyle = ink; x.lineWidth = 16; x.stroke(); x.strokeStyle = mc; x.lineWidth = 8; x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 6; x.beginPath(); x.arc(mx, ey, 30, 3.6, 4.4); x.stroke(); x.strokeStyle = mc; x.lineWidth = 5; x.beginPath(); x.moveTo(mx + 40, ey + 18); x.bezierCurveTo(mx + 70, ey + 90, mx + 40, ey + 150, mx + 66, S); x.stroke(); }
+  if (spec.pipe) { const px = cx + 34, py = my + 6, pc = spec.pipeC || '#5a3420'; x.strokeStyle = ink; x.lineWidth = 16; x.beginPath(); x.moveTo(px - 6, py); x.lineTo(px + 62, py + 26); x.stroke(); x.strokeStyle = pc; x.lineWidth = 8; x.stroke();
+    x.fillStyle = pc; x.strokeStyle = ink; x.lineWidth = 10; x.beginPath(); x.moveTo(px + 56, py + 4); x.lineTo(px + 96, py + 4); x.quadraticCurveTo(px + 96, py + 56, px + 76, py + 56); x.quadraticCurveTo(px + 56, py + 56, px + 56, py + 4); x.closePath(); x.fill(); x.stroke(); }
+  if (spec.earrings) for (const s of [-1, 1]) { x.fillStyle = spec.earrings; x.strokeStyle = ink; x.lineWidth = 6; x.beginPath(); x.arc(S / 2 + s * S * .43, ey + 70, 15, 0, 7); x.fill(); x.stroke(); }
 }
 function faceTexFor(spec, exName, blink, talk, look) {
   const e = exOf(exName); const tq = typeof talk === 'string' ? talk : talk > .66 ? 2 : talk > .33 ? 1 : 0;
@@ -201,6 +247,7 @@ const OL = .0095; // hull outline thickness for characters
 export function makeChar(spec) { // v2: stick figure: white ball head, bean torso, black stick limbs
   spec = { shirt: '#2f5597', hatC: '#2b3a6b', s: .56, belly: 1, ...spec };
   const g = group(); g.userData.spec = spec; g.scale.setScalar(spec.s);
+  const BD = buildOf(spec), ALc = AL * BD.armL, LLc = LL * BD.legL;   // v9.5 body type: limb lengths / thickness / hand + foot size
   const F = { grad: GRAD_2, ol: OL };
   const shirtM = spec.stripe ? toon('#ffffff', { map: stripeTex(spec.shirt, spec.stripe), ...F }) : toon(spec.shirt, F);
   const inkM = toon(spec.limbC || '#262338', { grad: GRAD_FLAT, ol: OL });
@@ -236,45 +283,84 @@ export function makeChar(spec) { // v2: stick figure: white ball head, bean tors
   const slvM = WR && WR.sleeve ? wm(WR.sleeve) : null, cufM = WR && (WR.cuff || WR.sleeve) ? wm(WR.cuff || WR.sleeve) : null, pnM = WR && WR.pants ? wm(WR.pants) : null, btM = WR && (WR.boot || WR.pants) ? wm(WR.boot || WR.pants) : null;
   if (WR) { spec = { ...spec, whiteHands: !WR.glove, glove: WR.glove || spec.glove, shoe: WR.shoe || spec.shoe || '#3a2c24' }; }
   // v4.2 model: thicker rubber-hose limbs with round joints, cartoon gloves (thumb + cuff) and rounded shoes. spec.classic = old hair-thin sticks
-  const CL = !!spec.classic, rA = CL ? .007 : (spec.limbW || ST_.limbW || 1) * .018, rL = CL ? .008 : (spec.limbW || ST_.limbW || 1) * .022;
+  const CL = !!spec.classic, rA = CL ? .007 : (spec.limbW || ST_.limbW || 1) * .018 * BD.limbW, rL = CL ? .008 : (spec.limbW || ST_.limbW || 1) * .022 * BD.limbW;
   // v4.8 hybrid: ink dot hands + ink feet (pirate refs); spec.whiteHands = bare white hands, spec.glove / spec.shoe dress them
   const W_ = spec.whiteHands, skin = spec.glove || (W_ ? spec.skin || '#f7f2e8' : '#231a28'), gloveM = W_ || spec.glove ? toon(skin, { grad: GRAD_FLAT, ol: OL * .8, emissive: skin, ei: .42 }) : inkM, shoeM = spec.shoe ? toon(spec.shoe, { grad: GRAD_2, ol: OL * .8 }) : W_ ? toon(skin, { grad: GRAD_2, ol: OL * .8, emissive: skin, ei: .42 }) : inkM, soleM = toon(spec.sole || '#e9e1d4', { grad: GRAD_FLAT, ol: OL * .6 }); // v4.5 default: bare hands + plain oval feet (spec.glove / spec.shoe / spec.cuff / spec.sole to dress them)
-  const arm = (s) => { const up = group({ parent: torso }), fo = group({ parent: torso }); if (slvM) { tube(AL, WR.armR || .042, up, slvM); tube(AL, (WR.armR || .042) * (WR.cuff && WR.cuff !== WR.sleeve ? .8 : .96), fo, cufM); } else { tube(AL, rA, up); tube(AL, rA, fo); } // v4.19 even-width arms (no taper)
-    let hand; if (CL) hand = mesh(new THREE.SphereGeometry(.032, 12, 10), inkM, { p: [0, -AL, 0], parent: fo });
-    else { hand = group({ p: [0, -AL - .02, 0], parent: fo }); mesh(new THREE.SphereGeometry(W_ || spec.glove ? (WR ? .046 : .058) : (ST_.handR || .042), 16, 12), gloveM, { s: W_ || spec.glove ? [1, 1.12, .78] : [1, 1, 1], parent: hand });
+  const arm = (s) => { const up = group({ parent: torso }), fo = group({ parent: torso }); if (slvM) { tube(ALc, WR.armR || .042, up, slvM); tube(ALc, (WR.armR || .042) * (WR.cuff && WR.cuff !== WR.sleeve ? .8 : .96), fo, cufM); } else { tube(ALc, rA, up); tube(ALc, rA, fo); } // v4.19 even-width arms (no taper)
+    let hand; if (CL) hand = mesh(new THREE.SphereGeometry(.032, 12, 10), inkM, { p: [0, -ALc, 0], parent: fo });
+    else { hand = group({ p: [0, -ALc - .02, 0], parent: fo }); mesh(new THREE.SphereGeometry(W_ || spec.glove ? (WR ? .046 : .058) : (ST_.handR || .042), 16, 12), gloveM, { s: W_ || spec.glove ? [1, 1.12, .78] : [1, 1, 1], parent: hand });
       if (W_ || spec.glove) mesh(new THREE.SphereGeometry(.022, 10, 8), gloveM, { p: [s * -.045, .018, .02], s: [1, 1.5, 1], r: [0, 0, s * 35], parent: hand });
       if (spec.cuff) mesh(new THREE.CylinderGeometry(.04, .036, .03, 14), gloveM, { p: [0, .052, 0], parent: hand }); }
-    let open = null; if (!CL) { open = group({ p: [0, -AL - .02, 0], parent: fo }); open.visible = false; // v4.3 open hand: palm + 4 spread fingers + thumb
+    let open = null; if (!CL) { open = group({ p: [0, -ALc - .02, 0], parent: fo }); open.visible = false; // v4.3 open hand: palm + 4 spread fingers + thumb
       mesh(new THREE.SphereGeometry(.05, 14, 10), gloveM, { s: [1.05, 1, .6], parent: open }); if (spec.cuff) mesh(new THREE.CylinderGeometry(.04, .036, .03, 14), gloveM, { p: [0, .05, 0], parent: open });
-      for (let i = 0; i < 4; i++) { const a = (-.5 + i / 3) * 1.05; mesh(new THREE.CapsuleGeometry(.014, .05, 3, 8), gloveM, { p: [Math.sin(a) * .06, -.055 - Math.cos(a) * .02, 0], r: [0, 0, a * 57], parent: open }); }
-      mesh(new THREE.CapsuleGeometry(.015, .04, 3, 8), gloveM, { p: [s * -.06, -.005, .01], r: [0, 0, s * 70], parent: open }); }
+      open.userData.fingers = []; for (let i = 0; i < 4; i++) { const a = (-.5 + i / 3) * 1.05, kn = group({ p: [Math.sin(a) * .021, -.055 + Math.cos(a) * .019, 0], r: [0, 0, a * 57], parent: open });   // v9.4 knuckle pivot (same rest look)
+        mesh(new THREE.CapsuleGeometry(.014, .05, 3, 8), gloveM, { p: [0, -.039, 0], parent: kn }); kn.userData.a = a; open.userData.fingers.push(kn); }
+      open.userData.thumb = mesh(new THREE.CapsuleGeometry(.015, .04, 3, 8), gloveM, { p: [s * -.06, -.005, .01], r: [0, 0, s * 70], parent: open }); }
+    hand.scale.multiplyScalar(BD.hand); if (open) open.scale.multiplyScalar(BD.hand);
     return { up, fo, hand, open, S: new THREE.Vector3(s * .22, .72, 0) }; };
-  const leg = (s) => { const up = group({ parent: hips }), fo = group({ parent: hips }); if (pnM) { if ((spec.long || 1) < 1.3) { tube(LL, WR.legR || .05, up, pnM); tube(LL, (WR.legR || .05) * .94, fo, btM); } } else { tube(LL, rL, up); tube(LL, rL, fo); } // long gown/robe: legs stay hidden, only the shoes peek out; v4.19 even-width legs (a tapered shin read as a pointy stake)
-    let shoe; if (CL) shoe = mesh(new THREE.SphereGeometry(.045, 12, 8), inkM, { p: [0, -LL, .04], s: [.85, .55, 1.6], parent: fo });
-    else { shoe = group({ p: [0, -LL - .005, .045], parent: fo }); shoe.scale.setScalar(ST_.footK || 1); mesh(new THREE.SphereGeometry(.07, 16, 10), shoeM, { p: [0, .028, .03], s: [1.12, .72, 1.6], parent: shoe }); // v4.19 rounder shoe that reads as an oval from the front
+  const leg = (s) => { const up = group({ parent: hips }), fo = group({ parent: hips }); if (pnM) { if ((spec.long || 1) < 1.3) { tube(LLc, WR.legR || .05, up, pnM); tube(LLc, (WR.legR || .05) * .94, fo, btM); } } else { tube(LLc, rL, up); tube(LLc, rL, fo); } // long gown/robe: legs stay hidden, only the shoes peek out; v4.19 even-width legs (a tapered shin read as a pointy stake)
+    let shoe; if (CL) shoe = mesh(new THREE.SphereGeometry(.045, 12, 8), inkM, { p: [0, -LLc, .04], s: [.85, .55, 1.6], parent: fo });
+    else { shoe = group({ p: [0, -LLc - .005, .045], parent: fo }); shoe.scale.setScalar((ST_.footK || 1) * BD.foot); mesh(new THREE.SphereGeometry(.07, 16, 10), shoeM, { p: [0, .028, .03], s: [1.12, .72, 1.6], parent: shoe }); // v4.19 rounder shoe that reads as an oval from the front
       if (spec.sole || spec.shoe) mesh(new THREE.CylinderGeometry(.068, .068, .02, 16), soleM, { p: [0, -.036, .025], s: [.95, 1, 1.85], parent: shoe }); }
     return { up, fo, shoe, S: new THREE.Vector3(s * .11, 0, 0) }; };
   const sweat = group({ parent: hc }); sweat.visible = false; { const dm = toon('#bfe6ff', { grad: GRAD_FLAT, ol: .006 }); mesh(new THREE.SphereGeometry(.06, 12, 8), dm, { parent: sweat }); mesh(new THREE.ConeGeometry(.052, .1, 12), dm, { p: [0, .07, 0], parent: sweat }); sweat.position.set(HR * .8, HR * .45, HR * .4); }
   { const sm_ = new THREE.MeshBasicMaterial({ color: 0x0c0a18, transparent: true, opacity: .26, depthWrite: false }); noOutline(sm_); sm_.userData.noInk = true; // v4.11 soft contact shadow (refs)
     const blob = new THREE.Mesh(new THREE.CircleGeometry(.28, 28), sm_); blob.rotation.x = -Math.PI / 2; blob.position.y = .006; blob.scale.set(1, .62, 1); blob.renderOrder = -1; blob.castShadow = blob.receiveShadow = false; blob.userData.noInk = true; g.add(blob); g.userData.blob = blob; }
   const C = { g, spec, hips, torso, head, hc, face, faceM, hat, sweat, aL: arm(-1), aR: arm(1), lL: leg(-1), lR: leg(1), HR, props: group({ parent: torso }) };
-  CHARS[spec.id] = C; return C;
+  C.ALc = ALc; C.LLc = LLc; C.BD = BD; CHARS[spec.id] = C; return C;
 }
 // v4.9 body styles (set window.CHAR_STYLE before main.js loads, or project.json -> style): 'pirate' (default, from the pirate refs: bean body
 //   ~1.25 heads, thin stick legs ~1 head, arms to the hips) | 'chibi' (2.5-head sheet: pear body, legs half a head)
 export const STYLE = (globalThis.CHAR_STYLE || 'pirate');
 const ST_ = { pirate: { LEG: .96, AL: .36, LL: .5, body: { w: 1.0, h: 1.4, top: 1.0, bottom: 1.0, head: 1.0, flat: true }, capsule: { w: .64, bottom: .8 }, sh: [.2, .98], rest: .26, limbW: .58, handR: .03, footK: .9, limbNoOutline: true },
   chibi: { LEG: .42, AL: .28, LL: .225, body: { w: .86, h: .9, top: .7, bottom: 1.1, head: 1.14 }, sh: [.17, .7], rest: .32 } }[STYLE] || {};
-export const LEG = ST_.LEG ?? .6, AL = ST_.AL ?? .34, LL = ST_.LL ?? .32, LK = Math.max(1, LEG / .6) * .85; // v3: longer but hair-thin limbs // v2: short chubby figures like the ref (about 3 heads tall)
+export const LEG = ST_.LEG ?? .6, AL = ST_.AL ?? .34, LL = ST_.LL ?? .32, LK = Math.max(1, LEG / .6) * .85;
+// v9.3 HYBRID ELASTIC CARTOON (src/elastic.js, reference/MOTION_STANDARD.md): ELASTIC.k = project dial 0..1 (project.json motion.elastic;
+// 0 = the v9.2 look, unchanged). It lets limbs stretch toward far targets (rubber hose, up to ELASTIC.reach x the limb) and adds
+// squash/stretch from vertical speed. Pose fields handS / footS / headSq / stretch work at any dial (explicit = always on).
+export const ELASTIC = { k: 0, reach: .45, hose: 0 };   // v9.4 hose: rubber-hose limb curve 0..1 (project.json motion.hose; default 1 when elastic > 0)
+// v9.4 dangle(C, obj, { mass, side }): ears / tails / bags / charms swing against the body's travel and settle (pure per frame)
+export function dangle(C, obj, o = {}) { (C._dg || (C._dg = [])).push({ obj, m: o.mass ?? 1, q0: obj.quaternion.clone(), side: o.side ?? 1 }); return obj; } // v3: longer but hair-thin limbs // v2: short chubby figures like the ref (about 3 heads tall)
 // ---- IK ----
+// v9.4 RUBBER-HOSE LIMB: one smooth tube from the shoulder/hip through the IK elbow/knee to the hand/foot (no corner), thinner
+// as it stretches, optional corkscrew (limb.spiral = turns). limb.hoseK 0..1 = how far the curve bends through the elbow (0 = two
+// straight bones as before). Built lazily from the limb's own upper tube (same material + radius); limbs without tubes skip it.
+const HSEG = 18, HRAD = 8, _hv = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+function hoseOf(limb) { if (limb.hose !== undefined) return limb.hose; const ut = limb.up.children[0];
+  if (!ut || !ut.geometry || !ut.geometry.parameters || ut.geometry.parameters.radius == null) return (limb.hose = null);
+  const g = new THREE.BufferGeometry(), n = (HSEG + 1) * (HRAD + 1), idx = [];
+  for (let i = 0; i < HSEG; i++) for (let j = 0; j < HRAD; j++) { const a = i * (HRAD + 1) + j, b = a + HRAD + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  g.setIndex(idx); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  const m = new THREE.Mesh(g, ut.material); m.frustumCulled = false; m.visible = false; m.castShadow = ut.castShadow; m.receiveShadow = ut.receiveShadow; m.userData = { ...ut.userData };
+  limb.up.parent.add(m); limb.tubes = [ut, limb.fo.children[0]].filter(t => t && t.geometry && t.geometry.type === 'CapsuleGeometry'); limb.hr = ut.geometry.parameters.radius; return (limb.hose = m); }
+function bendHose(limb, S, E, T, k) { const h = limb.hoseK || 0; if (!h && !limb.hose) return; const m = hoseOf(limb); if (!m) return;
+  m.visible = h > 0; for (const t of limb.tubes) t.visible = !(h > 0); if (!(h > 0)) return;
+  const [mid, Q, C, Tg, N, B] = _hv; mid.copy(S).add(T).multiplyScalar(.5); Q.copy(E).multiplyScalar(2).sub(mid).sub(mid).multiplyScalar(h).add(mid);   // control: through the elbow at h = 1
+  const r = limb.hr / Math.sqrt(k), sp = limb.spiral || 0, L = S.distanceTo(T), P = m.geometry.attributes.position.array, NA = m.geometry.attributes.normal.array;
+  let has = false;
+  for (let i = 0; i <= HSEG; i++) { const u = i / HSEG, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
+    C.set(a * S.x + b * Q.x + c * T.x, a * S.y + b * Q.y + c * T.y, a * S.z + b * Q.z + c * T.z);
+    Tg.set(2 * (1 - u) * (Q.x - S.x) + 2 * u * (T.x - Q.x), 2 * (1 - u) * (Q.y - S.y) + 2 * u * (T.y - Q.y), 2 * (1 - u) * (Q.z - S.z) + 2 * u * (T.z - Q.z)).normalize();
+    if (!has) { N.set(Math.abs(Tg.x) < .9 ? 1 : 0, Math.abs(Tg.x) < .9 ? 0 : 1, 0); has = true; }
+    N.addScaledVector(Tg, -N.dot(Tg)).normalize(); B.crossVectors(Tg, N);                                         // parallel transport: no twisting of the rings
+    if (sp) { const am = L * .09 * Math.sin(Math.PI * u), ph = 2 * Math.PI * sp * u; C.addScaledVector(N, Math.cos(ph) * am).addScaledVector(B, Math.sin(ph) * am); }
+    for (let j = 0; j <= HRAD; j++) { const an = 2 * Math.PI * j / HRAD, cx = Math.cos(an), sx = Math.sin(an), o = (i * (HRAD + 1) + j) * 3;
+      const nx = N.x * cx + B.x * sx, ny = N.y * cx + B.y * sx, nz = N.z * cx + B.z * sx; NA[o] = nx; NA[o + 1] = ny; NA[o + 2] = nz; P[o] = C.x + nx * r; P[o + 1] = C.y + ny * r; P[o + 2] = C.z + nz * r; } }
+  m.geometry.attributes.position.needsUpdate = true; m.geometry.attributes.normal.needsUpdate = true; m.geometry.computeBoundingSphere(); }
+
 const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), DOWN = new THREE.Vector3(0, -1, 0);
-function ik(limb, T, L1, L2, pole) {
-  const S = limb.S; const d = _v.copy(T).sub(S); let len = d.length(); const dir = d.clone().normalize(); len = clamp(len, .02, L1 + L2 - .002);
+function ik(limb, T, L1, L2, pole, sx = 0) {
+  const S = limb.S; const d = _v.copy(T).sub(S); let len = d.length(); const dir = d.clone().normalize();
+  const rr = len / (L1 + L2 - .002), k = sx > 0 && rr > 1.05 ? clamp(1 + (rr - 1.05), 1, 1 + sx) : 1; L1 *= k; L2 *= k; limb.k = k;   // 5 % dead zone: a straight resting arm never stretches len = clamp(len, .02, L1 + L2 - .002);   // v9.3 rubber hose: a target past reach stretches the limb
   const a = (L1 * L1 - L2 * L2 + len * len) / (2 * len), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
   const p = new THREE.Vector3(...pole); p.sub(dir.clone().multiplyScalar(p.dot(dir))).normalize();
   const E = S.clone().addScaledVector(dir, a).addScaledVector(p, h); const Tc = S.clone().addScaledVector(dir, len);
   limb.up.position.copy(S); limb.up.quaternion.setFromUnitVectors(DOWN, E.clone().sub(S).normalize());
   limb.fo.position.copy(E); limb.fo.quaternion.setFromUnitVectors(DOWN, Tc.clone().sub(E).normalize());
+  bendHose(limb, S, E, Tc, k);
+  const t = 1 / Math.sqrt(k), es = limb.es ?? 1, ex = es[0] ?? es, ey = es[1] ?? es, ez = es[2] ?? es; limb.up.scale.set(t, k, t); limb.fo.scale.set(t, k, t);   // v9.3 thinner as it stretches (volume kept)
+  for (const e of [limb.hand, limb.open, limb.shoe]) if (e) { const b = e.userData.s0 ?? (e.userData.s0 = e.scale.x); e.scale.set(b * ex / t, b * ey / k, b * ez / t); }   // hand / shoe keep their shape x P.handS / P.footS
   return Tc;
 }
 export function toTorso(C, wv) { let r = C.g; while (r.parent) r = r.parent; r.updateMatrixWorld(); return C.torso.worldToLocal(wv.clone()); }
@@ -314,18 +400,19 @@ const seedOf = (C) => C._sd ?? (C._sd = [...(C.spec.id || 'x')].reduce((a, c) =>
 export function pose(C, P = {}) {
   const g = C.g, s = C.spec.s; if (P.p) g.position.set(...P.p); g.rotation.set(P.rx ? P.rx * D2R : 0, (P.ry || 0) * D2R, P.rz ? P.rz * D2R : 0);
   g.visible = P.visible ?? true;
-  const w = P.walk; let hy = P.sit ? .04 + (P.hipY || 0) : LEG + (P.hipY || 0); if (w) hy += w.run ? (-.09 + (.5 - .5 * Math.cos(2 * w.ph + 1.2)) * .06) * w.run : (.5 - .5 * Math.cos(2 * w.ph)) * .035 - .02; // v4.1: two bobs per cycle, a touch of knee bend (run: deep crouch + flight bob)
+  const w = P.walk; const LGc = LEG * (C.BD ? C.BD.legL : 1); let hy = P.sit ? .04 + (P.hipY || 0) : LGc + (P.hipY || 0); if (w) hy += w.run ? (-.09 + (.5 - .5 * Math.cos(2 * w.ph + 1.2)) * .06) * w.run : (.5 - .5 * Math.cos(2 * w.ph)) * .035 - .02; // v4.1: two bobs per cycle, a touch of knee bend (run: deep crouch + flight bob)
   // v7.5 continuous sit (P.sitK 0..1, from acting.js sitMove): p stays ON THE FLOOR in front of the seat, the feet stay planted,
   // the hips travel back (.47 * s) and down onto a seat of height P.seat (world units, default .45) behind p.
   const SK_ = P.sitK != null && !P.sit && !w ? Math.max(0, Math.min(1, P.sitK)) : null, SB_ = .47;
-  if (SK_ != null) hy = LEG + ((P.seat ?? .45) / s + .04 - LEG) * SK_ + (P.hipY || 0);
+  if (SK_ != null) hy = LGc + ((P.seat ?? .45) / s + .04 - LGc) * SK_ + (P.hipY || 0);
   C.hips.position.set(0, hy, SK_ != null ? -SB_ * SK_ : 0); C.hips.rotation.set(0, 0, 0);
-  C.torso.rotation.set((P.lean || 0) * D2R, (P.twist || 0) * D2R, (P.side || 0) * D2R, 'YXZ');
+  C.torso.rotation.set(((P.lean || 0) + (C.BD ? C.BD.lean : 0)) * D2R, (P.twist || 0) * D2R, (P.side || 0) * D2R, 'YXZ');
   const hd = P.head || [0, 0, 0]; C.head.rotation.set(hd[0] * D2R, hd[1] * D2R, hd[2] * D2R, 'YXZ');
   if (w && !P.still) { const ph = w.ph, k = Math.min(1, (w.stride ?? .22) / .22); // hips twist with the stride, body rocks side to side, head stays steady and lags the bob
     const tw = w.run ? Math.sin(ph) * .2 * k : Math.cos(ph) * .14 * k; C.torso.rotation.y += tw; C.torso.rotation.z += (w.run ? 1 : -1) * Math.sin(ph) * .045 * k; // v7.5 walk: shoulders counter the forward foot at heel strike, weight rocks over the planted foot C.torso.rotation.x += (w.run ? .24 * w.run : .06 * k);
     C.head.rotation.y -= tw * .7; C.head.rotation.x += Math.sin(2 * ph - .7) * .035 * k; }
   let fL = P.fL, fR = P.fR;
+  if (fL && !P.sit && SK_ == null && LGc !== LEG) { const dL = LGc - LEG; fL = [fL[0], fL[1] - dL, fL[2]]; if (fR) fR = [fR[0], fR[1] - dL, fR[2]]; }   // v9.5 foot targets made for the standard leg stay on the ground
   if (!fL && SK_ != null) { const fz_ = .03 + SB_ * SK_; fL = [-.13 - .01 * SK_, -hy + .03, fz_]; fR = [.13 + .01 * SK_, -hy + .03, fz_]; }
   if (!fL) { if (P.sit) { const sh = (P.seat ?? .45) / s; fL = [-.14, -sh + .03, .5]; fR = [.14, -sh + .03, .5]; }
     else if (w && w.run) { const st = (w.stride ?? .3) * w.run * LK, ft = (a) => { const sw = Math.cos(a); // v4.3 run (model sheet 11-20): bent knees, back foot kicks high, front foot reaches
@@ -337,7 +424,12 @@ export function pose(C, P = {}) {
       const fz = (u) => { u = ((u % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return u < Math.PI ? Math.cos(u) : -1 + 2 * (u - Math.PI) / Math.PI; };
       fL = [-.12, -hy + .03 + lift(Math.sin(w.ph)), -fz(w.ph) * st]; fR = [.12, -hy + .03 + lift(-Math.sin(w.ph)), -fz(w.ph + Math.PI) * st]; } // v7.5 sign fix: +z is forward, the lifted foot now swings FORWARD (it used to moonwalk)
     else { fL = [-.13, -hy + .03, .03]; fR = [.13, -hy + .03, .03]; } }
-  ik(C.lL, new THREE.Vector3(...fL), LL, LL, [0, 0, 1]); ik(C.lR, new THREE.Vector3(...fR), LL, LL, [0, 0, 1]);
+  { const E_ = ELASTIC.k * (C.spec.move?.exag ?? 1), es = (v, i) => v == null ? 1 : typeof v === 'number' ? v : v.length === 2 ? v[i] : v;   // v9.3 elastic state for this frame
+    C._sx = ELASTIC.reach * clamp(P.stretch ?? E_, 0, 1.5); C.aL.es = es(P.handS, 0); C.aR.es = es(P.handS, 1); C.lL.es = es(P.footS, 0); C.lR.es = es(P.footS, 1); C.hsq = clamp((P.headSq || 0) + (E_ > 0 && typeof P.talk === 'number' && P.talk > .66 ? .025 * E_ : 0), -.4, .5);
+    const hk = P.hose ?? ELASTIC.hose, spv = P.spiral, sp4 = spv == null ? [0, 0, 0, 0] : typeof spv === 'number' ? [spv, spv, 0, 0] : spv;   // v9.4 rubber-hose curve + corkscrew [armL, armR, legL, legR]
+    [C.aL, C.aR, C.lL, C.lR].forEach((L_, i) => { L_.hoseK = hk; L_.spiral = sp4[i] || 0; });
+    C.bend = P.bend || 0; C.sCurve = P.sCurve || 0; C.ripple = P.ripple || 0; }   // v9.4 body sprite: C-bend, S-curve, ripple
+  ik(C.lL, new THREE.Vector3(...fL), C.LLc, C.LLc, [0, 0, 1], C._sx); ik(C.lR, new THREE.Vector3(...fR), C.LLc, C.LLc, [0, 0, 1], C._sx);
   const sw = w ? -Math.cos(w.ph - .35) * .16 * Math.min(1.4, (w.stride ?? .22) / .22) : 0; // arms trail the legs slightly
   const live = ANIM.on && !P.still && (P.visible ?? true), t = ANIM.t, sd = seedOf(C), tk = P.talk || 0, A = ANIM.k;
   let gR = [0, 0, 0], gL = [0, 0, 0], hd2 = [0, 0, 0];
@@ -355,7 +447,8 @@ export function pose(C, P = {}) {
   if (live) { const k = (P.hR || P.hL) ? .45 : 1; hR.x += gR[0] * k; hR.y += gR[1] * k; hR.z += gR[2] * k; hL.x += gL[0] * k; hL.y += gL[1] * k; hL.z += gL[2] * k;
     const dr = .012 * A; hR.y += dr * Math.sin(t * 2.3 + sd + .6); hL.y += dr * Math.sin(t * 2.3 + sd + 1.1);
     if (!P.hR && !w) hR.z += .018 * A * Math.sin(t * 1.15 + sd); if (!P.hL && !w) hL.z += .018 * A * Math.sin(t * 1.15 + sd + 2.1); } // v4.22 resting arms sway a little, never frozen
-  C.handL = ik(C.aL, hL, AL, AL, P.pL || [-.3, -.45, -.85]); C.handR = ik(C.aR, hR, AL, AL, P.pR || [.3, -.45, -.85]); // v4.19 elbows bend down/back like a real arm, not out sideways
+  if (C.BD && C.BD.type) { const B_ = C.BD, wk = 1 + (B_.w * Math.max(B_.top, B_.bottom, (B_.top + B_.bottom) / 2 + B_.belly * 2.2) - 1) * .85; hL.x *= wk; hR.x *= wk; }   // v9.5 hands hang outside a wide body
+  C.handL = ik(C.aL, hL, C.ALc, C.ALc, P.pL || [-.3, -.45, -.85], C._sx); C.handR = ik(C.aR, hR, C.ALc, C.ALc, P.pR || [.3, -.45, -.85], C._sx); // v4.19 elbows bend down/back like a real arm, not out sideways
   { // v7.5 turn blink (animation rule: a character blinks as a fast head/body turn starts; it also hides the view swap)
     const T_ = ANIM.t || 0, yw = (P.ry || 0) * D2R + C.torso.rotation.y + C.head.rotation.y, dt_ = T_ - (C._hyT ?? -9);
     if (dt_ > 0 && dt_ < .1 && Math.abs(yw - C._hy) / dt_ > 3 && T_ > (C._tbEnd ?? -9) + .35) C._tbEnd = T_ + .1;
@@ -364,7 +457,10 @@ export function pose(C, P = {}) {
   C.walkPh = w && !P.still ? w.ph * Math.min(1, (w.stride ?? .22) / .22) : null;
   if (C.is2D) C.f2 = [P.ex || 'neutral', !!bl, P.talk || 0, P.look, P.eyeC || ''];
   else { const tex = faceTexFor(C.spec, P.ex || 'neutral', !!P.blink, P.talk || 0, P.look); if (C.faceM.map !== tex) { C.faceM.map = tex; C.faceM.needsUpdate = true; } }
-  for (const [L_, k] of [[C.aL, 'L'], [C.aR, 'R']]) if (L_.open) { const o = P.open === true || P.open === k; L_.open.visible = o; L_.hand.visible = !o; }
+  for (const [L_, k] of [[C.aL, 'L'], [C.aR, 'R']]) if (L_.open) { const o = P.open === true || P.open === k; L_.open.visible = o; L_.hand.visible = !o;
+    const F = P.fingers ? (P.fingers[k] || P.fingers) : null, fu = L_.open.userData;   // v9.4 fingers { curl 0..1, spread 0..1, len (1 = normal) } or { L: {...}, R: {...} }
+    if (fu.fingers && (F || fu.bent)) { const cu = F ? F.curl || 0 : 0, spd = F ? F.spread || 0 : 0, ln = F ? F.len ?? 1 : 1;
+      fu.fingers.forEach((kn, i) => { kn.rotation.set(-cu * 1.5 * (1 + .12 * i), 0, kn.userData.a * (1 + spd * .7)); kn.scale.set(1, ln, 1); }); if (fu.thumb) fu.thumb.scale.set(1, 1 + (ln - 1) * .6, 1); fu.bent = !!F; } }
   { const bl = g.userData.blob; if (bl) { const lift = P.groundY !== undefined && P.p ? (P.p[1] - P.groundY) / s : 0; bl.position.y = .006 - lift; const k = Math.max(.35, 1 - lift * .9); bl.scale.set(k, .62 * k, 1); bl.visible = !P.noShadow; } }
   C._hold = P.hold || null; // v4.4 { R: { obj, off: [x,y,z], rot: [deg x,y,z] }, L: {...} } -> attached to the (smoothed) hand after posing
   C.sweat.visible = !!P.sweat; C.pop = P.pop || 0; C.sq = (P.squash || 0) + (w && w.heavy ? -.09 * w.heavy * Math.pow(Math.max(0, Math.cos(2 * w.ph)), 6) : 0); C.smear = P.smear || null;
@@ -379,14 +475,14 @@ function recPose(C, fL, fR, hL, hR, P) {
   const v = [...fL, ...fR, hL.x, hL.y, hL.z, hR.x, hR.y, hR.z, C.head.rotation.x, C.head.rotation.y, C.head.rotation.z, C.torso.rotation.x, C.torso.rotation.y, C.torso.rotation.z, C.hips.position.y];
   const root = g.getWorldPosition(new THREE.Vector3());
   (C._roots || (C._roots = [])).push(root.clone());
-  (C._trail || (C._trail = [])).push([C.aL.fo.localToWorld(new THREE.Vector3(0, -AL, 0)), C.aR.fo.localToWorld(new THREE.Vector3(0, -AL, 0)), C.lL.fo.localToWorld(new THREE.Vector3(0, -LL, 0)), C.lR.fo.localToWorld(new THREE.Vector3(0, -LL, 0))]);
+  (C._trail || (C._trail = [])).push([C.aL.fo.localToWorld(new THREE.Vector3(0, -C.ALc, 0)), C.aR.fo.localToWorld(new THREE.Vector3(0, -C.ALc, 0)), C.lL.fo.localToWorld(new THREE.Vector3(0, -C.LLc, 0)), C.lR.fo.localToWorld(new THREE.Vector3(0, -C.LLc, 0))]);
   if (!C._acc) C._acc = { v: v.map(x => x * w), w, root, P };
   else if (C._acc.root.distanceTo(root) < .35 * C.spec.s / .6 && C._acc.vis === (P.visible ?? true)) { C._acc.v.forEach((_, i) => { C._acc.v[i] += v[i] * w; }); C._acc.w += w; C._acc.root = root; C._acc.P = P; }
   else { C._acc = { v: v.map(x => x * w), w, root, P }; } // teleported / reappeared: restart (no smear across jumps)
   C._acc.vis = P.visible ?? true;
 }
 export function applySmooth(C) {
-  C.hw = 0; C.hb = 0; const A = C._acc; C._acc = null; if (!A || A.w <= 1.01 * ANIM.wFinal || !C.g.visible || A.P.fast) { C._roots = []; return; } const v = A.v.map(x => x / A.w), P = A.P; // P.fast: snappy actions skip smoothing (hands stay on props)
+  C.hw = 0; C.hb = 0; for (const d of (C._dg || [])) d.obj.quaternion.copy(d.q0); const A = C._acc; C._acc = null; if (!A || A.w <= 1.01 * ANIM.wFinal || !C.g.visible || A.P.fast) { C._roots = []; return; } const v = A.v.map(x => x / A.w), P = A.P; // P.fast: snappy actions skip smoothing (hands stay on props)
   C.head.rotation.set(v[12], v[13], v[14], 'YXZ'); C.torso.rotation.set(v[15], v[16], v[17], 'YXZ'); C.hips.position.y = v[18];
   const R = C._roots || []; C._roots = [];
   if (R.length >= 4 && !P.still && ANIM.on) { // v4.1 momentum: lean into the travel direction, head + body lag on starts/stops (follow-through)
@@ -395,9 +491,11 @@ export function applySmooth(C) {
     const lv = vel.applyQuaternion(inv).divideScalar(sc), la = acc.applyQuaternion(inv).divideScalar(sc);
     if (lv.length() < 40) { const fwd = clamp(lv.z, -6, 6), side = clamp(lv.x, -6, 6), af = clamp(la.z, -60, 60), as = clamp(la.x, -60, 60);
       C.torso.rotation.x += .035 * fwd - .0035 * af; C.torso.rotation.z -= .03 * side - .003 * as; C.head.rotation.x -= .005 * af; C.head.rotation.z += .004 * as;
-      C.hw = clamp(-.0045 * as - .02 * side, -.3, .3); C.hb = clamp(-.0012 * la.y, -.08, .08); } } // v4.13 head (+ hat/headband) lags and wobbles on starts/stops/turns
-  ik(C.lL, new THREE.Vector3(v[0], v[1], v[2]), LL, LL, [0, 0, 1]); ik(C.lR, new THREE.Vector3(v[3], v[4], v[5]), LL, LL, [0, 0, 1]);
-  C.handL = ik(C.aL, new THREE.Vector3(v[6], v[7], v[8]), AL, AL, P.pL || [-.6, -.3, -.7]); C.handR = ik(C.aR, new THREE.Vector3(v[9], v[10], v[11]), AL, AL, P.pR || [.6, -.3, -.7]);
+      C.hw = clamp(-.0045 * as - .02 * side, -.3, .3); C.hb = clamp(-.0012 * la.y, -.08, .08);
+      const E_ = ELASTIC.k * (C.spec.move?.exag ?? 1); if (E_ > 0) C.sq = (C.sq || 0) + E_ * (1 - Math.min(1, Math.abs(P.squash || 0) / .15)) * (Math.min(.2, .05 * Math.abs(lv.y)) - Math.min(.22, .0022 * Math.max(0, la.y)));   // a module's own squash wins (no double count)
+      for (const d of (C._dg || [])) { const sw = (v, a) => clamp(-(.09 * v + .006 * a) * d.m, -.9, .9); d.obj.quaternion.copy(d.q0).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(sw(fwd, af), 0, -sw(side, as) * d.side))); } } }   // v9.4 danglers   // v9.3 cartoon physics: stretch along fast vertical travel, squash when a fall is stopped // v4.13 head (+ hat/headband) lags and wobbles on starts/stops/turns
+  ik(C.lL, new THREE.Vector3(v[0], v[1], v[2]), C.LLc, C.LLc, [0, 0, 1], C._sx); ik(C.lR, new THREE.Vector3(v[3], v[4], v[5]), C.LLc, C.LLc, [0, 0, 1], C._sx);
+  C.handL = ik(C.aL, new THREE.Vector3(v[6], v[7], v[8]), C.ALc, C.ALc, P.pL || [-.6, -.3, -.7], C._sx); C.handR = ik(C.aR, new THREE.Vector3(v[9], v[10], v[11]), C.ALc, C.ALc, P.pR || [.6, -.3, -.7], C._sx);
 }
 // ================= v4 ACTIONS: deterministic full-body moves with anticipation, follow-through, squash/stretch =================
 // each returns pose params to spread into put()/pose(): put(C, parent, { ...base, ...actJump(lt, {...}) })
@@ -460,6 +558,10 @@ export function attachHeld(C) { const H = C._hold; if (!H || !C.g.visible) retur
     const off = new THREE.Vector3(...(h.off || [0, 0, 0])).multiplyScalar(sc).applyQuaternion(hq);
     let pos = hp.clone().add(off); _e1.set(...(h.rot || [0, 0, 0]).map(v => v * D2R)); let q = h.hang ? new THREE.Quaternion() : hq.clone().multiply(_q1.setFromEuler(_e1));
     if (h.hang) { q.setFromEuler(_e1); pos = hp.clone().add(new THREE.Vector3(...(h.off || [0, -.02, 0])).multiplyScalar(sc)); } // hanging item: gravity keeps it upright under the grip
+    if (h.dirT && !h.hang) { // v8.6 (M6): the prop's long axis (+y) along a direction given in TORSO space (mocap: the real hand's grip axis), its +z along the edge
+      const tq = C.torso.getWorldQuaternion(new THREE.Quaternion()), d = new THREE.Vector3(...h.dirT).applyQuaternion(tq).normalize(); q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      if (h.edgeT) { const e = new THREE.Vector3(...h.edgeT).applyQuaternion(tq), z = new THREE.Vector3(0, 0, 1).applyQuaternion(q); e.addScaledVector(d, -e.dot(d)).normalize(); z.addScaledVector(d, -z.dot(d)).normalize();
+        q.premultiply(new THREE.Quaternion().setFromAxisAngle(d, Math.atan2(z.clone().cross(e).dot(d), z.dot(e)))); } }
     // inertia: the object's long axis lags behind hand velocity and acceleration (heavier = more lag), measured from this frame's motion samples
     const n = T.length, m = h.mass ?? .5;
     if (n >= 3 && m > 0) { const a0 = T[n - 3][ti], a1 = T[n - 2][ti], a2 = T[n - 1][ti]; if (a0 && a1 && a2) {
@@ -558,21 +660,35 @@ const SPR = { meta: null, body: {}, headImg: {}, mask: {} };
 const K2 = .96 / 1274;            // torso-local units per sprite pixel (2x sprites)
 // v4.10 capsule body (pirate refs): the costume art is fitted into a clean bean/capsule (straight sides, round ends) with a fresh
 // thick ink outline, so clothes keep their colours/details (tie, pockets, stripes, badges) but the silhouette matches the refs.
-function capsuleBody(im, o, U, view = 'F') { const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H; let x = c.getContext('2d');
-  const cw = W * (o.w ?? .64), ch = H * .985, cx = (W - cw) / 2, cy = (H - ch) / 2, r = cw / 2, lw = Math.max(8, W * .03), bk = o.bottom ?? .8, INK = '#22223a';
+function capsuleBody(im, o, U, view = 'F', B = null) { const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H; let x = c.getContext('2d');
+  const cw = W * (o.w ?? .64), ch = H * .985, cx = (W - cw) / 2, cy = (H - ch) / 2, r = cw / 2, lw = Math.max(8, W * .03), bk = o.bottom ?? .8, INK = (U && U.ink) || '#22223a';
   const SH = U && U.shape, side = view === 'S';
-  const path = SH === 'torso' ? () => { const rt = cw * (side ? .42 : .3), rb = cw * .16, wi = cw * .04; // v4.20 person torso: round shoulders, gentle waist, flat hem
+  const path0 = SH === 'torso' ? () => { const rt = cw * (side ? .42 : .3), rb = cw * .16, wi = cw * .04; // v4.20 person torso: round shoulders, gentle waist, flat hem
       x.beginPath(); x.moveTo(cx + wi, cy + ch - rb); x.quadraticCurveTo(cx - wi * .5, cy + ch * .55, cx, cy + rt); x.quadraticCurveTo(cx, cy, cx + rt, cy); x.lineTo(cx + cw - rt, cy); x.quadraticCurveTo(cx + cw, cy, cx + cw, cy + rt);
       x.quadraticCurveTo(cx + cw + wi * .5, cy + ch * .55, cx + cw - wi, cy + ch - rb); x.quadraticCurveTo(cx + cw - wi, cy + ch, cx + cw - wi - rb, cy + ch); x.lineTo(cx + wi + rb, cy + ch); x.quadraticCurveTo(cx + wi, cy + ch, cx + wi, cy + ch - rb); x.closePath(); }
     : SH === 'dress' ? () => { const tw = cw * .78, tx = cx + (cw - tw) / 2, rt = tw * .34, fl = Math.min(cx * .92, cw * (U.flare ?? .2)), wy = cy + ch * (U.waistAt ?? .36); // v4.20 A-line dress / robe
       x.beginPath(); x.moveTo(tx, cy + rt); x.quadraticCurveTo(tx, cy, tx + rt, cy); x.lineTo(tx + tw - rt, cy); x.quadraticCurveTo(tx + tw, cy, tx + tw, cy + rt); x.lineTo(tx + tw - cw * .02, wy);
       x.bezierCurveTo(tx + tw + cw * .1, wy + ch * .12, cx + cw + fl * .8, cy + ch * .7, cx + cw + fl, cy + ch * .95); x.quadraticCurveTo(cx + cw / 2, cy + ch * 1.02, cx - fl, cy + ch * .95); x.bezierCurveTo(cx - fl * .8, cy + ch * .7, tx - cw * .1, wy + ch * .12, tx + cw * .02, wy); x.closePath(); }
     : () => { x.beginPath(); x.moveTo(cx, cy + r); x.arc(cx + r, cy + r, r, Math.PI, 0); x.lineTo(cx + cw, cy + ch - r * bk); x.ellipse(cx + r, cy + ch - r * bk, r, r * bk, 0, 0, Math.PI); x.closePath(); };
+  const bpath = () => { const n = 44, L_ = [], R_ = [], hc = cw * B.top * (.12 + .38 * (B.round || 0)), hb = cw * .09;   // v9.5 body-type silhouette: shoulders / hips / belly / dome
+    for (let i = 0; i <= n; i++) { const u = i / n, y = cy + ch * u, dt = ch * u, db = ch * (1 - u);
+      let hw = (B.top + (B.bottom - B.top) * u + (B.belly || 0) * 2.2 * Math.sin(Math.PI * u) + (SH === 'dress' ? 2 * (U && U.flare != null ? U.flare : .2) * Math.max(0, (u - .45) / .55) ** 2 : 0)) * cw / 2;   // coats keep their hem flare
+      if (dt < hc) hw *= Math.sqrt(Math.max(0, 1 - ((hc - dt) / hc) ** 2)); if (db < hb) hw *= .8 + .2 * Math.sqrt(Math.max(0, 1 - ((hb - db) / hb) ** 2));
+      hw = Math.min(hw, W * .49); R_.push([cx + cw / 2 + hw, y]); L_.push([cx + cw / 2 - hw, y]); }
+    x.beginPath(); x.moveTo(...R_[0]); for (const q of R_) x.lineTo(...q); for (const q of L_.reverse()) x.lineTo(...q); x.closePath(); };
+  const path = B && silhouetteKey(B) ? bpath : path0;
+  // v9.6 long hair down the back (uniform.hairBack colour, hairLen 0..1 of the body): behind the body in F/Q/S, over it in B
+  const hairPath = (U && U.hairBack) ? () => { const L = ch * (U.hairLen ?? .5), ex_ = cw * .2, side = view === 'S' ? 1 : view === 'Q' ? .55 : 0, sh_ = cw * .26 * side;
+      const xl = cx - ex_ + sh_, xr = cx + cw + ex_ + sh_ * .4, n = 7; x.beginPath(); x.moveTo(cx + cw * .12 + sh_, cy); x.quadraticCurveTo(xl - ex_ * .3, cy + L * .3, xl, cy + L * .9);
+      for (let i = 0; i <= n; i++) { const u = i / n, xx = xl + (xr - xl) * u; x.quadraticCurveTo(xx - (xr - xl) / n * .5, cy + L * (1.06 + .05 * Math.sin(i * 2.1)), xx, cy + L * (i % 2 ? 1 : .94)); }
+      x.quadraticCurveTo(xr + ex_ * .3, cy + L * .3, cx + cw * .88 + sh_ * .4, cy); x.closePath(); } : null;
+  if (hairPath && view !== 'B') { x.fillStyle = U.hairBack; x.strokeStyle = INK; x.lineWidth = lw * .5; hairPath(); x.fill(); x.stroke(); }
   if (U && U.cape && view !== 'B') { const fl = cx * .85, sd = view === 'S' ? 1 : 0; x.fillStyle = U.cape; x.strokeStyle = INK; x.lineWidth = lw * .55; // v4.22 cape behind the body: flares out past the hem on both sides
     for (const sg of sd ? [1] : [-1, 1]) { const ex = sg < 0 ? cx : cx + cw, ox = ex + sg * fl; x.beginPath(); x.moveTo(ex - sg * cw * .25, cy + ch * .06); x.quadraticCurveTo(ex + sg * fl * .5, cy + ch * .4, ox, cy + ch * .985); x.lineTo(ex - sg * cw * .2, cy + ch * .985); x.closePath(); x.fill(); x.stroke();
       x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.moveTo(ex + sg * fl * .15, cy + ch * .3); x.quadraticCurveTo(ex + sg * fl * .45, cy + ch * .6, ox - sg * fl * .2, cy + ch * .97); x.lineTo(ex + sg * fl * .05, cy + ch * .97); x.closePath(); x.fill(); x.fillStyle = U.cape; } }
   x.save(); path(); x.clip();
   if (!U) U = autoUniform(im);
+  if (path === bpath) { x.fillStyle = U.base || '#888888'; x.fillRect(0, 0, W, H); }   // the wider silhouette is filled with the clothes colour first
   drawUniform(x, { cx, cy, cw, ch, W, H, lw, INK }, U, view);
   if (U.edge) { x.lineWidth = lw * 2.2; x.strokeStyle = U.edge; path(); x.stroke(); } // coloured trim just inside the outline
   const g = x.createLinearGradient(cx, 0, cx + cw, 0); g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(.35, 'rgba(255,255,255,0)'); g.addColorStop(.7, 'rgba(20,16,40,0)'); g.addColorStop(.72, 'rgba(20,16,40,.15)'); g.addColorStop(1, 'rgba(20,16,40,.2)');
@@ -586,6 +702,8 @@ function capsuleBody(im, o, U, view = 'F') { const W = im.width, H = im.height, 
   { const o2 = document.createElement('canvas'); o2.width = W; o2.height = H; const y = o2.getContext('2d'), sp = x; const dx = lw * .9, dy = lw * .45;
     y.fillStyle = INK; y.save(); y.translate(dx, dy); x = y; path(); y.fill(); y.restore(); y.globalCompositeOperation = 'destination-out'; path(); y.fill(); x = sp; x.drawImage(o2, 0, 0); }
   x.lineWidth = lw * .55; x.strokeStyle = INK; path(); x.stroke();
+  if (U && U.sketch) { x.save(); x.globalAlpha = .55; x.lineWidth = lw * .22; x.translate(lw * .35, -lw * .2); path(); x.stroke(); x.restore(); }   // v9.6 hand-drawn look: a thin second stroke, slightly off
+  if (hairPath && view === 'B') { x.fillStyle = U.hairBack; x.strokeStyle = INK; x.lineWidth = lw * .5; hairPath(); x.fill(); x.stroke(); }
   if (U && U.cape && view === 'B') { x.save(); path(); x.clip(); x.fillStyle = U.cape; x.fillRect(cx + cw * .04, cy + ch * .05, cw * .92, ch); x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = lw * .4;
     for (const k of [.3, .5, .7]) { x.beginPath(); x.moveTo(cx + cw * k, cy + ch * .2); x.lineTo(cx + cw * (k + (k - .5) * .3), cy + ch); x.stroke(); } x.restore(); x.lineWidth = lw * .55; x.strokeStyle = INK; path(); x.stroke(); }
   if (U && U.pauldron) { const sides = view === 'S' ? [1] : view === 'B' ? [-1, 1] : [-1, 1]; // v4.22 rounded shoulder plates with a rim and a shine
@@ -632,6 +750,14 @@ function drawUniform(x, G, U, view) { const { cx, cy, cw, ch, lw, INK } = G, mid
   if (U.scarf) { x.fillStyle = U.scarf; x.beginPath(); x.ellipse(X0, ny + ch * .02, cw * .3, ch * .07, 0, 0, Math.PI); x.fill(); x.stroke(); poly([[X0 - cw * .06, ny + ch * .06], [X0 + cw * .02, ny + ch * .06], [X0 + cw * .04, ny + ch * .26], [X0 - cw * .07, ny + ch * .24]], U.scarf); }
   if (U.tie) poly([[X0 - cw * .05, ny + ch * .1], [X0 + cw * .05, ny + ch * .1], [X0 + cw * .07, ny + ch * .44], [X0, ny + ch * .52], [X0 - cw * .07, ny + ch * .44]], U.tie);
   if (U.bowtie) { poly([[X0, ny + ch * .08], [X0 - cw * .13, ny + ch * .03], [X0 - cw * .13, ny + ch * .14]], U.bowtie); poly([[X0, ny + ch * .08], [X0 + cw * .13, ny + ch * .03], [X0 + cw * .13, ny + ch * .14]], U.bowtie); }
+  // v8.8 costume accessories (costume refs: props that tell the role): pearls, watch chain, pocket square, boutonniere, ID badge, shoulder radio
+  const dot = (px, py, r, fill) => { x.beginPath(); x.arc(px, py, r, 0, 7); x.fillStyle = fill; x.fill(); x.lineWidth = Math.max(2, r * .35); x.strokeStyle = 'rgba(30,24,40,.85)'; x.stroke(); };
+  if (U.pearls && front) for (let i = -6; i <= 6; i++) { const u = i / 6; dot(X0 + u * cw * .2, ny + ch * (.05 + .07 * (1 - u * u)), cw * .022, U.pearls); }
+  if (U.watch && front) { x.strokeStyle = U.watch; x.lineWidth = Math.max(3, cw * .014); x.beginPath(); x.moveTo(X0 - cw * .12, ny + ch * .34); x.quadraticCurveTo(X0 - cw * .02, ny + ch * .42, X0 + cw * .14, ny + ch * .36); x.stroke(); dot(X0 + cw * .15, ny + ch * .37, cw * .03, U.watch); }
+  if (U.pocketSquare && front) poly([[X0 + cw * .14, ny + ch * .2], [X0 + cw * .26, ny + ch * .2], [X0 + cw * .2, ny + ch * .13]], U.pocketSquare);
+  if (U.flower && front) { for (let k = 0; k < 5; k++) { const a_ = k * 1.2566; dot(X0 - cw * .2 + Math.cos(a_) * cw * .028, ny + ch * .13 + Math.sin(a_) * cw * .028, cw * .022, U.flower); } dot(X0 - cw * .2, ny + ch * .13, cw * .015, '#f2d04a'); }
+  if (U.idBadge && front) { x.strokeStyle = U.idBadge; x.lineWidth = Math.max(2, cw * .01); x.beginPath(); x.moveTo(X0 - cw * .1, ny + ch * .02); x.lineTo(X0 + cw * .12, ny + ch * .24); x.stroke(); poly([[X0 + cw * .06, ny + ch * .24], [X0 + cw * .2, ny + ch * .24], [X0 + cw * .2, ny + ch * .34], [X0 + cw * .06, ny + ch * .34]], '#f4f1e8'); poly([[X0 + cw * .08, ny + ch * .26], [X0 + cw * .18, ny + ch * .26], [X0 + cw * .18, ny + ch * .28], [X0 + cw * .08, ny + ch * .28]], U.idBadge, false); }
+  if (U.radio) { const rx = X0 + (front ? cw * .24 : 0); poly([[rx - cw * .04, ny + ch * .02], [rx + cw * .04, ny + ch * .02], [rx + cw * .04, ny + ch * .12], [rx - cw * .04, ny + ch * .12]], '#18181e'); x.strokeStyle = '#18181e'; x.lineWidth = Math.max(2, cw * .012); x.beginPath(); x.moveTo(rx + cw * .02, ny + ch * .02); x.lineTo(rx + cw * .03, ny - ch * .05); x.stroke(); }
   if (U.zip) line([[X0, ny + ch * .06], [X0, pantsTop]], thin * .9);
   if (U.buttons) for (let k = 0; k < U.buttons; k++) { const by = ny + ch * (.2 + k * .15); if (by > pantsTop - ch * .04) break; x.fillStyle = U.buttonC || '#e7c45a'; x.beginPath(); x.arc(X0 + (U.vest ? cw * .17 : 0), by, cw * .028, 0, 7); x.fill(); x.lineWidth = thin * .7; x.strokeStyle = INK; x.stroke(); }
   if (U.pocket === 'kangaroo') poly([[X0 - cw * .26, cy + ch * .66], [X0 + cw * .26, cy + ch * .66], [X0 + cw * .32, cy + ch * .82], [X0 - cw * .32, cy + ch * .82]], 'rgba(0,0,0,.06)');
@@ -659,6 +785,9 @@ export async function loadSprites(cast = []) { const UNI = {}; for (const c of c
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; SPR.body[k] = t;
     SPR.headImg[k] = await img(`sprites/${k}-head.png`); SPR.mask[k] = await img(`sprites/${k}-mask.png`);
   }));
+  if (ST_.capsule) for (const c of cast) { const b = buildOf(c), sk = silhouetteKey(b); if (!sk || !c.sprite) continue;   // v9.5 one body texture per body-type silhouette
+    for (const view of 'FQSB') { const k = c.sprite + '-' + view; if (!SPR.meta[k] || SPR.body[k + sk]) continue; const im = await img(`sprites/${k}-body.png`);
+      const t = new THREE.CanvasTexture(capsuleBody(im, ST_.capsule, UNI[c.sprite], view, b)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; SPR.body[k + sk] = t; } }
 }
 const sprNVS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
 const sprNFS = `uniform sampler2D map; varying vec2 vUv; void main(){ if (texture2D(map, vUv).a < .5) discard; gl_FragColor = vec4(.5, .5, 1., .4); }`;
@@ -740,19 +869,20 @@ export function headBall(C) { if (!C.is2D || !C.sh || !C.sh.visible || !SPR.meta
   const c = C.sh.position.clone().addScaledVector(right, (bx / w - .5) * sx).addScaledVector(up, (.5 - by / h) * sy); return { c, r: br / w * Math.abs(sx), right, up, view: C.view, mir: C.mir, sgn: Math.sign(sx) || 1, phi: PHI[C.view || 'F'] || 0, faceY: C.spec.faceY || 0, faceV: C.spec.faceV || 1 }; }
 export const SPRG = new THREE.Group(); // sprite planes live at scene root (added by main)
 export function makeChar2D(spec) {
-  const C = makeChar({ ...spec, hat: 'none' }); C.is2D = true; C.spr = spec.sprite;
+  const C = makeChar({ ...spec, hat: 'none' }); C.is2D = true; C.spr = spec.sprite; C.bid = silhouetteKey(C.BD); C.FACE = faceOf(spec);
   // the 3D bean/ball become invisible shadow casters; face patch off
   const inArm = (o) => { for (let q = o.parent; q && q !== C.torso; q = q.parent) if (q === C.aL.up || q === C.aL.fo || q === C.aR.up || q === C.aR.fo) return true; return false; };
   C.torso.traverse(o => { if (o.isMesh && !inArm(o) && o.parent !== C.sweat && o.parent !== C.props) {
     if (o === C.face) { o.visible = false; return; } o.material = SHADOWONLY; o.userData.noInk = true; o.castShadow = true; } });
-  for (const L of [C.aL, C.aR]) { L.S.x = Math.sign(L.S.x) * (spec.shoulderX ?? (ST_.sh || [.19])[0]); L.S.y = spec.shoulderY ?? (ST_.sh || [0, .74])[1]; } // v4.6 sheet: arms start right under the head
+  for (const L of [C.aL, C.aR]) { L.S.x = Math.sign(L.S.x) * (spec.shoulderX ?? (ST_.sh || [.19])[0] * C.BD.w * C.BD.top); L.S.y = spec.shoulderY ?? (ST_.sh || [0, .74])[1] + (C.BD.h - 1) * .8; }
+  for (const L of [C.lL, C.lR]) L.S.x *= Math.sqrt(C.BD.w * C.BD.bottom);   // v9.5 hips follow the body width // v4.6 sheet: arms start right under the head
   C.hc.children.forEach(o => { if (o.isMesh && o.material === SHADOWONLY) o.scale.setScalar(.68); });
   const F = SPR.meta[spec.sprite + '-F']; C.cx = F.ball[0];
   // v3.1: the Flow head floated above the collar so the neck hole showed -> sink the ball into the collar (ball bottom IN px below the body top)
   C.sink = spec.sink ?? 105; const IN = C.sink, drop = (F.body[1] - (F.ball[1] + F.ball[2])) + IN;
   C.head.position.y = .93; C.hc.position.y = .91 + (F.gap[1] - F.ball[1] - drop) * K2 - .93;
   C.torso.position.y = -(spec.drop ?? .32); // v2: short costume, hem just below the hips
-  C.sb = sprMesh(!spec.classicBody); C.sh = sprMesh(); C.sh.renderOrder = 1; SPRG.add(C.sb, C.sh); C.bodyK = spec.classicBody ? { w: 1, h: 1, head: 1 } : BODY;
+  C.sb = sprMesh(!spec.classicBody); C.sh = sprMesh(); C.sh.renderOrder = 1; SPRG.add(C.sb, C.sh); C.bodyK = spec.classicBody ? { w: 1, h: 1, head: 1 } : { ...BODY, w: (BODY.w ?? 1) * C.BD.w, h: (BODY.h ?? 1) * C.BD.h, head: (BODY.head ?? 1) * C.BD.head };
   return C;
 }
 const SHADOWONLY = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); noOutline(SHADOWONLY);
@@ -761,7 +891,7 @@ function visUp(o) { while (o) { if (!o.visible) return false; o = o.parent; } re
 function place(me, center, yaw, roll, w, h, mir) {
   me.position.copy(center); s_e.set(0, yaw, roll, 'YXZ'); me.quaternion.setFromEuler(s_e); me.scale.set(mir ? -w : w, h, 1);
 }
-const MASKT = {};
+const MASKT = {}, s_u2 = new THREE.Vector3();
 export function updateSprites(cam) {
   cam.updateMatrixWorld(); cam.getWorldPosition(s_cp);
   for (const C of Object.values(CHARS)) { if (!C.is2D) continue;
@@ -773,6 +903,7 @@ export function updateSprites(cam) {
     s_f.set(0, 0, 1).transformDirection(C.torso.matrixWorld); s_f.y = 0; s_f.normalize();
     s_v.copy(s_cp).sub(anc); s_v.y = 0; s_v.normalize();
     const th = Math.atan2(s_f.z * s_v.x - s_f.x * s_v.z, s_f.dot(s_v)) * 180 / Math.PI, a = Math.abs(th);
+    if (C._sh !== ANIM.shot) { C._sh = ANIM.shot; C._vw = C._hvw = C._vf = C._hvf = undefined; C._vft = C._hvft = -99; }   // v8.4 a cut starts the view stepper fresh (no carried-over back view for 2 frames)
     let view = a < 24 ? 'F' : a < 60 ? 'Q' : a < 128 ? 'S' : 'B'; { const O = 'FQSB', i1 = O.indexOf(view), i0 = C._vw ? O.indexOf(C._vw) : i1, ft = Math.round((ANIM.t || 0) * 30);   // v7.4 a turn steps through every view (B->S->Q->F), >= 2 frames each: no back->front pop
       if (C._vf !== ft) { const rec = ft - (C._vft ?? -99); if (i1 !== i0 && rec >= 0 && rec < 2) view = C._vw; else if (Math.abs(i1 - i0) > 1) view = O[i0 + Math.sign(i1 - i0)]; if (view !== C._vw) C._vft = ft; C._vw = view; C._vf = ft; } else view = C._vw || view; }
     const mir = (view === 'Q' || view === 'S') && th < 0;
@@ -784,10 +915,16 @@ export function updateSprites(cam) {
     const [x0, y0, x1, y1] = M.body; const lx = ((x0 + x1) / 2 - C.cx) * K2 * (mir ? -1 : 1), ly = .91 - ((y0 + y1) / 2 - M.gap[1]) * K2;
     const cb = C.torso.localToWorld(new THREE.Vector3(0, ly, 0)).addScaledVector(s_r, lx * s * Math.cos(rollB)).addScaledVector(s_v, (ST_.capsule ? .08 + ((C.spec.long || 1) - 1) * .3 : -.14) * s); // v4.12: capsule body sits in front of the leg tops
     const BK = C.bodyK || { w: 1, h: 1, head: 1 }, sq = clamp(C.sq || 0, -.45, .6), bh0 = (y1 - y0) * K2 * s, bh = bh0 * BK.h; cb.y += -(bh0 - bh) / 2 + bh / 2 * sq; const LG = C.spec.long || 1; // v4.20 long dress/robe: same top, hem reaches lower
-    const bhL = bh * LG; cb.y -= (bhL - bh) / 2; // v4 squash/stretch, feet stay planted; v4.7 shorter torso keeps its hem
+    let bhL = bh * LG + (LG > 1.05 && LG < 1.3 && C.BD ? Math.max(0, C.BD.legL - 1) * LEG * s * .92 : 0);
+    if (LG >= 1.3 && ((C.BD && C.BD.type) || C.spec.robeToFloor)) { const top = cb.y + bh / 2, gy = C.g.getWorldPosition(s_u2).y; bhL = Math.max(bh, top - gy - .07 * s); }   // v9.6 a full-length robe (no leg tubes) always ends just above the shoes, whatever the body type / crouch / jump
+    cb.y -= (bhL - bh) / 2;   // v9.5 long coats reach as far down on longer legs // v4 squash/stretch, feet stay planted; v4.7 shorter torso keeps its hem
     place(C.sb, cb, yaw, rollB, (x1 - x0) * K2 * s * BK.w * (1 - (C.br || 0) * .5) * (1 - sq * .5) * turnW, bhL * (1 + (C.br || 0)) * (1 + sq), mir);
-    C.sb.material.map !== SPR.body[key] && (C.sb.material.map = SPR.body[key], C.sb.material.emissiveMap = SPR.body[key], C.sb.material.needsUpdate = true);
-    C.sb.userData.sprN.uniforms.map.value = SPR.body[key];
+    { const bd = C.bend || 0, sc = C.sCurve || 0, rp = C.ripple || 0, gB = C.sb.geometry, PB = gB.attributes.position;   // v9.4 body: C-bend / S-curve / ripple (bottom stays planted)
+      if (bd || sc || rp || gB.userData.bent) { const bx = gB.userData.bx || (gB.userData.bx = Float32Array.from({ length: PB.count }, (_, i) => PB.getX(i))), tt = ANIM.t || 0, sg = mir ? -1 : 1;
+        const off = (v) => bd * .22 * v * v + sc * .11 * Math.sin(2 * Math.PI * v) * v + rp * .05 * Math.sin(3 * Math.PI * v - tt * 9) * v;
+        for (let i = 0; i < PB.count; i++) PB.setX(i, bx[i] + sg * off(PB.getY(i) + .5)); PB.needsUpdate = true; gB.userData.bent = !!(bd || sc || rp); C._bendTop = off(1) * (x1 - x0) * K2 * s * BK.w; } else C._bendTop = 0; }
+    C.sb.material.map !== SPR.body[key + (C.bid || '')] && (C.sb.material.map = SPR.body[key + (C.bid || '')], C.sb.material.emissiveMap = SPR.body[key + (C.bid || '')], C.sb.material.needsUpdate = true);
+    C.sb.userData.sprN.uniforms.map.value = SPR.body[key + (C.bid || '')];
     // head. v7.5 the head (and its hair/hat, drawn on the head sprite) picks its OWN view from the head bone's yaw,
     // so a gaze/turn of the head swaps the hair/hat view before the body follows (ref: hats turn with the head, not the torso).
     // Neck limit: at most one view away from the body. Same >= 2-frame stepping as the body.
@@ -805,10 +942,10 @@ export function updateSprites(cam) {
     const upB = new THREE.Vector3(0, Math.cos(rollB), 0).addScaledVector(s_r, -Math.sin(rollB)), rtB = s_r.clone().multiplyScalar(Math.cos(rollB)).add(new THREE.Vector3(0, Math.sin(rollB), 0));
     const upH = new THREE.Vector3(0, Math.cos(rollH), 0).addScaledVector(s_r, -Math.sin(rollH)), rtH = s_r.clone().multiplyScalar(Math.cos(rollH)).add(new THREE.Vector3(0, Math.sin(rollH), 0));
     const nod = (C.head.rotation.x || 0); // looking down sinks the head a touch, looking up lifts it a touch
-    const neck = cb.clone().addScaledVector(upB, bhL / 2 * (1 + sq)).addScaledVector(rtB, (M.ball[0] - (x0 + x1) / 2) * K2 * s * (mir ? -1 : 1) * .5);
+    const neck = cb.clone().addScaledVector(upB, bhL / 2 * (1 + sq)).addScaledVector(rtB, C._bendTop || 0).addScaledVector(rtB, (M.ball[0] - (x0 + x1) / 2) * K2 * s * (mir ? -1 : 1) * .5);
     const hk = BK.head || 1, ballC = neck.addScaledVector(upH, (M.ball[2] * hk - (C.sink ?? 105) - 40 * Math.sin(nod)) * K2 * s).addScaledVector(rtH, (M.ball[0] - (x0 + x1) / 2) * K2 * s * (mir ? -1 : 1) * .5);
     const ch = ballC.addScaledVector(rtH, dx * s * hk).addScaledVector(upH, dy * s * hk).addScaledVector(s_v, .04 * s);
-    const pp = C.pop || 0, hq = sq * .45; place(C.sh, ch, yaw, rollH, (hx1 - hx0) * K2 * s * hk * (1 + pp * .6) * (1 - hq * .5) * turnWH, (hy1 - hy0) * K2 * s * hk * (1 + pp) * (1 + hq), mirH);
+    const pp = C.pop || 0, hq = sq * .45; place(C.sh, ch, yaw, rollH, (hx1 - hx0) * K2 * s * hk * (1 + pp * .6) * (1 - hq * .5) * (1 - (C.hsq || 0) * .5) * turnWH * (C.FACE?.headW ?? 1), (hy1 - hy0) * K2 * s * hk * (1 + pp) * (1 + hq) * (1 + (C.hsq || 0)) * (C.FACE?.headH ?? 1), mirH);   // v9.3 C.hsq = P.headSq
     const ht = headTex(C, keyH, viewH); if (C.sh.material.map !== ht) { C.sh.material.map = ht; C.sh.material.emissiveMap = ht; C.sh.material.needsUpdate = true; }
     C.sh.userData.sprN.uniforms.map.value = ht;
     { const mu = C.sh.material.userData, im = SPR.headImg[keyH], [bx2, by2, br2] = MH.ballH; mu.uIsHead.value = 1; mu.uBall.value.set(bx2 / im.width, 1 - by2 / im.height, br2 / im.width, br2 / im.height);
@@ -818,7 +955,7 @@ export function updateSprites(cam) {
 }
 
 // ---- cast (original designs) ----
-// cast = project.json "cast": [{ id, sprite: 'C01', s: scale (~.55-.7), face options: beard, stache, browC, mouthY, faceY, faceV, glasses2D, sink }]
+// cast = project.json "cast": [{ id, sprite: 'C01', s: scale (~.55-.7), face options: beard, stache, stacheC, browC, mouthY, faceY, faceV, glasses2D, glassesC, monocle, pipe, earrings, sink }]
 export function makeCast(cast) {
   if (SPR.meta && cast && cast.length) { cast.forEach(c => makeChar2D(c)); return CHARS; } // 2D Flow sprites (the skill's normal path)
   if (SPR.meta) { // fallback: the ship-bell example cast

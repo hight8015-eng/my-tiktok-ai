@@ -1,0 +1,8 @@
+polyhaven:security_camera_01:1k
+source: polyhaven
+url: https://polyhaven.com/a/security_camera_01
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: 1c49c4384fcbb2fb3747fb305b040137709fea8a87f1444244fb6190a29f8975

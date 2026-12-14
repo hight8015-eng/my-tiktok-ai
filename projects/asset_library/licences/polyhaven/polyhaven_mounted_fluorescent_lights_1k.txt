@@ -1,0 +1,8 @@
+polyhaven:mounted_fluorescent_lights:1k
+source: polyhaven
+url: https://polyhaven.com/a/mounted_fluorescent_lights
+licence: CC0-1.0
+licence page: https://polyhaven.com/license
+evidence: All assets on Poly Haven are CC0: any purpose incl. commercial, no attribution required.
+read: 2026-11-24
+sha256: f2f01d716c265df2ba3392f298757b43ef920732080bc480e650345c1cfef867
